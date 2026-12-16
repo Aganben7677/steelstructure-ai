@@ -1,13 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="STEELSTRUCTURE.AI icon">
-  <rect width="128" height="128" rx="26" fill="#f7fafc"/>
-  <g transform="translate(19 14) scale(1.5)" fill="none" stroke="#17698a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M30 2 14 18l16 12 16-12Z"/>
-    <path d="M14 18 4 35l17 9 9-14Z"/>
-    <path d="M46 18 56 35l-17 9-9-14Z"/>
-    <path d="M30 30 16 48l14 10 14-10Z"/>
-    <path d="M8 39 2 52l16 8 8-13Z"/>
-    <path d="M52 39 58 52l-16 8-8-13Z"/>
-    <path d="M18 56h24M30 2v56M14 18h32M21 44h18"/>
-    <path d="M30 30 4 35M30 30l26 5M16 48l-8-9M44 48l8-9" opacity="0.72"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Steelstructure.ai">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.7" y2="1">
+      <stop stop-color="#123C50"/>
+      <stop offset="1" stop-color="#061E32"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#44F4D2"/>
+      <stop offset="1" stop-color="#00B7B1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#steel)"/>
+  <path fill="#FFFFFF" d="M10 18 32 6 54 18 44 24 32 18 20 24 54 34.5 54 46 44 40 10 29.5Z"/>
+  <path fill="url(#aqua)" d="M54 34.5V46L32 58 10 46 20 40 32 46 44 40Z"/>
+  <path fill="#00838C" d="M54 34.5V46L44 40Z"/>
+  <path fill="#A9DCE8" d="M10 18 20 24 10 29.5Z"/>
 </svg>

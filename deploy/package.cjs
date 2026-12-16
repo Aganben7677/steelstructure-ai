@@ -21,7 +21,8 @@ const html = 'index about community contact daily daily-archive daily-brief epc 
 const css = 'style brand-refresh logo-update content-library sector-carousel community'.split(' ');
 const js = 'community daily-briefs epc-briefs home-brief-preview i18n knowledge-notes main map-i18n map-tiles project-updates public-announcements sector-carousel sector-data'.split(' ');
 const pages = html.map(n=>n+'.html');
-const publicFiles = [...pages,'sitemap.xml','robots.txt',
+const publicFiles = [...pages,'sitemap.xml','robots.txt','site.webmanifest','favicon.ico','apple-touch-icon.png',
+  ...['favicon-32','favicon-96','app-192','app-512','app-maskable-512'].map(n=>'assets/brand/'+n+'.png'),
   'guides/sitemap.xml','guides/topics.css',
   ...'scope materials bolting welding coating fabrication inspection logistics'.split(' ')
     .flatMap(n=>['en','zh'].map(lang=>'guides/'+n+'-'+lang+'.html')),

@@ -1,5 +1,6 @@
 (steelstructure_static) {
     encode gzip
+    header /site.webmanifest Content-Type application/manifest+json
     header {
         X-Content-Type-Options "nosniff"
         Referrer-Policy "strict-origin-when-cross-origin"

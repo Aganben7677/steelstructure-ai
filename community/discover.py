@@ -32,7 +32,12 @@ def page(data):
 <title>{title} | Steelstructure.ai</title><link rel="canonical" href="{url}">
 <meta name="description" content="{esc(' '.join(post['body'].split())[:150])}">
 <meta property="og:title" content="{title}"><meta property="og:url" content="{url}">
-<link rel="icon" href="/assets/brand/favicon.svg">
+<link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=4"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/brand/favicon-96.png?v=4"/>
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/brand/favicon.svg?v=4"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4"/>
+<link rel="manifest" href="/site.webmanifest?v=4"/>
 <script type="application/ld+json">{meta}</script>
 <style>*{{box-sizing:border-box}}body{{font:17px/1.75 system-ui,sans-serif;color:#102a3d;margin:0}}
 main,header{{max-width:870px;padding:24px;margin:auto;overflow-wrap:anywhere}}a{{color:#006d66;text-underline-offset:4px}}header{{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}}h1{{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:10px 0}}.by,small{{font-size:.91rem;color:#506677}}article{{padding:24px 0;border-top:1px solid #dae4e8}}p{{white-space:pre-wrap}}.reply{{display:inline-block;background:#00736e;border-radius:6px;color:white;text-decoration:none;padding:11px 20px}}</style></head>

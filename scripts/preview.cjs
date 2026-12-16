@@ -10,7 +10,8 @@ const mime = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.csv': 'text/csv',
   '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.xml': 'application/xml', '.txt': 'text/plain'
+  '.xml': 'application/xml', '.txt': 'text/plain',
+  '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json'
 };
 
 function createPreview(communityPort) {
@@ -32,7 +33,7 @@ function createPreview(communityPort) {
       return;
     }
     const type = mime[path.extname(name)];
-    if (!type || !/^(?:[\w-]+\.html|robots\.txt|sitemap\.xml|(?:assets|css|js|data|guides)\/(?:[\w-]+\/)*[\w.-]+)$/.test(name)) {
+    if (!type || !/^(?:[\w-]+\.html|robots\.txt|sitemap\.xml|favicon\.ico|apple-touch-icon\.png|site\.webmanifest|(?:assets|css|js|data|guides)\/(?:[\w-]+\/)*[\w.-]+)$/.test(name)) {
       return res.writeHead(404).end();
     }
     fs.readFile(path.join(root, name), (error, content) => {

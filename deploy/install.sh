@@ -53,9 +53,10 @@ pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$pid"
-for page in index.html epc.html daily.html hot-projects-map.html community.html api/community/health api/community/threads community/sitemap.xml guides/sitemap.xml guides/materials-zh.html data/announcements.json data/map-locations.json data/intelligence/projects-index.json data/briefs/latest.json js/public-announcements.js; do
+for page in index.html epc.html daily.html hot-projects-map.html community.html api/community/health api/community/threads community/sitemap.xml guides/sitemap.xml guides/materials-zh.html data/announcements.json data/map-locations.json data/intelligence/projects-index.json data/briefs/latest.json js/public-announcements.js favicon.ico apple-touch-icon.png assets/brand/favicon.svg; do
     curl -fsS "http://127.0.0.1:18490/$page" -o /dev/null
 done
+[[ $(curl -fsS -o /dev/null -w '%{content_type}' http://127.0.0.1:18490/site.webmanifest) == application/manifest+json* ]]
 for page in .git/config automation/run.cjs scripts/publish-brief.js data/intelligence/owners-index.json state/inbox.json; do
     [[ $(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:18490/$page") == 404 ]]
 done
