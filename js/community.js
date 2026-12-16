@@ -301,5 +301,11 @@
   }
   window.addEventListener('hashchange', route);
   window.addEventListener('site-language-change', render);
-  route();
+  // i18n.js restores the saved language on DOMContentLoaded. Direct #new-*
+  // links render only once, so wait for that initial translation first.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', route, { once: true });
+  } else {
+    route();
+  }
 })();
