@@ -97,7 +97,8 @@ const server = http.createServer((req, res) => {
     assert.ok((await page.locator('.brief-hero h2').innerText()).includes('2026-06-03'));
     await page.route('**/data/briefs/latest.json', route => route.abort());
     await page.goto(`${base}/index.html`);
-    assert.ok((await page.locator('#home-brief-date').innerText()).includes('2026-06-18'));
+    assert.equal(await page.locator('#home-brief-date time').count(), 0);
+    assert.match(await page.locator('#home-epc-date').innerText(), /2026/);
     assert.equal(await page.locator('#home-brief-preview a').getAttribute('href'), 'daily.html');
     assert.deepEqual(errors, []);
     console.log('PASS: 32 bilingual viewport checks; links, topic search, deep links, language/menu/search/theme, 3 CSV downloads, brief archive selection and offline fallback.');

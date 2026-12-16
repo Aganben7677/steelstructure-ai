@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1",
   "description": "Master log of structured intelligence signals extracted from Daily Steel Structure Briefs.",
-  "lastUpdated": "2026-06-18T20:30:00-06:00",
+  "lastUpdated": "2026-12-16T17:23:51+08:00",
   "signals": [
     {
       "signalId": "2026-06-18-micron-bechtel-ny-semiconductor",
@@ -13,13 +13,21 @@
       "country": "United States",
       "region": "North America",
       "sector": "Semiconductor / Advanced manufacturing",
-      "projectRefs": ["micron-new-york-semiconductor-megafab"],
-      "ownerRefs": ["micron"],
-      "epcRefs": ["bechtel"],
+      "projectRefs": [
+        "micron-new-york-semiconductor-megafab"
+      ],
+      "ownerRefs": [
+        "micron"
+      ],
+      "epcRefs": [
+        "bechtel"
+      ],
       "steelRelevance": "Large industrial buildings, utility racks, cleanroom support steel, equipment platforms, pipe supports, secondary steel, modular supports, and high-tolerance fabrication.",
       "followUpAction": "Track Bechtel procurement channels, package split, structural steel subcontracting, modularization strategy, MEP rack packages, and local supply-chain outreach in New York.",
       "confidence": "high",
-      "sourceNames": ["Bechtel"]
+      "sourceNames": [
+        "Bechtel"
+      ]
     },
     {
       "signalId": "2026-06-18-technip-energies-coral-norte-flng",
@@ -31,13 +39,21 @@
       "country": "Mozambique",
       "region": "Africa",
       "sector": "FLNG / Offshore gas",
-      "projectRefs": ["coral-norte-flng"],
-      "ownerRefs": ["eni"],
-      "epcRefs": ["technip-energies"],
+      "projectRefs": [
+        "coral-norte-flng"
+      ],
+      "ownerRefs": [
+        "eni"
+      ],
+      "epcRefs": [
+        "technip-energies"
+      ],
       "steelRelevance": "Module steel, process skids, pipe supports, equipment support frames, offshore coating systems, lifting lugs, access steel, and integration supports.",
       "followUpAction": "Track module fabrication strategy, yard selection, subcontracting model, Eni partner approvals, marine logistics, and heavy-lift schedule.",
       "confidence": "high",
-      "sourceNames": ["Reuters"]
+      "sourceNames": [
+        "Reuters"
+      ]
     },
     {
       "signalId": "2026-06-18-bechtel-cheniere-sabine-pass-train-7",
@@ -49,13 +65,22 @@
       "country": "United States",
       "region": "North America",
       "sector": "LNG",
-      "projectRefs": ["cheniere-sabine-pass-train-7"],
-      "ownerRefs": ["cheniere"],
-      "epcRefs": ["bechtel"],
+      "projectRefs": [
+        "cheniere-sabine-pass-train-7"
+      ],
+      "ownerRefs": [
+        "cheniere"
+      ],
+      "epcRefs": [
+        "bechtel"
+      ],
       "steelRelevance": "LNG module steel, pipe racks, equipment supports, flare and OSBL structures, access steel, coating, fireproofing, and Gulf Coast logistics capacity.",
       "followUpAction": "Track FID, FERC conditions, full NTP, procurement package release, module yard activity, and Cheniere-Bechtel supplier engagement.",
       "confidence": "high",
-      "sourceNames": ["Bechtel", "Reuters"]
+      "sourceNames": [
+        "Bechtel",
+        "Reuters"
+      ]
     },
     {
       "signalId": "2026-06-18-mcdermott-qatarenergy-nfe-execution-risk",
@@ -67,13 +92,21 @@
       "country": "Qatar",
       "region": "Middle East",
       "sector": "LNG / Offshore infrastructure",
-      "projectRefs": ["qatarenergy-north-field-east-offshore"],
-      "ownerRefs": ["qatarenergy"],
-      "epcRefs": ["mcdermott"],
+      "projectRefs": [
+        "qatarenergy-north-field-east-offshore"
+      ],
+      "ownerRefs": [
+        "qatarenergy"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ],
       "steelRelevance": "Offshore platforms, subsea support structures, pipe racks, logistics, marine transport, and site integration risk around Qatar LNG expansion.",
       "followUpAction": "Track Strait of Hormuz shipping normalization, Ras Laffan repair priorities, McDermott offshore milestones, Technip-led onshore LNG train progress, and schedule knock-on effects.",
       "confidence": "medium",
-      "sourceNames": ["Reuters"]
+      "sourceNames": [
+        "Reuters"
+      ]
     },
     {
       "signalId": "2026-06-18-technip-energies-commonwealth-lng-fntp",
@@ -85,13 +118,21 @@
       "country": "United States",
       "region": "North America",
       "sector": "LNG",
-      "projectRefs": ["commonwealth-lng-project"],
-      "ownerRefs": ["commonwealth-lng"],
-      "epcRefs": ["technip-energies"],
+      "projectRefs": [
+        "commonwealth-lng-project"
+      ],
+      "ownerRefs": [
+        "commonwealth-lng"
+      ],
+      "epcRefs": [
+        "technip-energies"
+      ],
       "steelRelevance": "Modular steel supports, pipe racks, equipment structures, shipping frames, lifting points, fabrication jigs, coating, and interface control.",
       "followUpAction": "Watch modular package release, fabrication yard selection, procurement timing, transport route constraints, and quality documentation requirements.",
       "confidence": "high",
-      "sourceNames": ["Technip Energies"]
+      "sourceNames": [
+        "Technip Energies"
+      ]
     },
     {
       "signalId": "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand",
@@ -103,13 +144,27 @@
       "country": "United States / Australia",
       "region": "North America / Australia",
       "sector": "Data centers / Semiconductor / Industrial buildings",
-      "projectRefs": ["micron-new-york-semiconductor-megafab", "meta-tulsa-data-center", "firmus-bell-bay-ai-factory"],
-      "ownerRefs": ["micron", "meta", "firmus-technologies"],
-      "epcRefs": ["bechtel"],
+      "projectRefs": [
+        "micron-new-york-semiconductor-megafab",
+        "meta-tulsa-data-center",
+        "firmus-bell-bay-ai-factory"
+      ],
+      "ownerRefs": [
+        "micron",
+        "meta",
+        "firmus-technologies"
+      ],
+      "epcRefs": [
+        "bechtel"
+      ],
       "steelRelevance": "Industrial buildings, MEP rack, access steel, secondary steel, embedded plate, equipment platform, and modular support capability.",
       "followUpAction": "Track data center zoning, power availability, EPC/construction partners, prefabricated MEP rack packages, substation work, and local contractor qualification.",
       "confidence": "medium",
-      "sourceNames": ["Bechtel", "Reuters", "Herald Sun"]
+      "sourceNames": [
+        "Bechtel",
+        "Reuters",
+        "Herald Sun"
+      ]
     },
     {
       "signalId": "2026-06-18-gulf-logistics-lng-delivery-buffer-risk",
@@ -121,13 +176,22 @@
       "country": "Qatar / Global",
       "region": "Middle East / Global LNG supply chain",
       "sector": "LNG / Offshore / Modular construction",
-      "projectRefs": ["qatarenergy-north-field-east-offshore"],
-      "ownerRefs": ["qatarenergy"],
-      "epcRefs": ["mcdermott"],
+      "projectRefs": [
+        "qatarenergy-north-field-east-offshore"
+      ],
+      "ownerRefs": [
+        "qatarenergy"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ],
       "steelRelevance": "Sea freight, heavy-lift availability, coating repair windows, storage, documentation, and expediting buffers.",
       "followUpAction": "Monitor Hormuz shipping, Qatar LNG repair priorities, EPC schedule updates, offshore installation campaigns, and procurement instructions from main contractors.",
       "confidence": "medium",
-      "sourceNames": ["Reuters - McDermott / QatarEnergy", "Reuters - QatarEnergy LNG restart"]
+      "sourceNames": [
+        "Reuters - McDermott / QatarEnergy",
+        "Reuters - QatarEnergy LNG restart"
+      ]
     },
     {
       "signalId": "2026-06-18-bechtel-industrial-workload-follow-up",
@@ -139,13 +203,235 @@
       "country": "United States",
       "region": "North America",
       "sector": "LNG / Semiconductor / Advanced manufacturing",
-      "projectRefs": ["micron-new-york-semiconductor-megafab", "cheniere-sabine-pass-train-7"],
-      "ownerRefs": ["micron", "cheniere"],
-      "epcRefs": ["bechtel"],
+      "projectRefs": [
+        "micron-new-york-semiconductor-megafab",
+        "cheniere-sabine-pass-train-7"
+      ],
+      "ownerRefs": [
+        "micron",
+        "cheniere"
+      ],
+      "epcRefs": [
+        "bechtel"
+      ],
       "steelRelevance": "Capability positioning for LNG modules, industrial buildings, cleanroom support steel, MEP racks, heavy coating, fireproofing, and export logistics.",
       "followUpAction": "Prepare a target-client list covering Bechtel, Technip Energies, McDermott, data center builders, semiconductor EPC partners, and local package contractors.",
       "confidence": "medium",
       "sourceNames": []
+    },
+    {
+      "signalId": "2026-12-16-karowe-materials-handling",
+      "briefDate": "2026-12-16",
+      "briefPath": "data/briefs/2026-12-16.json",
+      "section": "Steel procurement and fabrication",
+      "signalType": "steel_procurement",
+      "headline": "Karowe mine advances structural steel procurement",
+      "country": "Botswana",
+      "region": "Africa",
+      "sector": "Mining",
+      "stage": "Procurement in progress",
+      "projectRefs": [
+        "karowe-underground"
+      ],
+      "ownerRefs": [
+        "lucara-diamond"
+      ],
+      "epcRefs": [],
+      "steelRelevance": "The mine owner has confirmed steel procurement for the underground conveying system. It has not identified a steel fabricator or disclosed tonnage.",
+      "followUpAction": "Ask whether conveyor supports and access platforms come with the equipment or will be purchased separately. Request the package list before estimating quantities.",
+      "confidence": "high",
+      "sourceNames": [
+        "Lucara Diamond"
+      ],
+      "sources": [
+        {
+          "name": "Lucara Diamond",
+          "url": "https://lucaradiamond.com/newsroom/news-releases/lucara-continues-to-advance-karowe-underground-pro-122943/",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-16-brunei-ptas-offshore",
+      "briefDate": "2026-12-16",
+      "briefPath": "data/briefs/2026-12-16.json",
+      "section": "Steel procurement and fabrication",
+      "signalType": "services_contract",
+      "headline": "PTAS Aker signs five-year offshore services deal in Brunei",
+      "country": "Brunei",
+      "region": "Southeast Asia",
+      "sector": "Offshore maintenance",
+      "stage": "Services contract signed",
+      "projectRefs": [
+        "bsp-offshore-maintenance"
+      ],
+      "ownerRefs": [
+        "brunei-shell-petroleum"
+      ],
+      "epcRefs": [
+        "ptas-aker-solutions"
+      ],
+      "steelRelevance": "The contract includes fabrication and offshore work. Confirm whether individual work orders include replacement supports or access platforms.",
+      "followUpAction": "Check the local contractor’s supplier qualification process and ask how much notice fabricators receive before each shutdown.",
+      "confidence": "high",
+      "sourceNames": [
+        "Aker Solutions"
+      ],
+      "sources": [
+        {
+          "name": "Aker Solutions",
+          "url": "https://www.akersolutions.com/news/news-archive/2026/aker-solutions-signs-brownfield-services-contract-in-brunei/",
+          "date": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-16-gennaker-monopiles",
+      "briefDate": "2026-12-16",
+      "briefPath": "data/briefs/2026-12-16.json",
+      "section": "Steel procurement and fabrication",
+      "signalType": "fabrication_start",
+      "headline": "EEW starts production of 63 monopiles for Gennaker",
+      "country": "Germany",
+      "region": "Europe",
+      "sector": "Offshore wind",
+      "stage": "Fabrication started",
+      "projectRefs": [
+        "gennaker-offshore-wind"
+      ],
+      "ownerRefs": [
+        "skyborn-renewables",
+        "stadtwerke-muenchen"
+      ],
+      "epcRefs": [
+        "eew-spc",
+        "dajin-heavy-industry",
+        "seaway-7"
+      ],
+      "steelRelevance": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+      "followUpAction": "Check delivery sequences with the named contractors. Confirm who supplies transport frames and temporary supports before treating them as a separate order.",
+      "confidence": "high",
+      "sourceNames": [
+        "Gennaker"
+      ],
+      "sources": [
+        {
+          "name": "Gennaker",
+          "url": "https://www.owf-gennaker.de/news/fabrication-for-the-gennaker-owf-starts-in-rostock-eew-to-manufacture-63-monopiles-for-offshore-wind-farm",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-16-argentina-lng-ngl-early-works",
+      "briefDate": "2026-12-16",
+      "briefPath": "data/briefs/2026-12-16.json",
+      "section": "Engineering and construction contracts",
+      "signalType": "early_works_award",
+      "headline": "McDermott wins early work for Argentina LNG’s liquids plant",
+      "country": "Argentina",
+      "region": "South America",
+      "sector": "Gas processing",
+      "stage": "Early works awarded",
+      "projectRefs": [
+        "argentina-lng-ngl"
+      ],
+      "ownerRefs": [
+        "eni",
+        "ypf",
+        "xrg"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ],
+      "steelRelevance": "Pipe racks and equipment supports are worth tracking as the design develops. The announcement does not specify a steelwork package.",
+      "followUpAction": "Check when the procurement team will issue a package register and whether module fabricators or site contractors will supply the racks.",
+      "confidence": "high",
+      "sourceNames": [
+        "McDermott"
+      ],
+      "sources": [
+        {
+          "name": "McDermott",
+          "url": "https://www.mcdermott.com/press-release-detail/123082/mcdermott-awarded-early-activities-argentina-lng-ngl-plant",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-16-broadwing-construction",
+      "briefDate": "2026-12-16",
+      "briefPath": "data/briefs/2026-12-16.json",
+      "section": "Engineering and construction contracts",
+      "signalType": "construction_start",
+      "headline": "Kiewit leads EPC as Broadwing starts construction in Illinois",
+      "country": "United States",
+      "region": "North America",
+      "sector": "Power and carbon capture",
+      "stage": "Construction underway",
+      "projectRefs": [
+        "broadwing-energy"
+      ],
+      "ownerRefs": [
+        "low-carbon-infrastructure"
+      ],
+      "epcRefs": [
+        "kiewit-power-constructors",
+        "mhi-group"
+      ],
+      "steelRelevance": "The CO₂ compression package is modular. The split between steel supplied with the package and steel installed on site affects the bid quantity.",
+      "followUpAction": "Compare the equipment vendor’s scope with Kiewit’s drawings for the skid base, external pipe supports and maintenance platforms. Flag overlaps before pricing.",
+      "confidence": "high",
+      "sourceNames": [
+        "Mitsubishi Heavy Industries",
+        "I Squared Capital"
+      ],
+      "sources": [
+        {
+          "name": "Mitsubishi Heavy Industries",
+          "url": "https://www.mhi.com/news/261210.html",
+          "date": "2026-12-10"
+        },
+        {
+          "name": "I Squared Capital",
+          "url": "https://isquaredcapital.com/news/low-carbon-infra-final-investment-decision-commit-to-build-broadwing-energy/",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-16-fcl-fluor-engineering-procurement",
+      "briefDate": "2026-12-16",
+      "briefPath": "data/briefs/2026-12-16.json",
+      "section": "Engineering and construction contracts",
+      "signalType": "engineering_procurement_award",
+      "headline": "Fluor wins engineering and procurement work for FCL in Canada",
+      "country": "Canada",
+      "region": "North America",
+      "sector": "Industrial carbon capture",
+      "stage": "Engineering and procurement awarded",
+      "projectRefs": [
+        "fcl-saskatchewan-carbon-capture"
+      ],
+      "ownerRefs": [
+        "federated-co-operatives"
+      ],
+      "epcRefs": [
+        "fluor"
+      ],
+      "steelRelevance": "The design and procurement award gives suppliers a contact for equipment interfaces. Responsibility for site steelwork remains unclear.",
+      "followUpAction": "Ask which access platforms are included with the process equipment and whether Fluor or a separate contractor will purchase interconnecting pipe supports.",
+      "confidence": "high",
+      "sourceNames": [
+        "Fluor"
+      ],
+      "sources": [
+        {
+          "name": "Fluor",
+          "url": "https://newsroom.fluor.com/news-releases/news-details/2026/Fluor-Awarded-Engineering-and-Procurement-Contract-for-Carbon-Capture-Project-with-Federated-Co-operatives-Limited-in-Canada/default.aspx",
+          "date": "2026-12-08"
+        }
+      ]
     }
   ]
 }

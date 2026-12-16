@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://steelstructure.ai/sitemap.xml
+Sitemap: https://steelstructure.ai/guides/sitemap.xml
+Sitemap: https://steelstructure.ai/community/sitemap.xml

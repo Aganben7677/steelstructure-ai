@@ -1,0 +1,94 @@
+.content-home .community {
+  padding-block: calc(var(--nav-height) + clamp(28px, 4vw, 62px)) 64px;
+  min-height: 80vh;
+  overflow-wrap: anywhere;
+}
+.community [hidden] { display: none !important; }
+.community :is(button, input, select, textarea) {
+  font: inherit; color: inherit; border: 1px solid var(--border); border-radius: 6px;
+  padding: 9px 14px; min-width: 0; min-height: 44px; background: var(--bg-primary);
+}
+.community :is(input, select, textarea) { width: 100%; }
+.community button { font-weight: 600; cursor: pointer; font-size: .94rem; }
+.community button:disabled { cursor: default; opacity: .5; }
+.community button:hover:enabled, .community :is(input, select, textarea):focus { border-color: var(--accent); }
+.community .primary, #thread-categories [aria-pressed="true"] {
+  color: var(--bg-primary); background: var(--accent); border-color: var(--accent);
+}
+.community .primary:hover:enabled { background: var(--accent-hover); }
+.community :is(a, strong) { color: var(--accent); text-underline-offset: 4px; }
+.community :is(p, small) { color: var(--text-secondary); }
+.community :is(input, select, textarea, [tabindex="-1"], #thread-tools) { scroll-margin-top: calc(var(--nav-height) + 18px); }
+.community [tabindex="-1"]:focus { outline: none; }
+.community-intro, #thread-tools, #thread-categories, #thread-search, .editor-actions,
+.thread-pager, .thread-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.community-intro, #thread-tools { justify-content: space-between; gap: 20px; }
+.community-intro { margin-bottom: 28px; }
+.community .page-title { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.25; margin-bottom: 10px; }
+.community .page-desc { max-width: 68ch; font-size: 1.05rem; margin: 0; }
+#new-thread { padding-inline: 22px; }
+#thread-tools { padding-block: 16px; border-block: 1px solid var(--border); }
+#thread-categories { order: -1; gap: 4px; }
+#thread-categories button { flex-shrink: 0; border-radius: 30px; font-size: .9rem; padding-inline: 13px; }
+#thread-categories [aria-pressed="false"] { border-color: transparent; }
+#thread-categories [aria-pressed="false"]:hover, .community #thread-reset { background: var(--bg-secondary); }
+#thread-search { flex-wrap: nowrap; flex: 1 1 320px; max-width: 440px; }
+#thread-search button { flex-shrink: 0; }
+#thread-search input { flex: 1; }
+#thread-back { display: inline-block; scroll-margin-top: calc(var(--nav-height) + 20px); }
+#thread-status:not(:empty) { margin-top: 20px; border-left: 3px solid var(--accent); padding: 16px; background: var(--bg-secondary); }
+#thread-results { padding-top: 24px; }
+.community h2, .community h3 { font-size: 1.25rem; line-height: 1.4; margin-bottom: 8px; }
+.empty-heading { margin-top: 8px; }
+.thread-templates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.thread-templates a {
+  background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border); text-decoration: none;
+  padding: clamp(16px, 2vw, 28px); color: var(--text-secondary); line-height: 1.65;
+}
+.thread-templates a:hover { border-color: var(--accent); }
+.thread-templates strong { display: block; margin-bottom: 8px; font-size: 1.06rem; }
+.thread-total, .thread-meta { font-size: .9rem; color: var(--text-secondary); }
+.thread-card { padding-block: 24px; border-bottom: 1px solid var(--border); }
+.thread-meta { gap: 6px 16px; margin-bottom: 10px; }
+.thread-meta time { margin-left: auto; }
+.thread-card a { color: var(--text-primary); text-decoration: none; }
+.thread-card a:hover { text-decoration: underline; color: var(--accent); }
+.thread-card p { white-space: pre-wrap; color: var(--text-primary); line-height: 1.8; }
+.preview p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-secondary); }
+.detail { padding-top: 0; border: none; }
+.detail h2 { font-size: clamp(1.25rem, 2.4vw, 1.9rem); }
+.thread-pager { margin-top: 28px; justify-content: center; gap: 20px; }
+#thread-results .editor-actions { padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+#thread-editor { max-width: 900px; background: var(--bg-secondary); padding: clamp(16px, 3vw, 36px); margin-top: 20px; border-radius: 8px; }
+#thread-editor fieldset { border: none; min-width: 0; }
+.thread-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+.thread-fields:first-child { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+#thread-editor label { display: grid; gap: 6px; margin-top: 18px; font-weight: 600; font-size: .94rem; }
+#thread-editor :is(input, textarea, select) { font-size: 1rem; font-weight: 400; }
+#thread-editor textarea { resize: vertical; }
+#thread-editor small { font-size: .9rem; font-weight: 400; }
+#thread-editor .website { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#thread-editor .community-consent { grid-template-columns: auto minmax(0, 1fr); gap: 12px; font-weight: 400; margin-bottom: 22px; }
+.community-consent input { width: 19px; height: 19px; min-height: 0; accent-color: var(--accent); margin-top: 3px; }
+#editor-error:not(:empty) { margin-bottom: 16px; color: #aa3123; font-weight: 600; }
+.dark #editor-error:not(:empty) { color: #ffad9d; }
+@media (max-width: 1060px) {
+  .thread-templates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #thread-search { max-width: none; }
+}
+@media (max-width: 720px) {
+  .thread-fields, .thread-fields:first-child { grid-template-columns: minmax(0, 1fr); }
+  #thread-tools { gap: 12px; }
+  #thread-categories { max-width: 100%; }
+  #thread-categories button { padding: 6px 9px; min-height: 38px; font-size: .87rem; }
+  #thread-categories button:focus-visible { outline-offset: -3px; }
+  #thread-search { gap: 6px; }
+  #thread-search :is(button, input) { padding-inline: 8px; }
+  .thread-meta time { margin-left: 0; }
+}
+@media (max-width: 540px) {
+  .thread-templates { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .thread-templates strong { margin-bottom: 2px; }
+  .community .page-desc { font-size: 1rem; }
+  #thread-editor { margin-inline: -10px; }
+}

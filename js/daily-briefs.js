@@ -9,7 +9,8 @@
 
   const cacheBust = `v=${Date.now()}`;
   const briefCache = new Map();
-  let archiveEntries = [];
+  let archiveEntries;
+  let briefFailed = false;
   let activePath = "data/briefs/latest.json";
   let activeBrief = null;
 
@@ -20,15 +21,16 @@
       loadingLatest: "Loading latest brief...",
       loadingArchive: "Loading archive...",
       noArchive: "No archived briefs yet.",
-      unavailableTitle: "Daily brief is not available yet",
+      unavailableTitle: "This issue could not be loaded.",
       archiveUnavailable: "Archive unavailable.",
       untitled: "Untitled update",
       defaultTitle: "Daily Steel Structure Brief",
       source: "Source",
-      progress: "What happened",
-      impact: "Steel structure relevance",
+      progress: "Announcement",
+      project: "Project record",
+      impact: "Steelwork scope",
       whyItMatters: "Why it matters",
-      followUp: "Follow-up watch",
+      followUp: "Supplier follow-up",
       updated: "Updated",
       selected: "Selected",
       dataFile: "Data file",
@@ -39,27 +41,24 @@
       loadingLatest: "正在加载最新简报...",
       loadingArchive: "正在加载历史简报...",
       noArchive: "还没有历史简报。",
-      unavailableTitle: "每日简报暂时不可用",
+      unavailableTitle: "暂时无法加载本期简报。",
       archiveUnavailable: "历史简报暂时不可用。",
       untitled: "未命名动态",
       defaultTitle: "每日钢结构简报",
       source: "来源",
-      progress: "发生了什么",
-      impact: "钢结构相关性",
+      progress: "公告内容",
+      project: "项目档案",
+      impact: "钢结构范围",
       whyItMatters: "为什么重要",
-      followUp: "后续关注",
+      followUp: "建议跟进",
       updated: "更新于",
       selected: "已选择",
       dataFile: "数据文件",
     },
   };
 
-  function getLang() {
-    return localStorage.getItem("site-lang") === "zh" ? "zh" : "en";
-  }
-
   function label(key) {
-    const lang = getLang();
+    const lang = currentLang;
     return (ui[lang] && ui[lang][key]) || ui.en[key] || key;
   }
 
@@ -76,7 +75,7 @@
     if (!value) return "";
     const date = new Date(`${value}T00:00:00`);
     if (Number.isNaN(date.getTime())) return escapeHtml(value);
-    return date.toLocaleDateString(getLang() === "zh" ? "zh-CN" : "en", {
+    return date.toLocaleDateString(currentLang === "zh" ? "zh-CN" : "en", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -97,7 +96,7 @@
   }
 
   function localizeBrief(brief) {
-    const lang = getLang();
+    const lang = currentLang;
     const localizedBrief = mergeLocalized(brief, brief.translations && brief.translations[lang]);
     const sections = Array.isArray(brief.sections) ? brief.sections : [];
     const localizedSections =
@@ -117,7 +116,7 @@
   }
 
   function localizeEntry(entry) {
-    const lang = getLang();
+    const lang = currentLang;
     return mergeLocalized(entry, entry.translations && entry.translations[lang]);
   }
 
@@ -128,50 +127,49 @@
       <div class="brief-sources">
         ${sources.map((source) => {
           const name = escapeHtml(source.name || source.url || label("source"));
-          const url = source.url ? escapeHtml(source.url) : "";
+          const url = /^https?:\/\//i.test(source.url) ? escapeHtml(source.url) : "";
+          const date = source.date ? ` · <time datetime="${escapeHtml(source.date)}">${escapeHtml(source.date)}</time>` : "";
           return url
-            ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`
-            : `<span>${name}</span>`;
+            ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}${date} ↗</a>`
+            : `<span>${name}${date}</span>`;
         }).join("")}
       </div>
     `;
   }
 
   function renderItem(item) {
-    const meta = [
-      item.company,
-      item.project,
-      item.region,
-      item.country,
-      item.sector,
-      item.value,
-    ].filter(Boolean);
+    const structured = item.stage && item.signalId;
+    const meta = (structured ? [item.company, item.location] :
+      [item.company, item.project, item.region, item.country, item.sector, item.value]).filter(Boolean);
+    const context = structured ? [item.country, item.sector, item.stage].map(escapeHtml).join(" · ") : "";
+    const facts = ["progress", "whyItMatters", "impact", "followUp"].filter(key => item[key]);
 
     return `
-      <article class="brief-item">
+      <article class="brief-item"${item.signalId ? ` id="${escapeHtml(item.signalId)}"` : ""}>
+        ${context ? `<div class="record-stage">${context}</div>` : ""}
         <h3>${escapeHtml(item.headline || item.title || label("untitled"))}</h3>
-        ${meta.length ? `<div class="brief-meta">${meta.map(escapeHtml).join(" / ")}</div>` : ""}
-        ${item.progress ? `<p><strong>${label("progress")}:</strong> ${escapeHtml(item.progress)}</p>` : ""}
-        ${item.whyItMatters ? `<p><strong>${label("whyItMatters")}:</strong> ${escapeHtml(item.whyItMatters)}</p>` : ""}
-        ${item.impact ? `<p><strong>${label("impact")}:</strong> ${escapeHtml(item.impact)}</p>` : ""}
-        ${item.followUp ? `<p><strong>${label("followUp")}:</strong> ${escapeHtml(item.followUp)}</p>` : ""}
+        ${meta.length ? `<div class="brief-meta">${meta.map(escapeHtml).join(" · ")}</div>` : ""}
+        ${facts.length ? `<dl class="brief-facts">${facts.map(key =>
+          `<dt>${label(key)}</dt><dd>${escapeHtml(item[key])}</dd>`).join("")}</dl>` : ""}
         ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
-        ${renderSources(item.sources)}
+        <div class="brief-links">
+          ${renderSources(item.sources)}
+          ${structured ? `<a href="epc.html#${encodeURIComponent(item.signalId)}">${label("project")} →</a>` : ""}
+        </div>
       </article>
     `;
   }
 
   function renderBrief(brief) {
-    activeBrief = brief;
     const localized = localizeBrief(brief);
     const sections = Array.isArray(localized.sections) ? localized.sections : [];
 
     latestEl.innerHTML = `
       <header class="brief-hero">
-        <div class="brief-date">${formatDate(localized.date)}</div>
+        <div class="brief-date">${t("home_latest_date")} · <time datetime="${escapeHtml(localized.date)}">${formatDate(localized.date)}</time></div>
         <h2>${escapeHtml(localized.title || label("defaultTitle"))}</h2>
         ${localized.summary ? `<p>${escapeHtml(localized.summary)}</p>` : ""}
-        ${localized.generatedAt ? `<span>${label("updated")} ${escapeHtml(new Date(localized.generatedAt).toLocaleString(getLang() === "zh" ? "zh-CN" : "en"))}</span>` : ""}
+        ${localized.generatedAt && !localized.entities ? `<span>${label("updated")} ${escapeHtml(new Date(localized.generatedAt).toLocaleString(currentLang === "zh" ? "zh-CN" : "en"))}</span>` : ""}
       </header>
       <div class="brief-sections">
         ${sections.map((section) => `
@@ -187,7 +185,11 @@
   }
 
   function renderArchive(entries) {
-    const list = Array.isArray(entries) ? entries : [];
+    if (!entries) {
+      archiveEl.textContent = label(entries === null ? "archiveUnavailable" : "loadingArchive");
+      return;
+    }
+    const list = entries;
     if (countEl) countEl.textContent = String(list.length);
     if (archiveTitleEl) archiveTitleEl.textContent = label("archive");
     if (latestJsonLink) latestJsonLink.textContent = label("latestJson");
@@ -196,9 +198,9 @@
       ? list.map((entry) => {
           const localized = localizeEntry(entry);
           const path = escapeHtml(entry.path || "");
-          const isActive = entry.path === activePath || (!entry.path && activePath === "data/briefs/latest.json");
+          const isActive = entry.path === activePath || (activePath === "data/briefs/latest.json" && entry.date === activeBrief?.date);
           return `
-            <button class="brief-archive-item${isActive ? " active" : ""}" type="button" data-brief-path="${path}">
+            <button class="brief-archive-item${isActive ? " active" : ""}" type="button" aria-pressed="${isActive}" data-brief-path="${path}">
               <strong>${escapeHtml(localized.title || label("defaultTitle"))}</strong>
               <span>${formatDate(entry.date)}</span>
             </button>
@@ -207,56 +209,68 @@
       : `<div class="brief-loading">${label("noArchive")}</div>`;
   }
 
-  async function loadBrief(path) {
-    activePath = path;
-    latestEl.innerHTML = `<div class="brief-loading">${label("loadingLatest")}</div>`;
-    try {
-      const brief = await getJson(path);
-      renderBrief(brief);
-      renderArchive(archiveEntries);
-    } catch (error) {
-      latestEl.innerHTML = `
-        <div class="brief-empty">
-          <h2>${label("unavailableTitle")}</h2>
-          <p>${escapeHtml(error.message)}</p>
-        </div>
-      `;
-    }
+
+  function renderReader() {
+    if (activeBrief) renderBrief(activeBrief);
+    else latestEl.textContent = label(briefFailed ? "unavailableTitle" : "loadingLatest");
+    renderArchive(archiveEntries);
   }
 
-  archiveEl.addEventListener("click", (event) => {
+  async function loadBrief(path) {
+    activePath = path;
+    activeBrief = null;
+    briefFailed = false;
+    latestEl.textContent = label("loadingLatest");
+    try {
+      const brief = await getJson(path);
+      if (path !== activePath) return;
+      activeBrief = brief;
+    } catch {
+      if (path !== activePath) return;
+      briefFailed = true;
+    }
+    renderReader();
+    scrollToSignal();
+  }
+
+  archiveEl.addEventListener("click", event => {
     const button = event.target.closest("[data-brief-path]");
     if (!button) return;
-    const path = button.getAttribute("data-brief-path");
-    if (!path || path === activePath) return;
+    const path = button.dataset.briefPath;
+    if (!path || (path === activePath && !briefFailed)) return;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     loadBrief(path);
   });
 
+  function linkedSignal() {
+    return location.hash && [...latestEl.querySelectorAll(".brief-item[id]")].find(el => "#" + encodeURIComponent(el.id) === location.hash);
+  }
+
+  function scrollToSignal() {
+    const target = linkedSignal();
+    if (target) target.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", () => {
+    const issue = archiveEntries?.find(entry => location.hash.startsWith("#" + entry.date + "-"));
+    if (issue && activeBrief?.date !== issue.date) loadBrief(issue.path);
+    else scrollToSignal();
+  });
   window.addEventListener("site-language-change", () => {
-    if (activeBrief) renderBrief(activeBrief);
-    renderArchive(archiveEntries);
+    const target = linkedSignal();
+    const top = target && target.getBoundingClientRect().top;
+    renderReader();
+    if (target && top > 0 && top < innerHeight) scrollToSignal();
   });
 
-  latestEl.innerHTML = `<div class="brief-loading">${label("loadingLatest")}</div>`;
-  archiveEl.innerHTML = `<div class="brief-loading">${label("loadingArchive")}</div>`;
-
-  Promise.all([
-    getJson("data/briefs/latest.json"),
-    getJson("data/briefs/index.json").catch(() => []),
-  ])
-    .then(([latest, index]) => {
-      activePath = "data/briefs/latest.json";
-      archiveEntries = Array.isArray(index) ? index : [];
-      renderBrief(latest);
-      renderArchive(archiveEntries);
-    })
-    .catch((error) => {
-      latestEl.innerHTML = `
-        <div class="brief-empty">
-          <h2>${label("unavailableTitle")}</h2>
-          <p>${escapeHtml(error.message)}</p>
-        </div>
-      `;
-      archiveEl.innerHTML = `<div class="brief-loading">${label("archiveUnavailable")}</div>`;
-    });
+  latestEl.textContent = label("loadingLatest");
+  archiveEl.textContent = label("loadingArchive");
+  // A link shared from the homepage should still open the same issue after the next release.
+  const datedSignal = /^#\d{4}-\d{2}-\d{2}-/.test(location.hash);
+  if (!datedSignal) loadBrief("data/briefs/latest.json");
+  getJson("data/briefs/index.json").catch(() => null).then(index => {
+    archiveEntries = Array.isArray(index) ? index : null;
+    const issue = archiveEntries?.find(entry => location.hash.startsWith("#" + entry.date + "-"));
+    renderArchive(archiveEntries);
+    if (datedSignal) loadBrief(issue?.path || "data/briefs/latest.json");
+  });
 })();

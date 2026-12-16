@@ -103,11 +103,13 @@ const server = http.createServer((req, res) => {
     await page.evaluate(() => document.documentElement.classList.add('dark'));
     await page.screenshot({ path: path.join(output, 'dark.png'), animations: 'disabled' });
     assert.equal((await page.request.get(`${base}/image-credits.html`)).status(), 404);
-    const offline = await browser.newPage();
+    const offline = await browser.newPage({locale: 'en-US'});
     await offline.route('**/renewable-energy*.webp', route => route.abort());
     await offline.goto(base);
     await offline.locator('[data-sector-action="next"]').click();
     await offline.waitForFunction(() => document.querySelector('#sector-error').textContent.includes('unavailable'));
+    await offline.locator('#lang-toggle').click();
+    assert.match(await offline.locator('#sector-error').innerText(), /无法加载/);
     assert.ok(await offline.locator('.sector-image.is-visible').evaluate(img => img.complete && img.naturalWidth > 0));
     await offline.locator('[data-sector-action="next"]').click();
     await offline.waitForFunction(() => document.querySelector('.sector-hero').dataset.sector === 'oil-gas-lng');
@@ -128,7 +130,7 @@ const server = http.createServer((req, res) => {
       else img.addEventListener('transitionend', resolve, { once: true });
     }));
     await touchPage.screenshot({ path: path.join(output, 'touch-real-time.png') });
-    const real = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    const real = await browser.newPage({ locale: 'en-US', viewport: { width: 1440, height: 900 } });
     await real.goto(base);
     await real.locator('.sector-image').evaluate(img => img.decode());
     await real.screenshot({ path: path.join(output, 'initial-real-time.png') });

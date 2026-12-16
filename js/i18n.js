@@ -1,39 +1,71 @@
-// i18n v2 - Projects Map Chinese text fix
+// Shared English and Simplified Chinese UI strings.
 const i18n = {
   en: {
-    // Navigation
+    nav_main: "Main navigation",
     nav_home: "Home",
-    nav_epc: "EPC",
     nav_daily: "Daily Brief",
+    nav_epc: "EPC News",
+    nav_projects: "Project Map",
     nav_supply: "Supply Map",
     nav_knowledge: "Knowledge",
     nav_resources: "Resources",
+    nav_community: "Community",
     nav_about: "About",
-    nav_projects: "Projects Map",
     nav_contact: "Contact",
+    menu_open: "Open menu",
+    menu_close: "Close menu",
+    search_open: "Search the site",
+    search_close: "Close search",
+    search_placeholder: "Search projects, pages and topics",
+    search_empty: "No matches. Try a different term.",
+    theme_dark: "Switch to dark mode",
+    theme_light: "Switch to light mode",
+    language_switch: "Switch to Chinese",
+    home_title: "Project intelligence for structural steel",
+    home_subtitle: "Track global EPC projects, find suppliers and review tender requirements.",
+    home_map_link: "Explore project map",
+    home_read: "Read briefs",
+    home_tools: "Project tools",
+    workflow_track: "EPC projects",
+    workflow_track_desc: "Browse projects by contractor.",
+    workflow_supply: "Supply chain",
+    workflow_supply_desc: "Find mills, fabricators and ports.",
+    workflow_review: "Tender review",
+    workflow_review_desc: "Check scope and specifications.",
+    workflow_prepare: "Templates",
+    workflow_prepare_desc: "Download checklists and registers.",
+    home_brief_heading: "Industry brief",
+    home_brief_link: "All issues",
+    home_archive_date: "Archive",
+    home_latest_date: "Issue date",
+    home_stale_note: "Archived issue. Project status may have changed.",
+    home_source: "Source",
+    home_project: "Project",
+    home_brief_fallback: "Browse past issues and their sources.",
+    home_section_epc: "EPC project updates",
+    home_announcement: "Announced",
+    project_search: "Kiewit, LNG…",
+    home_epc_notice: "July 2026 records",
+    home_view_all: "All projects",
+    epc_louisiana: "Louisiana, US",
+    epc_texas: "Texas, US",
+    epc_bc: "British Columbia, Canada",
+    epc_modules: "Modular LNG trains",
+    epc_steel: "Structural steel",
+    epc_fabrication: "Module fabrication",
+    search_project_history: "Historical projects",
+    search_epc_archive: "EPC archive",
+    search_daily_archive: "Brief archive",
+    brief_editions: "Browse issues by date",
+    brief_reader_notice: "Check the issue date before relying on project details.",
+    resource_future: "Engineering calculators and automated document review are planned for a future release.",
     // Footer
     footer_copyright: "© 2026 steelstructure.ai · Steel Structure Industry Platform",
     footer_about: "About",
     footer_contact: "Contact",
-    // Search
-    search_placeholder: "Search projects, companies, technologies...",
     // Language
     lang_en: "EN",
     lang_cn: "中文",
-    // Home page
-    home_title: "Steel Structure Industry Platform",
-    home_subtitle: "Global EPC Contractor Dynamics · Industry News · Technical Knowledge Base",
-    home_cta: "View EPC Updates →",
-    home_section_epc: "Latest EPC Updates",
-    home_view_all: "View All →",
-    home_cat_epc: "EPC Contractors",
-    home_cat_epc_desc: "Track major EPC companies globally",
-    home_cat_daily: "Daily Brief",
-    home_cat_daily_desc: "5-minute must-read industry digest",
-    home_cat_knowledge: "Knowledge Base",
-    home_cat_knowledge_desc: "Steel structure design, fabrication, installation",
-    home_cat_resources: "Resources",
-    home_cat_resources_desc: "Standards, calculators, supplier directory",
     // Status badges
     status_building: "Under Construction",
     status_signed: "Just Signed",
@@ -159,39 +191,71 @@ const i18n = {
     opt_under1b: "Under $1B",
   },
   zh: {
-    // Navigation
+    nav_main: "主导航",
     nav_home: "首页",
-    nav_epc: "EPC动态",
     nav_daily: "每日简报",
+    nav_epc: "EPC 动态",
+    nav_projects: "项目地图",
     nav_supply: "供应链地图",
     nav_knowledge: "技术知识",
     nav_resources: "资源中心",
+    nav_community: "供需与问答",
     nav_about: "关于",
-    nav_projects: "项目地图",
-    nav_contact: "联系",
+    nav_contact: "联系我们",
+    menu_open: "展开菜单",
+    menu_close: "收起菜单",
+    search_open: "站内搜索",
+    search_close: "关闭搜索",
+    search_placeholder: "搜索项目、栏目和主题",
+    search_empty: "没有找到结果，请换个关键词。",
+    theme_dark: "切换到深色模式",
+    theme_light: "切换到浅色模式",
+    language_switch: "切换到英文",
+    home_title: "全球钢结构项目情报",
+    home_subtitle: "跟踪 EPC 项目和供应链，查阅投标要点与实用模板。",
+    home_map_link: "探索项目地图",
+    home_read: "阅读简报",
+    home_tools: "项目工具",
+    workflow_track: "EPC 项目",
+    workflow_track_desc: "查阅总包商与项目档案",
+    workflow_supply: "供应链地图",
+    workflow_supply_desc: "定位钢厂、加工厂和港口",
+    workflow_review: "投标审查",
+    workflow_review_desc: "核对供货范围与技术要求",
+    workflow_prepare: "工作模板",
+    workflow_prepare_desc: "下载审查清单与澄清台账",
+    home_brief_heading: "行业简报",
+    home_brief_link: "全部简报",
+    home_archive_date: "历史期次",
+    home_latest_date: "简报日期",
+    home_stale_note: "往期内容，项目进展以公告为准。",
+    home_source: "来源",
+    home_project: "项目",
+    home_brief_fallback: "查阅往期简报及原始来源。",
+    home_section_epc: "EPC 项目动态",
+    home_announcement: "公告",
+    project_search: "例如 Kiewit、海上风电",
+    home_epc_notice: "2026 年 7 月收录",
+    home_view_all: "全部项目",
+    epc_louisiana: "美国路易斯安那州",
+    epc_texas: "美国得克萨斯州",
+    epc_bc: "加拿大不列颠哥伦比亚省",
+    epc_modules: "模块化液化生产线",
+    epc_steel: "主体钢结构",
+    epc_fabrication: "模块制作",
+    search_project_history: "历史项目",
+    search_epc_archive: "EPC 历史档案",
+    search_daily_archive: "简报档案",
+    brief_editions: "按日期查看简报",
+    brief_reader_notice: "引用项目进展前，请先核对简报日期。",
+    resource_future: "工程计算器和自动化文件审查仍在规划中。",
     // Footer
     footer_copyright: "© 2026 steelstructure.ai · 钢结构行业信息平台",
     footer_about: "关于本站",
     footer_contact: "联系我们",
-    // Search
-    search_placeholder: "搜索项目、公司、技术...",
     // Language
     lang_en: "EN",
     lang_cn: "中文",
-    // Home page
-    home_title: "钢结构行业信息平台",
-    home_subtitle: "全球EPC总包商动态 · 行业资讯 · 技术知识库",
-    home_cta: "查看EPC动态 →",
-    home_section_epc: "最新EPC动态",
-    home_view_all: "查看全部 →",
-    home_cat_epc: "EPC总包商动态",
-    home_cat_epc_desc: "全球主要EPC公司项目追踪",
-    home_cat_daily: "每日简报",
-    home_cat_daily_desc: "行业每日必读的5分钟摘要",
-    home_cat_knowledge: "技术知识库",
-    home_cat_knowledge_desc: "钢结构设计、制作、安装全流程",
-    home_cat_resources: "资源中心",
-    home_cat_resources_desc: "标准规范、计算工具、供应商名录",
     // Status badges
     status_building: "施工中",
     status_signed: "刚签约",
@@ -351,28 +415,7 @@ Object.assign(i18n.en, {
   "resource_supply_desc": "Explore mills, fabricators and logistics nodes.",
   "resource_briefs": "Brief archive",
   "resource_briefs_desc": "Read dated signals and return to their original sources.",
-  "resource_future": "Engineering calculators and automated document review are planned; they are not available in this edition.",
-  "workflow_track": "Track an opportunity",
-  "workflow_track_desc": "Projects, EPCs and dated public signals.",
-  "workflow_review": "Review an inquiry",
-  "workflow_review_desc": "Scope, material, fabrication and delivery questions.",
-  "workflow_prepare": "Prepare the working registers",
-  "workflow_prepare_desc": "Tender checklists and clarification templates.",
-  "home_archive_date": "Archive preview",
-  "home_latest_date": "Latest sourced brief",
-  "brief_reader_notice": "Dated public-source briefs. Check the issue date before using project status information.",
-  "brief_editions": "Previous sourced issues",
   "brief_legacy": "Other historical summaries",
-  "home_stale_note": "Historical issue; project status may have changed.",
-  "home_source": "Original source",
-  "home_title": "Steelstructure.ai",
-  "home_subtitle": "Project intelligence and tender-review knowledge for steel structure teams.",
-  "home_section_epc": "EPC project references",
-  "home_cat_resources_desc": "Review templates and official reference links",
-  "home_brief_heading": "Published industry brief",
-  "home_brief_link": "Read brief & archive",
-  "home_brief_fallback": "Read the dated brief and its original sources in the archive.",
-  "home_epc_notice": "Historical project snapshots; check the EPC page and original announcements for subsequent developments."
 });
 Object.assign(i18n.zh, {
   "library_search": "查找主题",
@@ -407,80 +450,65 @@ Object.assign(i18n.zh, {
   "resource_supply_desc": "查看钢厂、制造商与物流节点。",
   "resource_briefs": "简报档案",
   "resource_briefs_desc": "阅读带日期的项目线索并追溯原始来源。",
-  "resource_future": "工程计算器与自动化文件审查仍在规划中，本版尚未提供。",
-  "workflow_track": "跟踪项目机会",
-  "workflow_track_desc": "串联项目、EPC 与带日期的公开线索。",
-  "workflow_review": "审查询价文件",
-  "workflow_review_desc": "核对范围、材料、制作与交付问题。",
-  "workflow_prepare": "准备工作台账",
-  "workflow_prepare_desc": "获取投标审查与技术澄清模板。",
-  "home_archive_date": "历史简报预览",
-  "home_latest_date": "最近收录的有来源简报",
-  "brief_reader_notice": "以下简报整理自公开来源，引用项目状态前请核对期次日期。",
-  "brief_editions": "往期有来源简报",
   "brief_legacy": "其他历史摘要",
-  "home_stale_note": "历史期次，项目状态可能已变化。",
-  "home_source": "原始来源",
-  "home_title": "Steelstructure.ai",
-  "home_subtitle": "面向钢结构团队的项目情报与投标审查知识。",
-  "home_section_epc": "EPC 项目参考",
-  "home_cat_resources_desc": "审查模板与官方参考入口",
-  "home_brief_heading": "已发布的行业简报",
-  "home_brief_link": "阅读简报与档案",
-  "home_brief_fallback": "前往档案阅读带日期的简报及原始来源。",
-  "home_epc_notice": "历史项目快照；后续进展请查阅 EPC 页面与原始公告。"
 });
 
-let currentLang = localStorage.getItem('site-lang') || 'en';
+// Short, page-specific copy stays with its English counterpart in the HTML.
+const englishText = new WeakMap();
+const initialTitle = document.title;
+const defaultLang = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const savedLang = readPreference('site-lang');
+let currentLang = ['en', 'zh'].includes(savedLang) ? savedLang : defaultLang;
+
+function readPreference(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+function savePreference(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Settings still work in this tab. */ }
+}
 
 function setLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem('site-lang', lang);
+  currentLang = lang === 'zh' ? 'zh' : 'en';
+  savePreference('site-lang', currentLang);
   applyTranslations();
-  updateLangButton();
-  window.dispatchEvent(new CustomEvent('site-language-change', { detail: { lang } }));
+  window.dispatchEvent(new CustomEvent('site-language-change', { detail: { lang: currentLang } }));
 }
 
 function t(key) {
-  return i18n[currentLang][key] || i18n['en'][key] || key;
+  return i18n[currentLang][key] || i18n.en[key] || key;
 }
 
 function applyTranslations() {
-  // Navigation links
+  const chinese = currentLang === 'zh';
+  document.documentElement.lang = chinese ? 'zh-CN' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    const val = t(key);
-    if (el.tagName === 'INPUT') {
-      el.placeholder = val;
-    } else if (el.tagName === 'A' || el.tagName === 'BUTTON') {
-      // For links, update text content but preserve child elements if any
-      const hasChildren = el.querySelector('*');
-      if (!hasChildren) {
-        el.textContent = val;
-      }
-    } else {
-      el.textContent = val;
-    }
+    const value = t(el.dataset.i18n);
+    if (el.matches('input, textarea')) el.placeholder = value;
+    else el.textContent = value;
   });
-
-  // Update html lang attribute
-  document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
-}
-
-function updateLangButton() {
-  const btn = document.getElementById('lang-toggle');
-  if (btn) {
-    btn.textContent = currentLang === 'en' ? '中文' : 'EN';
-    btn.title = currentLang === 'en' ? '切换到中文' : 'Switch to English';
+  document.querySelectorAll('[data-zh]').forEach(el => {
+    if (!englishText.has(el)) englishText.set(el, el.textContent);
+    el.textContent = chinese ? el.dataset.zh : englishText.get(el);
+  });
+  document.querySelectorAll('[data-label]').forEach(el => {
+    el.setAttribute('aria-label', t(el.dataset.label));
+    if (el.tagName === 'BUTTON') el.title = t(el.dataset.label);
+  });
+  const langButton = document.getElementById('lang-toggle');
+  if (langButton) {
+    const label = langButton.querySelector('span') || langButton;
+    label.textContent = chinese ? 'EN' : '中文';
+    label.lang = chinese ? 'en' : 'zh-CN';
+    langButton.title = t('language_switch');
+    langButton.setAttribute('aria-label', langButton.title);
   }
+  const heading = document.querySelector('h1')?.textContent.trim() || document.querySelector('.nav-links .active')?.textContent;
+  document.title = heading ? heading + ' | Steelstructure.ai' : initialTitle;
 }
 
 function toggleLanguage() {
   setLanguage(currentLang === 'en' ? 'zh' : 'en');
 }
 
-// Initialize on DOM ready
-document.addEventListener('DOMContentLoaded', () => {
-  applyTranslations();
-  updateLangButton();
-});
+document.addEventListener('DOMContentLoaded', applyTranslations);

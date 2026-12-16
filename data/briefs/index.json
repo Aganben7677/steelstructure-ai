@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Steel structure brief · Procurement, fabrication and EPC",
+    "path": "data/briefs/2026-12-16.json",
+    "translations": {
+      "zh": {
+        "title": "钢结构简报 · 采购、制造与工程承包"
+      }
+    },
+    "hasProjects": true
+  },
+  {
     "date": "2026-06-18",
     "title": "Daily Steel Structure Brief - 2026-06-18",
     "path": "data/briefs/2026-06-18.json",

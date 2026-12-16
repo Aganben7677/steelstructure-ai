@@ -1,1 +1,9 @@
 /.local/
+/data/announcements.json
+*.sqlite3
+*.sqlite3-*
+__pycache__/
+.env
+.env.*
+/对话附件/
+/*对话*2026-10-30.md

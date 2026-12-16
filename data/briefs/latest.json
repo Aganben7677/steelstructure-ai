@@ -1,293 +1,439 @@
 {
-  "date": "2026-06-18",
-  "title": "Daily Steel Structure Brief - 2026-06-18",
-  "summary": "Semiconductor megafab construction, US LNG expansion, Mozambique FLNG, Qatar LNG execution risk, and AI data center buildout are the strongest public project signals for steel structure fabricators this week.",
-  "generatedAt": "2026-06-18T20:30:00-06:00",
+  "date": "2026-12-16",
+  "title": "Steel structure brief · Procurement, fabrication and EPC",
+  "summary": "Six projects covered in seven announcements from 8–15 December 2026. Lucara reports structural steel procurement at Karowe. In Germany, Gennaker has named the manufacturers of its monopiles and transition pieces. The questions below are for supplier follow-up. None of the announcements invites bids for steelwork.",
   "language": "en",
   "translations": {
     "zh": {
-      "title": "每日钢结构简报 - 2026-06-18",
-      "summary": "本期重点关注半导体巨型工厂建设、美国 LNG 扩建、莫桑比克 FLNG、卡塔尔 LNG 执行风险，以及 AI 数据中心建设潮对钢结构制造企业的潜在机会。"
+      "title": "钢结构简报 · 采购、制造与工程承包",
+      "summary": "本期根据 2026 年 12 月 8 日至 15 日的七份公告，梳理六个海外项目的进展。Karowe 矿已推进结构钢采购，德国 Gennaker 风场已明确单桩和过渡段制造商。下文列出供应商可跟进的问题，所引公告均未发布钢结构招标邀请。"
     }
   },
   "sections": [
     {
-      "title": "Today's Project Signals",
-      "translations": { "zh": { "title": "今日项目线索" } },
+      "kind": "steel",
+      "title": "Steel procurement and fabrication",
+      "translations": {
+        "zh": {
+          "title": "钢材采购与钢结构制造"
+        }
+      },
       "items": [
         {
-          "signalId": "2026-06-18-micron-bechtel-ny-semiconductor",
-          "headline": "Micron selects Bechtel for the first phase EPC of its New York semiconductor megafab",
-          "company": "Micron / Bechtel",
-          "region": "North America",
-          "country": "United States",
-          "sector": "Semiconductor / Advanced manufacturing",
-          "value": "Micron says the New York project is planned to become the largest semiconductor manufacturing facility in the United States; Bechtel will mobilize immediately at White Pine Commerce Park.",
-          "progress": "Micron and Bechtel announced the EPC partnership on June 10, 2026. The project has moved from groundbreaking and early site activity into the next construction phase.",
-          "whyItMatters": "Semiconductor fabs are among the most technically demanding industrial buildings and require high certainty in schedule, interfaces, cleanroom systems, utilities, and construction sequencing.",
-          "impact": "Potential steel-related demand includes large industrial buildings, utility racks, cleanroom support steel, equipment platforms, pipe supports, secondary steel, modular supports, and high-tolerance fabrication.",
-          "followUp": "Track Bechtel procurement channels, package split, structural steel subcontracting, modularization strategy, MEP rack packages, and local supply-chain outreach in New York.",
-          "entityRefs": {
-            "projects": ["micron-new-york-semiconductor-megafab"],
-            "owners": ["micron"],
-            "epcs": ["bechtel"]
-          },
-          "translations": {
-            "zh": {
-              "headline": "Micron 选择 Bechtel 作为纽约半导体巨型工厂第一阶段 EPC 合作方",
-              "region": "北美",
-              "country": "美国",
-              "sector": "半导体 / 先进制造",
-              "value": "Micron 称该纽约项目规划成为美国最大的半导体制造设施；Bechtel 将立即进驻 White Pine Commerce Park。",
-              "progress": "Micron 与 Bechtel 于 2026 年 6 月 10 日宣布 EPC 合作，项目从破土和早期现场活动进入下一阶段建设。",
-              "whyItMatters": "半导体工厂属于技术要求最高的工业建筑之一，对进度确定性、接口、洁净室系统、公用工程和施工组织要求极高。",
-              "impact": "潜在钢结构需求包括大型工业厂房、公用工程管廊、洁净室支撑钢结构、设备平台、管道支撑、次钢构、模块支撑和高精度制作。",
-              "followUp": "关注 Bechtel 采购渠道、包件拆分、钢结构分包、模块化策略、MEP 管架包以及纽约本地供应链招募。"
-            }
-          },
-          "sources": [
-            { "name": "Bechtel", "url": "https://www.bechtel.com/press-releases/micron-selects-bechtel-as-construction-partner-for-historic-new-york-semiconductor-project/" }
-          ]
-        },
-        {
-          "signalId": "2026-06-18-technip-energies-coral-norte-flng",
-          "headline": "Technip Energies wins Coral Norte FLNG EPCIC contract offshore Mozambique",
-          "company": "Technip Energies / Eni and partners",
+          "signalId": "2026-12-16-karowe-materials-handling",
+          "signalType": "steel_procurement",
+          "headline": "Karowe mine advances structural steel procurement",
+          "project": "Karowe underground mine",
+          "company": "Lucara Diamond",
+          "country": "Botswana",
           "region": "Africa",
-          "country": "Mozambique",
-          "sector": "FLNG / Offshore gas",
-          "value": "Engineering, procurement, construction, installation and commissioning contract for the Coral Norte floating LNG project.",
-          "progress": "Technip Energies announced the EPCIC award for Coral Norte FLNG on June 8, 2026.",
-          "whyItMatters": "FLNG awards are compact but fabrication-intensive. They bring demand for topsides modules, marine interfaces, heavy lifting, integration, and offshore-grade QA/QC.",
-          "impact": "Relevant opportunities may include module steel, process skids, pipe supports, equipment support frames, offshore coating systems, lifting lugs, access steel, and integration supports.",
-          "followUp": "Track module fabrication strategy, yard selection, subcontracting model, Eni partner approvals, marine logistics, and heavy-lift schedule.",
+          "location": "Karowe Diamond Mine",
+          "sector": "Mining",
+          "stage": "Procurement in progress",
+          "progress": "Lucara reports that both shafts are operating. It is procuring structural steel, conveyor components and other equipment as it prepares to build the permanent underground materials handling system.",
+          "impact": "The mine owner has confirmed steel procurement for the underground conveying system. It has not identified a steel fabricator or disclosed tonnage.",
+          "followUp": "Ask whether conveyor supports and access platforms come with the equipment or will be purchased separately. Request the package list before estimating quantities.",
+          "potentialPackages": [
+            "Conveyor support steel",
+            "Access platforms"
+          ],
+          "confidence": "high",
           "entityRefs": {
-            "projects": ["coral-norte-flng"],
-            "owners": ["eni"],
-            "epcs": ["technip-energies"]
+            "projects": [
+              "karowe-underground"
+            ],
+            "owners": [
+              "lucara-diamond"
+            ],
+            "epcs": []
           },
           "translations": {
             "zh": {
-              "headline": "Technip Energies 获莫桑比克 Coral Norte FLNG 项目 EPCIC 合同",
+              "headline": "博茨瓦纳 Karowe 矿推进结构钢采购",
+              "project": "Karowe 地下矿",
+              "company": "Lucara Diamond",
+              "country": "博茨瓦纳",
               "region": "非洲",
-              "country": "莫桑比克",
-              "sector": "FLNG / 海上天然气",
-              "value": "Coral Norte 浮式 LNG 项目的工程、采购、建造、安装和调试合同。",
-              "progress": "Technip Energies 于 2026 年 6 月 8 日宣布获得 Coral Norte FLNG 的 EPCIC 合同。",
-              "whyItMatters": "FLNG 项目体量紧凑但制作密集，通常涉及上部模块、海工接口、重吊、总装和海工级质量控制。",
-              "impact": "相关机会可能包括模块钢结构、工艺撬块、管道支撑、设备支架、海工防腐、吊耳、通道钢结构和集成支撑。",
-              "followUp": "关注模块制作策略、场地选择、分包模式、Eni 伙伴批准、海运物流和重吊计划。"
+              "location": "Karowe 钻石矿",
+              "sector": "矿业",
+              "stage": "采购推进中",
+              "progress": "Lucara 表示，生产井和通风井均已投入运行。矿方正在为井下永久物料输送系统施工做准备，推进结构钢、输送机部件及配套设备采购。",
+              "impact": "业主已确认井下输送系统涉及结构钢采购，尚未披露钢结构制造商或采购吨位。",
+              "followUp": "先向采购方索取分包清单，确认输送机支架和检修平台是随设备供货还是单独采购，再核算工程量。"
             }
           },
           "sources": [
-            { "name": "Reuters", "url": "https://www.reuters.com/business/energy/technip-energies-wins-mozambique-lng-contract-eni-partners-2026-06-08/" }
+            {
+              "name": "Lucara Diamond",
+              "url": "https://lucaradiamond.com/newsroom/news-releases/lucara-continues-to-advance-karowe-underground-pro-122943/",
+              "date": "2026-12-15"
+            }
           ]
         },
         {
-          "signalId": "2026-06-18-bechtel-cheniere-sabine-pass-train-7",
-          "headline": "Bechtel advances Cheniere Sabine Pass Train 7 into EPC phase under LNTP",
-          "company": "Bechtel / Cheniere",
-          "region": "North America",
+          "signalId": "2026-12-16-brunei-ptas-offshore",
+          "signalType": "services_contract",
+          "headline": "PTAS Aker signs five-year offshore services deal in Brunei",
+          "project": "BSP offshore facilities",
+          "company": "PTAS Aker Solutions",
+          "country": "Brunei",
+          "region": "Southeast Asia",
+          "location": "BSP offshore assets",
+          "sector": "Offshore maintenance",
+          "stage": "Services contract signed",
+          "progress": "Brunei Shell Petroleum contracted PTAS Aker Solutions for maintenance, turnarounds and construction. The parties are starting mobilisation and plan to begin full service on 1 July 2027.",
+          "impact": "The contract includes fabrication and offshore work. Confirm whether individual work orders include replacement supports or access platforms.",
+          "followUp": "Check the local contractor’s supplier qualification process and ask how much notice fabricators receive before each shutdown.",
+          "potentialPackages": [
+            "Replacement supports",
+            "Access steel"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "bsp-offshore-maintenance"
+            ],
+            "owners": [
+              "brunei-shell-petroleum"
+            ],
+            "epcs": [
+              "ptas-aker-solutions"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "PTAS Aker 签订文莱海上设施五年服务合同",
+              "project": "文莱壳牌海上设施",
+              "company": "PTAS Aker Solutions",
+              "country": "文莱",
+              "region": "东南亚",
+              "location": "文莱壳牌海上作业区",
+              "sector": "海工检修",
+              "stage": "服务合同已签署",
+              "progress": "文莱壳牌石油公司委托 PTAS Aker Solutions 承担日常维护、停产检修及施工。双方开始动员和交接，计划于 2027 年 7 月 1 日全面履约。",
+              "impact": "合同包括预制和海上施工。具体工单是否包含支架或通行平台更换，尚需核实。",
+              "followUp": "了解当地承包商的供应商准入流程，确认每次停产检修前能给预制厂留出多少备料和制作时间。"
+            }
+          },
+          "sources": [
+            {
+              "name": "Aker Solutions",
+              "url": "https://www.akersolutions.com/news/news-archive/2026/aker-solutions-signs-brownfield-services-contract-in-brunei/",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-16-gennaker-monopiles",
+          "signalType": "fabrication_start",
+          "headline": "EEW starts production of 63 monopiles for Gennaker",
+          "project": "Gennaker offshore wind farm",
+          "company": "EEW SPC · Dajin Heavy Industry · Seaway 7",
+          "country": "Germany",
+          "region": "Europe",
+          "location": "German Baltic Sea · fabrication in Rostock",
+          "sector": "Offshore wind",
+          "stage": "Fabrication started",
+          "progress": "Gennaker reports that EEW Special Pipe Constructions has started work in Rostock on the monopiles for 63 turbines in the German Baltic Sea. The project pairs each pile with a transition piece.",
+          "impact": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+          "followUp": "Check delivery sequences with the named contractors. Confirm who supplies transport frames and temporary supports before treating them as a separate order.",
+          "potentialPackages": [
+            "Monopiles",
+            "Transition pieces"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "gennaker-offshore-wind"
+            ],
+            "owners": [
+              "skyborn-renewables",
+              "stadtwerke-muenchen"
+            ],
+            "epcs": [
+              "eew-spc",
+              "dajin-heavy-industry",
+              "seaway-7"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "德国 Gennaker 风场 63 根单桩启动制造",
+              "project": "Gennaker 海上风电场",
+              "company": "EEW SPC · 大金重工 · Seaway 7",
+              "country": "德国",
+              "region": "欧洲",
+              "location": "德国波罗的海海域，单桩在罗斯托克生产",
+              "sector": "海上风电",
+              "stage": "已启动制造",
+              "progress": "项目方披露，EEW Special Pipe Constructions 已在罗斯托克启动单桩制造。项目位于德国波罗的海海域，共 63 台风机，每根单桩配一件过渡段。",
+              "impact": "单桩由 EEW 制造，63 件过渡段由大金重工制造，基础构件的运输和安装由 Seaway 7 负责。",
+              "followUp": "跟踪三方交货批次，核实运输工装和临时支撑由谁供货，避免把已定厂的基础构件列为待投标项目。"
+            }
+          },
+          "sources": [
+            {
+              "name": "Gennaker",
+              "url": "https://www.owf-gennaker.de/news/fabrication-for-the-gennaker-owf-starts-in-rostock-eew-to-manufacture-63-monopiles-for-offshore-wind-farm",
+              "date": "2026-12-10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "epc",
+      "title": "Engineering and construction contracts",
+      "translations": {
+        "zh": {
+          "title": "设计、采购与工程承包"
+        }
+      },
+      "items": [
+        {
+          "signalId": "2026-12-16-argentina-lng-ngl-early-works",
+          "signalType": "early_works_award",
+          "headline": "McDermott wins early work for Argentina LNG’s liquids plant",
+          "project": "Argentina LNG · NGL plant",
+          "company": "McDermott",
+          "country": "Argentina",
+          "region": "South America",
+          "location": "Río Negro Province",
+          "sector": "Gas processing",
+          "stage": "Early works awarded",
+          "progress": "After completing front-end engineering for the Río Negro plant, McDermott expects to start detailed engineering and advance long-lead purchases for the project sponsors. McDermott has not announced an award for the full execution phase.",
+          "impact": "Pipe racks and equipment supports are worth tracking as the design develops. The announcement does not specify a steelwork package.",
+          "followUp": "Check when the procurement team will issue a package register and whether module fabricators or site contractors will supply the racks.",
+          "potentialPackages": [
+            "Pipe racks",
+            "Equipment supports"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "argentina-lng-ngl"
+            ],
+            "owners": [
+              "eni",
+              "ypf",
+              "xrg"
+            ],
+            "epcs": [
+              "mcdermott"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "McDermott 获阿根廷 LNG 项目天然气凝液厂前期合同",
+              "project": "阿根廷 LNG 天然气凝液厂",
+              "company": "McDermott",
+              "country": "阿根廷",
+              "region": "南美洲",
+              "location": "里奥内格罗省",
+              "sector": "天然气处理",
+              "stage": "前期工作授标",
+              "progress": "McDermott 已完成里奥内格罗省天然气凝液厂的前端工程设计。本次获授前期工作，预计将开展详细设计并推进长周期物项采购，完整工程实施合同仍待确认。",
+              "impact": "详细设计阶段可跟踪管廊和设备支架的供货划分。公告尚未列出独立钢结构标包。",
+              "followUp": "跟踪采购包清单的发布日期，核实管廊由模块制造厂配套供货，还是交由现场承包商采购。"
+            }
+          },
+          "sources": [
+            {
+              "name": "McDermott",
+              "url": "https://www.mcdermott.com/press-release-detail/123082/mcdermott-awarded-early-activities-argentina-lng-ngl-plant",
+              "date": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-16-broadwing-construction",
+          "signalType": "construction_start",
+          "headline": "Kiewit leads EPC as Broadwing starts construction in Illinois",
+          "project": "Broadwing Energy",
+          "company": "Kiewit Power Constructors",
           "country": "United States",
-          "sector": "LNG",
-          "value": "Train 7 is planned at about 5 MTPA, with about 1 MTPA boil-off gas re-liquefaction; Reuters reported a USD 4.69B EPC contract.",
-          "progress": "Bechtel received Limited Notice to Proceed for Train 7 at Sabine Pass, and full construction is expected to begin in early 2027.",
-          "whyItMatters": "The LNTP pushes the project beyond early market tracking and into the EPC preparation window where procurement strategy and package planning become more visible.",
-          "impact": "The project supports demand for LNG module steel, pipe racks, equipment supports, flare and OSBL structures, access steel, coating, fireproofing, and Gulf Coast logistics capacity.",
-          "followUp": "Track FID, FERC conditions, full NTP, procurement package release, module yard activity, and Cheniere-Bechtel supplier engagement.",
-          "entityRefs": {
-            "projects": ["cheniere-sabine-pass-train-7"],
-            "owners": ["cheniere"],
-            "epcs": ["bechtel"]
-          },
-          "translations": {
-            "zh": {
-              "headline": "Bechtel 获 Cheniere Sabine Pass Train 7 有限开工通知，项目进入 EPC 阶段",
-              "region": "北美",
-              "country": "美国",
-              "sector": "LNG",
-              "value": "Train 7 规划约 5 MTPA，并含约 1 MTPA BOG 再液化；Reuters 报道 EPC 合同约 46.9 亿美元。",
-              "progress": "Bechtel 已获得 Sabine Pass Train 7 的有限开工通知，全面施工预计 2027 年初开始。",
-              "whyItMatters": "LNTP 使项目从早期跟踪进入 EPC 准备窗口，采购策略和包件规划会逐步清晰。",
-              "impact": "该项目可能带来 LNG 模块钢结构、管廊、设备支撑、火炬及 OSBL 结构、通道钢结构、涂装、防火和 Gulf Coast 物流产能需求。",
-              "followUp": "关注 FID、FERC 条件、全面开工通知、采购包释放、模块场地活动和 Cheniere-Bechtel 供应商接触。"
-            }
-          },
-          "sources": [
-            { "name": "Bechtel", "url": "https://www.bechtel.com/press-releases/bechtel-greenlit-for-sabine-pass-liquefaction-expansion-in-southwest-louisiana/" },
-            { "name": "Reuters", "url": "https://www.reuters.com/business/energy/cheniere-signs-deal-with-bechtel-expand-us-lng-export-capacity-2026-05-28/" }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "EPC & Contractor Moves",
-      "translations": { "zh": { "title": "EPC与承包商动态" } },
-      "items": [
-        {
-          "signalId": "2026-06-18-mcdermott-qatarenergy-nfe-execution-risk",
-          "headline": "McDermott says QatarEnergy North Field East work continued through regional disruption",
-          "company": "McDermott / QatarEnergy",
-          "region": "Middle East",
-          "country": "Qatar",
-          "sector": "LNG / Offshore infrastructure",
-          "value": "Offshore infrastructure feeding gas from Qatar's North Field to LNG trains at Ras Laffan.",
-          "progress": "McDermott's CEO told Reuters the company did not stop work on its NFE scope despite operational constraints and expects to deliver its portion on schedule once conditions stabilize.",
-          "whyItMatters": "Execution risk in the Gulf can affect fabrication delivery, shipping, offshore installation windows, and EPC schedule confidence even when construction continues.",
-          "impact": "Steel structure fabricators should watch offshore platforms, subsea support structures, pipe racks, logistics, marine transport, and site integration risk around Qatar LNG expansion.",
-          "followUp": "Track Strait of Hormuz shipping normalization, Ras Laffan repair priorities, McDermott offshore milestones, Technip-led onshore LNG train progress, and any schedule knock-on effects.",
-          "entityRefs": {
-            "projects": ["qatarenergy-north-field-east-offshore"],
-            "owners": ["qatarenergy"],
-            "epcs": ["mcdermott"]
-          },
-          "translations": {
-            "zh": {
-              "headline": "McDermott 称 QatarEnergy North Field East 工作在地区扰动期间仍持续推进",
-              "region": "中东",
-              "country": "卡塔尔",
-              "sector": "LNG / 海上基础设施",
-              "value": "负责将 Qatar North Field 天然气输送至 Ras Laffan LNG 装置的海上基础设施。",
-              "progress": "McDermott CEO 告诉 Reuters，尽管存在运营限制，公司并未停止 NFE 范围内工作，并预计条件稳定后按计划交付其范围。",
-              "whyItMatters": "海湾地区执行风险会影响制作交付、海运、海上安装窗口和 EPC 进度确定性，即使现场工作没有完全停止。",
-              "impact": "钢结构制造企业应关注海上平台、海底支撑结构、管廊、物流、海运和 Qatar LNG 扩建的现场集成风险。",
-              "followUp": "跟踪霍尔木兹海峡运输恢复、Ras Laffan 修复优先级、McDermott 海上节点、Technip 牵头的陆上 LNG train 进度及连锁影响。"
-            }
-          },
-          "sources": [
-            { "name": "Reuters", "url": "https://www.reuters.com/world/middle-east/mcdermott-expects-deliver-qatarenergy-expansion-project-time-post-conflict-says-2026-06-16/" }
-          ]
-        },
-        {
-          "signalId": "2026-06-18-technip-energies-commonwealth-lng-fntp",
-          "headline": "Commonwealth LNG gives Technip Energies FNTP for 9.5 MTPA modular LNG project",
-          "company": "Technip Energies / Commonwealth LNG",
           "region": "North America",
-          "country": "United States",
-          "sector": "LNG",
-          "value": "Major EPC contract above EUR 1B revenue for Technip Energies; six identical liquefaction trains using SnapLNG by T.EN.",
-          "progress": "After FID, FNTP enables Technip Energies to move from initial activities into full execution.",
-          "whyItMatters": "Replicated modular train design can accelerate procurement but also creates strict dimensional, interface, transport, and repeatability requirements.",
-          "impact": "Relevant for modular steel supports, pipe racks, equipment structures, shipping frames, lifting points, fabrication jigs, coating, and interface control.",
-          "followUp": "Watch modular package release, fabrication yard selection, procurement timing, transport route constraints, and quality documentation requirements.",
+          "location": "Decatur, Illinois",
+          "sector": "Power and carbon capture",
+          "stage": "Construction underway",
+          "progress": "Low Carbon Infrastructure has taken the final investment decision on the Decatur cogeneration plant. Construction has begun, with Kiewit as EPC contractor. Mitsubishi Heavy Industries Group will supply the gas turbine, carbon capture equipment and a modular CO₂ compression package.",
+          "impact": "The CO₂ compression package is modular. The split between steel supplied with the package and steel installed on site affects the bid quantity.",
+          "followUp": "Compare the equipment vendor’s scope with Kiewit’s drawings for the skid base, external pipe supports and maintenance platforms. Flag overlaps before pricing.",
+          "potentialPackages": [
+            "Compressor package supports",
+            "Access platforms",
+            "Pipe racks"
+          ],
+          "confidence": "high",
           "entityRefs": {
-            "projects": ["commonwealth-lng-project"],
-            "owners": ["commonwealth-lng"],
-            "epcs": ["technip-energies"]
+            "projects": [
+              "broadwing-energy"
+            ],
+            "owners": [
+              "low-carbon-infrastructure"
+            ],
+            "epcs": [
+              "kiewit-power-constructors",
+              "mhi-group"
+            ]
           },
           "translations": {
             "zh": {
-              "headline": "Commonwealth LNG 向 Technip Energies 发出 9.5 MTPA 模块化 LNG 项目 FNTP",
-              "region": "北美",
+              "headline": "美国 Broadwing 项目开工，Kiewit 承担 EPC",
+              "project": "Broadwing 热电联产项目",
+              "company": "Kiewit Power Constructors",
               "country": "美国",
-              "sector": "LNG",
-              "value": "Technip Energies 定义为 major EPC，收入超过 10 亿欧元；项目采用 6 条相同液化列和 SnapLNG 模块化方案。",
-              "progress": "FID 后，FNTP 使 Technip Energies 从初期活动转入全面执行。",
-              "whyItMatters": "复制式模块化 train 设计有利于加快采购，但对尺寸、接口、运输和重复制造一致性提出更高要求。",
-              "impact": "与模块钢支撑、管廊、设备结构、运输框架、吊点、制作胎架、涂装和接口控制高度相关。",
-              "followUp": "关注模块包释放、制作场地选择、采购时间、运输路线限制和质量文件要求。"
+              "region": "北美洲",
+              "location": "伊利诺伊州迪凯特",
+              "sector": "电力与碳捕集",
+              "stage": "已开工",
+              "progress": "开发商 Low Carbon Infrastructure 已对迪凯特热电联产项目作出最终投资决定，工程已开工。Kiewit 承担 EPC，三菱重工集团将供应燃气轮机、碳捕集设备和模块化二氧化碳压缩机组。",
+              "impact": "二氧化碳压缩设备按模块化成套供货。设备自带钢构件与现场安装钢结构如何划分，会直接影响报价工程量。",
+              "followUp": "对照设备商供货清单与 Kiewit 的图纸，逐项核实撬座、外接管架和检修平台是否重复计入报价。"
             }
           },
           "sources": [
-            { "name": "Technip Energies", "url": "https://investors.technipenergies.com/news-releases/news-release-details/technip-energies-receives-full-notice-proceed-major-epc-contract" }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Steel Structure Opportunities",
-      "translations": { "zh": { "title": "钢结构机会" } },
-      "items": [
-        {
-          "signalId": "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand",
-          "headline": "Opportunity: advanced manufacturing and AI infrastructure are becoming steel-intensive growth markets",
-          "region": "North America / Australia",
-          "sector": "Data centers / Semiconductor / Industrial buildings",
-          "progress": "Micron's New York megafab, Meta's Tulsa data center, and Firmus Technologies' proposed Bell Bay AI Factory all point to continuing industrial-scale AI and compute infrastructure investment.",
-          "whyItMatters": "These projects are not traditional steel plants, but they require large buildings, utility infrastructure, power interfaces, platforms, racks, equipment supports, and strict construction sequencing.",
-          "impact": "Steel fabricators with industrial building, MEP rack, access steel, secondary steel, embedded plate, equipment platform, and modular support capability may find new demand outside oil and gas.",
-          "followUp": "Track data center zoning, power availability, EPC/construction partners, prefabricated MEP rack packages, substation work, and local contractor qualification.",
-          "entityRefs": {
-            "projects": ["micron-new-york-semiconductor-megafab", "meta-tulsa-data-center", "firmus-bell-bay-ai-factory"],
-            "owners": ["micron", "meta", "firmus-technologies"],
-            "epcs": ["bechtel"]
-          },
-          "translations": {
-            "zh": {
-              "headline": "机会：先进制造和 AI 基础设施正在成为钢结构密集型增长市场",
-              "region": "北美 / 澳大利亚",
-              "sector": "数据中心 / 半导体 / 工业建筑",
-              "progress": "Micron 纽约巨型工厂、Meta Tulsa 数据中心，以及 Firmus Technologies 在 Bell Bay 拟建的 AI Factory，都显示 AI 与算力基础设施投资仍在工业化推进。",
-              "whyItMatters": "这些项目不是传统钢厂或油气项目，但需要大型建筑、公用工程、供电接口、平台、管架、设备支撑和严格施工组织。",
-              "impact": "具备工业厂房、MEP 管架、通道钢结构、次钢构、预埋件、设备平台和模块支撑能力的钢结构企业，有机会进入油气之外的新需求。",
-              "followUp": "关注数据中心审批、供电容量、EPC/施工合作方、预制 MEP 管架包、变电站工程和本地承包商资格。"
+            {
+              "name": "Mitsubishi Heavy Industries",
+              "url": "https://www.mhi.com/news/261210.html",
+              "date": "2026-12-10"
+            },
+            {
+              "name": "I Squared Capital",
+              "url": "https://isquaredcapital.com/news/low-carbon-infra-final-investment-decision-commit-to-build-broadwing-energy/",
+              "date": "2026-12-09"
             }
-          },
-          "sources": [
-            { "name": "Bechtel", "url": "https://www.bechtel.com/press-releases/micron-selects-bechtel-as-construction-partner-for-historic-new-york-semiconductor-project/" },
-            { "name": "Reuters", "url": "https://www.reuters.com/technology/meta-breaks-ground-over-1-billion-data-center-oklahomas-tulsa-2026-04-21/" },
-            { "name": "Herald Sun", "url": "https://www.heraldsun.com.au/news/tasmania/tech-firm-to-build-second-massive-ai-factory-on-former-gunns-mill-site/news-story/7737099cbfb4cb165356556b94e6ad75" }
           ]
         },
         {
-          "signalId": "2026-06-18-gulf-logistics-lng-delivery-buffer-risk",
-          "headline": "Risk: Gulf logistics and LNG schedule uncertainty require stronger delivery buffers",
-          "region": "Middle East / Global LNG supply chain",
-          "sector": "LNG / Offshore / Modular construction",
-          "progress": "Reuters reporting on QatarEnergy and McDermott highlights that project execution may continue, but shipping flows and regional logistics can still constrain schedule certainty.",
-          "whyItMatters": "For fabricators, uninterrupted site activity does not remove delivery risk. Steel packages may still face export timing, marine routing, site access, and installation-window uncertainty.",
-          "impact": "Tender assumptions should include buffers for sea freight, heavy-lift availability, coating repair windows, storage, documentation, and expediting.",
-          "followUp": "Monitor Hormuz shipping, Qatar LNG repair priorities, EPC schedule updates, offshore installation campaigns, and procurement instructions from main contractors.",
+          "signalId": "2026-12-16-fcl-fluor-engineering-procurement",
+          "signalType": "engineering_procurement_award",
+          "headline": "Fluor wins engineering and procurement work for FCL in Canada",
+          "project": "FCL carbon capture",
+          "company": "Fluor",
+          "country": "Canada",
+          "region": "North America",
+          "location": "Saskatchewan",
+          "sector": "Industrial carbon capture",
+          "stage": "Engineering and procurement awarded",
+          "progress": "Federated Co-operatives Limited selected Fluor for engineering and procurement after the early works phase. The Saskatchewan project will use Fluor’s Econamine FG Plus technology. The release does not identify a construction contractor.",
+          "impact": "The design and procurement award gives suppliers a contact for equipment interfaces. Responsibility for site steelwork remains unclear.",
+          "followUp": "Ask which access platforms are included with the process equipment and whether Fluor or a separate contractor will purchase interconnecting pipe supports.",
+          "potentialPackages": [
+            "Equipment access platforms",
+            "Pipe supports"
+          ],
+          "confidence": "high",
           "entityRefs": {
-            "projects": ["qatarenergy-north-field-east-offshore"],
-            "owners": ["qatarenergy"],
-            "epcs": ["mcdermott"]
+            "projects": [
+              "fcl-saskatchewan-carbon-capture"
+            ],
+            "owners": [
+              "federated-co-operatives"
+            ],
+            "epcs": [
+              "fluor"
+            ]
           },
           "translations": {
             "zh": {
-              "headline": "风险：海湾物流与 LNG 进度不确定性要求更强交付缓冲",
-              "region": "中东 / 全球 LNG 供应链",
-              "sector": "LNG / 海工 / 模块化施工",
-              "progress": "Reuters 对 QatarEnergy 和 McDermott 的报道显示，项目执行可能仍在推进，但海运和地区物流仍会影响进度确定性。",
-              "whyItMatters": "对制造厂而言，现场没有完全停工并不等于交付风险消失。钢结构包仍可能面临出口时间、航线、现场准入和安装窗口不确定性。",
-              "impact": "报价和执行假设中应考虑海运、重吊、涂装修补窗口、堆存、文件和催交缓冲。",
-              "followUp": "持续关注霍尔木兹海峡运输、Qatar LNG 修复优先级、EPC 进度更新、海上安装活动和总包采购指令。"
+              "headline": "Fluor 获加拿大 FCL 碳捕集项目设计采购合同",
+              "project": "FCL 碳捕集项目",
+              "company": "Fluor",
+              "country": "加拿大",
+              "region": "北美洲",
+              "location": "萨斯喀彻温省",
+              "sector": "工业碳捕集",
+              "stage": "设计及采购授标",
+              "progress": "前期工作结束后，Federated Co-operatives Limited 将工程设计与采购交给 Fluor。项目位于萨斯喀彻温省，将采用 Fluor 的 Econamine FG Plus 技术。公告未说明施工承包商。",
+              "impact": "核对设备接口时已有明确的设计采购责任方，现场钢结构施工范围仍需确认。",
+              "followUp": "确认工艺设备是否自带操作平台，并核实连接管线的支架由 Fluor 采购还是由后续承包商采购。"
             }
           },
           "sources": [
-            { "name": "Reuters - McDermott / QatarEnergy", "url": "https://www.reuters.com/world/middle-east/mcdermott-expects-deliver-qatarenergy-expansion-project-time-post-conflict-says-2026-06-16/" },
-            { "name": "Reuters - QatarEnergy LNG restart", "url": "https://www.reuters.com/business/energy/qatarenergy-ready-restart-lng-output-reach-current-capacity-one-month-source-2026-06-16/" }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Follow-up Watch",
-      "translations": { "zh": { "title": "后续关注" } },
-      "items": [
-        {
-          "signalId": "2026-06-18-bechtel-industrial-workload-follow-up",
-          "headline": "Follow Bechtel's two-track industrial workload: LNG in Louisiana and semiconductor manufacturing in New York",
-          "progress": "Bechtel is visible in both energy infrastructure and advanced manufacturing project signals this month.",
-          "whyItMatters": "If large EPCs are active across LNG, semiconductor, data center, and battery sectors at the same time, qualified fabrication capacity may become more valuable.",
-          "impact": "Fabricators should prepare capability statements by sector: LNG modules, industrial buildings, cleanroom support steel, MEP racks, heavy coating, fireproofing, and export logistics.",
-          "followUp": "Prepare a target-client list covering Bechtel, Technip Energies, McDermott, data center builders, semiconductor EPC partners, and local package contractors.",
-          "entityRefs": {
-            "projects": ["micron-new-york-semiconductor-megafab", "cheniere-sabine-pass-train-7"],
-            "owners": ["micron", "cheniere"],
-            "epcs": ["bechtel"]
-          },
-          "translations": {
-            "zh": {
-              "headline": "跟踪 Bechtel 双主线工业工作量：路易斯安那 LNG 与纽约半导体制造",
-              "progress": "本月 Bechtel 同时出现在能源基础设施和先进制造项目信号中。",
-              "whyItMatters": "当大型 EPC 同时活跃于 LNG、半导体、数据中心和电池等行业时，合格制造产能的价值会提高。",
-              "impact": "制造厂应按行业准备能力文件：LNG 模块、工业厂房、洁净室支撑钢结构、MEP 管架、重防腐、防火和出口物流。",
-              "followUp": "建立目标客户清单，覆盖 Bechtel、Technip Energies、McDermott、数据中心建设方、半导体 EPC 伙伴和本地包件承包商。"
+            {
+              "name": "Fluor",
+              "url": "https://newsroom.fluor.com/news-releases/news-details/2026/Fluor-Awarded-Engineering-and-Procurement-Contract-for-Carbon-Capture-Project-with-Federated-Co-operatives-Limited-in-Canada/default.aspx",
+              "date": "2026-12-08"
             }
-          }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "entities": {
+    "owners": {
+      "lucara-diamond": {
+        "name": "Lucara Diamond Corp.",
+        "type": "Mine owner"
+      },
+      "brunei-shell-petroleum": {
+        "name": "Brunei Shell Petroleum",
+        "type": "Offshore operator"
+      },
+      "skyborn-renewables": {
+        "name": "Skyborn Renewables",
+        "type": "Offshore wind developer"
+      },
+      "stadtwerke-muenchen": {
+        "name": "Stadtwerke München",
+        "type": "Utility / project partner"
+      },
+      "eni": {
+        "name": "Eni",
+        "type": "Project sponsor"
+      },
+      "ypf": {
+        "name": "YPF",
+        "type": "Project sponsor"
+      },
+      "xrg": {
+        "name": "XRG",
+        "type": "Project sponsor"
+      },
+      "low-carbon-infrastructure": {
+        "name": "Low Carbon Infrastructure",
+        "type": "Power project developer"
+      },
+      "federated-co-operatives": {
+        "name": "Federated Co-operatives Limited",
+        "type": "Industrial client"
+      }
+    },
+    "epcs": {
+      "ptas-aker-solutions": {
+        "name": "PTAS Aker Solutions",
+        "type": "Offshore maintenance and construction contractor"
+      },
+      "eew-spc": {
+        "name": "EEW Special Pipe Constructions",
+        "type": "Monopile fabricator"
+      },
+      "dajin-heavy-industry": {
+        "name": "Dajin Heavy Industry",
+        "type": "Transition piece fabricator"
+      },
+      "seaway-7": {
+        "name": "Seaway 7",
+        "type": "Transport and installation contractor"
+      },
+      "mcdermott": {
+        "name": "McDermott",
+        "type": "Engineering and construction contractor"
+      },
+      "kiewit-power-constructors": {
+        "name": "Kiewit Power Constructors",
+        "type": "Power EPC contractor"
+      },
+      "mhi-group": {
+        "name": "Mitsubishi Heavy Industries Group",
+        "type": "Power and carbon capture equipment supplier"
+      },
+      "fluor": {
+        "name": "Fluor",
+        "type": "Engineering and procurement contractor"
+      }
+    }
+  },
+  "generatedAt": "2026-12-16T17:23:51+08:00"
 }

@@ -1,0 +1,9 @@
+[Unit]
+Description=Steelstructure.ai brief at 07:00 Asia/Shanghai
+[Timer]
+OnCalendar=*-*-* 07:00:00 Asia/Shanghai
+Unit=steelstructure@brief.service
+Persistent=true
+AccuracySec=30s
+[Install]
+WantedBy=timers.target

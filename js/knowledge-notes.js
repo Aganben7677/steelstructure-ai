@@ -114,6 +114,11 @@
       element('blockquote', pick(note.question), body);
       const resource = element('a', pick(['Tender review templates', '投标审查模板']), body);
       resource.href = 'resources.html#templates';
+      body.append(' · ');
+      const guide = element('a', pick(['Open full guide', '阅读专题']), body);
+      guide.href = 'guides/' + note.id + '-' + (currentLang === 'zh' ? 'zh' : 'en') + '.html';
+      body.append(' · ');
+      element('a', pick(['Ask the community', '向同行提问']), body).href = 'community.html#new-question';
     });
     filter();
   }

@@ -49,37 +49,9 @@ body {
     var(--bg-primary);
 }
 
-nav {
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-}
-
-.logo {
-  color: var(--text-primary);
-  letter-spacing: -0.055em;
-}
-
-.logo span {
-  color: var(--accent);
-}
-
-.nav-links a {
-  border-radius: 999px;
-  padding: 8px 10px;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  background: rgba(22, 163, 74, 0.1);
-  color: var(--accent);
-}
-
-.btn-icon,
-.hamburger,
 .btn-sm,
 .filter-select,
-.range-input,
-.search-box input {
+.range-input {
   border-radius: 12px;
 }
 
@@ -337,8 +309,7 @@ nav {
 .contact-card,
 .brief-panel,
 .brief-archive,
-.category-section,
-.search-box {
+.category-section {
   border-radius: 18px;
 }
 
@@ -411,11 +382,6 @@ nav {
 }
 
 @media (max-width: 768px) {
-  .nav-links a {
-    border-radius: 0;
-    padding: 12px 0;
-  }
-
   .hero {
     background:
       linear-gradient(180deg, rgba(2, 6, 23, 0.95) 0%, rgba(5, 46, 35, 0.76) 70%, rgba(5, 46, 35, 0.32) 100%),

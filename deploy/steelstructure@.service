@@ -1,0 +1,32 @@
+[Unit]
+Description=Steelstructure.ai verified announcements (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=steelbrief
+Group=steelbrief
+WorkingDirectory=/opt/steelstructure/current
+Environment=STEEL_STATE_DIR=/var/lib/steelstructure/state
+Environment=STEEL_SITE_DIR=/var/lib/steelstructure/site
+Environment=STEEL_EXPORT_DIR=/srv/steelstructure/feeds
+Environment=TZ=Asia/Shanghai
+EnvironmentFile=-/etc/steelstructure/automation.env
+ExecStart=/usr/bin/python3 -B /opt/steelstructure/current/deploy/refresh.py --mode %i
+UMask=0077
+TimeoutStartSec=15min
+MemoryMax=300M
+CPUQuota=55%
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/steelstructure /srv/steelstructure/feeds
+RestrictSUIDSGID=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=

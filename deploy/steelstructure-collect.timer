@@ -1,0 +1,9 @@
+[Unit]
+Description=Steelstructure.ai collect at 18:00 Asia/Shanghai
+[Timer]
+OnCalendar=*-*-* 18:00:00 Asia/Shanghai
+Unit=steelstructure@collect.service
+Persistent=true
+AccuracySec=30s
+[Install]
+WantedBy=timers.target

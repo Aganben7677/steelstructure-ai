@@ -1,24 +1,32 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Daily Itinerary Log - steelstructure.ai</title>
-<meta name="description" content="每日行程记录、轨迹地图、行程档案与本地审计痕迹。" />
+<meta name="description" content="Log trips on a route map, keep records in this browser and export them as JSON or CSV." />
 <link rel="canonical" href="https://steelstructure.ai/itinerary.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="steelstructure.ai" />
 <meta property="og:title" content="Daily Itinerary Log - steelstructure.ai" />
-<meta property="og:description" content="每日行程记录、轨迹地图、行程档案与本地审计痕迹。" />
+<meta property="og:description" content="Log trips on a route map, keep records in this browser and export them as JSON or CSV." />
 <meta property="og:url" content="https://steelstructure.ai/itinerary.html" />
-<link rel="stylesheet" href="css/style.css" />
-<link rel="stylesheet" href="css/brand-refresh.css?v=2" />
-<link rel="stylesheet" href="css/logo-update.css?v=20260907" />
+<link rel="stylesheet" href="css/style.css?v=20261216" />
+<link rel="stylesheet" href="css/brand-refresh.css?v=20261216" />
+<link rel="stylesheet" href="css/logo-update.css?v=20261216" />
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=3" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-.map-wrapper{display:flex;height:calc(100vh - 72px);margin-top:72px;background:var(--bg-primary)}
+.map-wrapper{display:flex;height:calc(100vh - var(--nav-height, 76px));margin-top:var(--nav-height, 76px);background:var(--bg-primary)}
+.map-wrapper .grid-2 > div,.map-sidebar input,.map-sidebar select{min-width:0}
+.map-sidebar .trip-times{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.map-sidebar .point-item,.map-sidebar .record-card,.map-note{overflow-wrap:anywhere}
+.map-wrapper #map > span[data-zh]{display:none}
+.map-wrapper #map.map-unavailable{display:grid;place-items:center;background:var(--bg-secondary);padding:24px;text-align:center;color:var(--text-secondary)}
+.map-wrapper #map.map-unavailable > span[data-zh]{display:block}
+@media(max-width:980px){.map-wrapper #map.map-unavailable{display:none}}
+@media(min-width:981px){.map-note{max-width:calc(100% - 450px)}}
 .map-sidebar{width:390px;background:var(--card-bg);border-right:1px solid var(--border);padding:16px;overflow-y:auto;flex-shrink:0}
 .map-sidebar h1{font-size:1.35rem;line-height:1.25;margin:0 0 8px;color:var(--text-primary)}
 .map-sidebar p{font-size:.85rem;color:var(--text-secondary);line-height:1.55;margin:0 0 12px}
@@ -38,10 +46,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 </style>
 </head>
 <body>
-<nav>
+<nav aria-label="Main navigation" data-label="nav_main">
   <div class="nav-inner">
-    <a href="index.html" class="logo">steelstructure<span>.ai</span></a>
-<ul class="nav-links">
+    <a href="index.html" class="logo" aria-label="Steelstructure.ai"></a>
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="index.html" data-i18n="nav_home">Home</a></li>
       <li><a href="daily.html" data-i18n="nav_daily">Daily Brief</a></li>
       <li><a href="epc.html" data-i18n="nav_epc">EPC News</a></li>
@@ -49,64 +57,346 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <li><a href="supply-map.html" data-i18n="nav_supply">Supply Map</a></li>
       <li><a href="knowledge.html" data-i18n="nav_knowledge">Knowledge</a></li>
       <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+      <li><a href="community.html" data-i18n="nav_community">Community</a></li>
       <li><a href="about.html" data-i18n="nav_about">About</a></li>
     </ul>
-    <div class="nav-actions"><button class="btn-icon" id="theme-toggle" title="Toggle Theme" aria-label="Toggle theme">🌙</button><a href="sign-in.html" class="btn-icon" title="Sign In" aria-label="Sign in" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">👤</a><button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button></div>
+    <div class="nav-actions">
+      <button type="button" class="btn-icon" id="search-btn" data-label="search_open" aria-label="Search" aria-haspopup="dialog" aria-controls="search-overlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9.3 9.3 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="lang-toggle" aria-label="Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+        <span lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </nav>
 
+<dialog id="search-overlay" aria-label="Search" data-label="search_open">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="search-input" data-i18n="search_placeholder" data-label="search_open" placeholder="Search pages and topics" autocomplete="off" autofocus/>
+    <button type="button" class="btn-icon" id="search-close" data-label="search_close" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="site-search-results" id="search-results" aria-live="polite"></div>
+</dialog>
+
 <div class="map-wrapper">
   <aside class="map-sidebar">
-    <h1>每日行程记录与轨迹地图</h1>
-    <p>使用与主站项目地图相同的 Leaflet + CARTO 底图。点击地图添加轨迹点，保存后生成本地档案、时间戳和 SHA-256 哈希痕迹。</p>
+    <h1 data-zh="每日行程记录与轨迹地图">Itinerary log and route map</h1>
+    <p id="route-instructions" data-zh="点击地图或使用当前位置添加轨迹点。至少添加两个点后，即可在此浏览器中保存带时间戳和 SHA-256 哈希值的行程。">Click the map or use your current location to add at least two points. Save the trip in this browser with a timestamp and SHA-256 hash.</p>
 
+    <p hidden id="route-unavailable" role="status" data-zh="地图暂时无法加载。你仍可使用当前位置添加轨迹点，或查看、导出本机保存的行程。">The map could not load. You can still add points with your current location, browse saved trips and export your records.</p>
     <div class="form-section">
-      <h2>行程信息</h2>
-      <div class="grid-2"><div><label for="recorder">记录人 *</label><input id="recorder" placeholder="例如：Ben" /></div><div><label for="traveler">出行人 *</label><input id="traveler" placeholder="例如：Ben / 客户" /></div></div>
-      <div class="grid-2"><div><label for="startTime">开始时间 *</label><input id="startTime" type="datetime-local" /></div><div><label for="endTime">结束时间</label><input id="endTime" type="datetime-local" /></div></div>
-      <label for="locationText">地点 / 区域 *</label><input id="locationText" placeholder="例如：广州南站 → 工厂 → 客户办公室" />
-      <div class="grid-2"><div><label for="travelMode">出行方式 *</label><select id="travelMode"><option>商务拜访</option><option>通勤</option><option>项目现场</option><option>物流/送货</option><option>个人出行</option><option>其他</option></select></div><div><label for="vehicle">交通工具 *</label><select id="vehicle"><option>汽车</option><option>出租车/网约车</option><option>地铁</option><option>高铁/火车</option><option>飞机</option><option>步行</option><option>其他</option></select></div></div>
-      <label for="reason">事由 *</label><textarea id="reason" placeholder="例如：客户拜访、项目协调、现场检查、供应商考察等"></textarea>
-      <div class="notice">当前是静态网页版本，记录保存在本机浏览器 localStorage。若后续需要多人、多设备、不可篡改审计，需要接入数据库或后端。</div>
+      <h2 data-zh="行程信息">Trip details</h2>
+      <div class="grid-2">
+        <div>
+          <label for="recorder" data-zh="记录人 *">Recorded by *</label>
+          <input id="recorder" placeholder="Name or initials" data-placeholder-zh="姓名或缩写" />
+        </div>
+        <div>
+          <label for="traveler" data-zh="出行人 *">Traveler *</label>
+          <input id="traveler" placeholder="Colleague / client" data-placeholder-zh="同事或客户" />
+        </div>
+      </div>
+      <div class="grid-2 trip-times">
+        <div><label for="startTime" data-zh="开始时间 *">Start time *</label><input id="startTime" type="datetime-local" /></div>
+        <div><label for="endTime" data-zh="结束时间">End time</label><input id="endTime" type="datetime-local" /></div>
+      </div>
+      <label for="locationText" data-zh="地点 / 区域 *">Location or area *</label>
+      <input id="locationText" placeholder="Station → factory → client office" data-placeholder-zh="广州南站 → 工厂 → 客户办公室" />
+      <div class="grid-2">
+        <div>
+          <label for="travelMode" data-zh="出行方式 *">Trip type *</label>
+          <select id="travelMode">
+            <option value="商务拜访" data-zh="商务拜访">Business visit</option>
+            <option value="通勤" data-zh="通勤">Commute</option>
+            <option value="项目现场" data-zh="项目现场">Project site</option>
+            <option value="物流/送货" data-zh="物流/送货">Delivery</option>
+            <option value="个人出行" data-zh="个人出行">Personal trip</option>
+            <option value="其他" data-zh="其他">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="vehicle" data-zh="交通工具 *">Transport *</label>
+          <select id="vehicle">
+            <option value="汽车" data-zh="汽车">Car</option>
+            <option value="出租车/网约车" data-zh="出租车/网约车">Taxi / ride-hail</option>
+            <option value="地铁" data-zh="地铁">Metro</option>
+            <option value="高铁/火车" data-zh="高铁/火车">Train</option>
+            <option value="飞机" data-zh="飞机">Plane</option>
+            <option value="步行" data-zh="步行">On foot</option>
+            <option value="其他" data-zh="其他">Other</option>
+          </select>
+        </div>
+      </div>
+      <label for="reason" data-zh="事由 *">Purpose *</label>
+      <textarea id="reason" placeholder="Client visit, project meeting, inspection or supplier visit" data-placeholder-zh="客户拜访、项目协调、现场检查或供应商考察"></textarea>
+      <div class="notice" data-zh="记录仅保存在此设备当前浏览器的本地存储中。清除浏览器数据前请先导出备份。多人协作、跨设备访问和防篡改审计需要后端支持。">Records stay in this browser on this device. Export a backup before clearing browser data. Shared access, syncing and tamper-resistant audits require a backend.</div>
     </div>
 
     <div class="form-section">
-      <h2>轨迹点 <span id="point-count" style="float:right;color:var(--text-light);font-size:.78rem;">0 个点</span></h2>
-      <div class="btn-row"><button class="btn-sm" id="locateBtn" type="button">📍 使用当前位置</button><button class="btn-sm" id="undoPointBtn" type="button">↩️ 撤销点</button><button class="btn-sm danger" id="clearPathBtn" type="button">清空</button></div>
+      <h2><span data-zh="轨迹点">Route points</span><span id="point-count" style="float:right;color:var(--text-light);font-size:.78rem;">0 points</span></h2>
+      <div class="btn-row">
+        <button class="btn-sm" id="locateBtn" type="button" data-zh="使用当前位置">Use my location</button>
+        <button class="btn-sm" id="undoPointBtn" type="button" data-zh="撤销上一个点">Undo last point</button>
+        <button class="btn-sm danger" id="clearPathBtn" type="button" data-zh="清空">Clear</button>
+      </div>
       <div class="point-list" id="pointList" style="margin-top:10px;"></div>
-      <div class="btn-row"><button class="btn-sm primary" id="saveBtn" type="button">💾 保存行程记录</button></div>
+      <div class="btn-row"><button class="btn-sm primary" id="saveBtn" type="button" data-zh="保存行程记录">Save trip</button></div>
     </div>
 
     <div class="form-section">
-      <h2>档案统计</h2>
-      <div class="stat-grid"><div class="stat-box"><strong id="recordTotal">0</strong><span>行程档案</span></div><div class="stat-box"><strong id="pointTotal">0</strong><span>轨迹点</span></div><div class="stat-box"><strong id="auditTotal">0</strong><span>审计痕迹</span></div></div>
-      <div class="btn-row"><button class="btn-sm" id="exportJsonBtn" type="button">导出 JSON</button><button class="btn-sm" id="exportCsvBtn" type="button">导出 CSV</button><button class="btn-sm" id="showAllBtn" type="button">显示全部轨迹</button></div>
+      <h2 data-zh="档案统计">Archive totals</h2>
+      <div class="stat-grid">
+        <div class="stat-box"><strong id="recordTotal">0</strong><span data-zh="行程档案">Trips</span></div>
+        <div class="stat-box"><strong id="pointTotal">0</strong><span data-zh="轨迹点">Points</span></div>
+        <div class="stat-box"><strong id="auditTotal">0</strong><span data-zh="审计记录">Audit entries</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-sm" id="exportJsonBtn" type="button" data-zh="导出 JSON">Export JSON</button>
+        <button class="btn-sm" id="exportCsvBtn" type="button" data-zh="导出 CSV">Export CSV</button>
+        <button class="btn-sm" id="showAllBtn" type="button" data-zh="显示全部轨迹">Show all routes</button>
+      </div>
     </div>
 
     <div class="form-section">
-      <h2>历史记录</h2>
-      <input id="filterInput" placeholder="搜索记录人、出行人、地点、事由" />
+      <h2><label for="filterInput" style="font:inherit;color:inherit;text-transform:none" data-zh="历史记录">Trip history</label></h2>
+      <input id="filterInput" placeholder="Search by name, location or purpose" data-placeholder-zh="搜索记录人、出行人、地点或事由" />
       <div class="record-list" id="recordList" style="margin-top:10px;"></div>
     </div>
   </aside>
-  <div id="map"></div>
-  <div class="map-note" id="active-route-name">点击地图添加轨迹点</div>
-  <div class="legend-bar"><div class="legend-item"><div class="legend-dot" style="background:#2563eb"></div>当前草稿轨迹</div><div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div>全部历史轨迹</div><div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div>选中历史轨迹</div></div>
+  <div id="map"><span data-zh="暂时无法加载地图，请检查网络连接后重新加载页面。">Map unavailable. Check your connection and reload the page.</span></div>
+  <div class="map-note" id="active-route-name"></div>
+  <div class="legend-bar">
+    <div class="legend-item"><div class="legend-dot" style="background:#2563eb"></div><span data-zh="当前草稿轨迹">Draft route</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div><span data-zh="全部历史轨迹">All saved routes</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div><span data-zh="选中历史轨迹">Selected route</span></div>
+  </div>
 </div>
-<footer style="margin-top:0"><div class="footer-inner"><div class="footer-left">© 2026 steelstructure.ai · Daily Itinerary Log</div><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></footer>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
+    <div class="footer-links">
+      <a href="community.html" data-i18n="nav_community">Community</a>
+      <a href="about.html" data-i18n="footer_about">About</a>
+      <a href="contact.html" data-i18n="footer_contact">Contact</a>
+    </div>
+  </div>
+</footer>
 <div class="toast" id="toast"></div>
-<script src="js/i18n.js?v=20260907"></script>
-<script src="js/main.js?v=20260907"></script>
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/main.js?v=20261216b"></script>
+<script src="js/map-tiles.js?v=1"></script>
 <script>
-const STORAGE_KEY='steelstructure_itinerary_records_v1';const AUDIT_KEY='steelstructure_itinerary_audit_v1';let records=loadArray(STORAGE_KEY),audits=loadArray(AUDIT_KEY),draftPoints=[],activeRecordId=null;const fields={recorder:el('recorder'),traveler:el('traveler'),startTime:el('startTime'),endTime:el('endTime'),locationText:el('locationText'),travelMode:el('travelMode'),vehicle:el('vehicle'),reason:el('reason'),filterInput:el('filterInput')};
-const map=L.map('map').setView([23.1291,113.2644],5);const isDark=document.documentElement.classList.contains('dark');const tileUrl=isDark?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';L.tileLayer(tileUrl,{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
-const draftLayer=L.layerGroup().addTo(map),historyLayer=L.layerGroup().addTo(map);setDefaultStartTime();renderAll();map.on('click',e=>addDraftPoint(e.latlng.lat,e.latlng.lng,'地图点击'));el('locateBtn').addEventListener('click',useCurrentLocation);el('undoPointBtn').addEventListener('click',undoPoint);el('clearPathBtn').addEventListener('click',clearDraftPath);el('saveBtn').addEventListener('click',saveRecord);el('exportJsonBtn').addEventListener('click',exportJson);el('exportCsvBtn').addEventListener('click',exportCsv);el('showAllBtn').addEventListener('click',()=>showAllRoutes(true));fields.filterInput.addEventListener('input',renderRecordList);
-function el(id){return document.getElementById(id)}function loadArray(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}}function saveArray(k,v){localStorage.setItem(k,JSON.stringify(v))}function setDefaultStartTime(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());fields.startTime.value=d.toISOString().slice(0,16)}function toast(m){const t=el('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}function addDraftPoint(lat,lng,source){draftPoints.push({lat:+lat.toFixed(6),lng:+lng.toFixed(6),source,addedAt:new Date().toISOString()});redrawDraftPath();renderPointList()}function redrawDraftPath(){draftLayer.clearLayers();draftPoints.forEach((p,i)=>L.circleMarker([p.lat,p.lng],{radius:7,color:'#2563eb',weight:2,fillColor:'#fff',fillOpacity:.95}).bindPopup(`<strong>草稿点 ${i+1}</strong><br>${p.lat}, ${p.lng}<br>${escapeHtml(p.source)}`).addTo(draftLayer));if(draftPoints.length>=2)L.polyline(draftPoints.map(p=>[p.lat,p.lng]),{color:'#2563eb',weight:5,opacity:.88}).addTo(draftLayer)}function renderPointList(){el('point-count').textContent=`${draftPoints.length} 个点`;const l=el('pointList');l.replaceChildren();if(!draftPoints.length){l.innerHTML='<div class="point-item">尚未添加轨迹点，请点击地图。</div>';return}draftPoints.forEach((p,i)=>{const d=document.createElement('div');d.className='point-item';d.textContent=`#${i+1} ${p.source}｜${p.lat}, ${p.lng}`;l.appendChild(d)})}function undoPoint(){draftPoints.pop();redrawDraftPath();renderPointList()}function clearDraftPath(){draftPoints=[];redrawDraftPath();renderPointList()}function useCurrentLocation(){if(!navigator.geolocation){toast('当前浏览器不支持定位');return}toast('正在获取当前位置...');navigator.geolocation.getCurrentPosition(p=>{addDraftPoint(p.coords.latitude,p.coords.longitude,'浏览器定位');map.setView([p.coords.latitude,p.coords.longitude],14);toast('已添加当前位置')},()=>toast('无法获取定位，请检查浏览器权限'),{enableHighAccuracy:true,timeout:10000,maximumAge:30000})}
-async function saveRecord(){for(const k of ['recorder','traveler','startTime','locationText','travelMode','vehicle','reason']){if(!String(fields[k].value||'').trim()){toast('请完整填写必填信息');fields[k].focus();return}}if(draftPoints.length<2){toast('请至少添加 2 个轨迹点');return}const createdAt=new Date().toISOString();const r={id:`ITN-${createdAt.replace(/[-:.TZ]/g,'').slice(0,14)}-${Math.random().toString(16).slice(2,8).toUpperCase()}`,createdAt,updatedAt:createdAt,recorder:fields.recorder.value.trim(),traveler:fields.traveler.value.trim(),startTime:fields.startTime.value,endTime:fields.endTime.value,locationText:fields.locationText.value.trim(),travelMode:fields.travelMode.value,vehicle:fields.vehicle.value,reason:fields.reason.value.trim(),path:draftPoints.slice(),pointCount:draftPoints.length,source:'GitHub Pages static itinerary log',userAgent:navigator.userAgent};r.hash=await sha256(JSON.stringify(r));records.push(r);const a={action:'CREATE_RECORD',recordId:r.id,recordHash:r.hash,timestamp:createdAt,recorder:r.recorder,traveler:r.traveler};a.hash=await sha256(JSON.stringify(a));audits.push(a);saveArray(STORAGE_KEY,records);saveArray(AUDIT_KEY,audits);activeRecordId=r.id;clearDraftPath();fields.reason.value='';renderAll();displayRecord(r.id);toast('已保存，并生成哈希痕迹')}
-async function sha256(text){if(!crypto.subtle)return'sha256-unavailable';const data=new TextEncoder().encode(text);const h=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')}function renderAll(){renderPointList();renderStats();renderRecordList();showAllRoutes(false)}function renderStats(){el('recordTotal').textContent=records.length;el('pointTotal').textContent=records.reduce((s,r)=>s+(r.path?r.path.length:0),0);el('auditTotal').textContent=audits.length}function renderRecordList(){const q=fields.filterInput.value.trim().toLowerCase(),l=el('recordList');l.replaceChildren();const arr=records.slice().reverse().filter(r=>!q||`${r.recorder} ${r.traveler} ${r.locationText} ${r.reason} ${r.travelMode} ${r.vehicle}`.toLowerCase().includes(q));if(!arr.length){l.innerHTML='<div class="point-item">暂无历史记录。</div>';return}arr.forEach(r=>{const c=document.createElement('div');c.className=`record-card ${r.id===activeRecordId?'active':''}`;c.innerHTML=`<strong>${escapeHtml(r.locationText)}</strong>${formatDate(r.startTime)} · ${escapeHtml(r.traveler)}<div class="record-tags"><span>记录人：${escapeHtml(r.recorder)}</span><span>${escapeHtml(r.travelMode)}</span><span>${escapeHtml(r.vehicle)}</span><span>${r.pointCount} 点</span></div><div class="hash">Hash: ${r.hash}</div>`;c.addEventListener('click',()=>displayRecord(r.id));l.appendChild(c)})}
-function showAllRoutes(showToast){activeRecordId=null;historyLayer.clearLayers();const bounds=[];records.forEach(r=>drawRecord(r,'#16a34a',.42,bounds,false));if(bounds.length)map.fitBounds(bounds,{padding:[28,28]});el('active-route-name').textContent='显示全部历史轨迹';renderRecordList();if(showToast)toast('已显示全部历史轨迹')}function displayRecord(id){activeRecordId=id;historyLayer.clearLayers();const r=records.find(x=>x.id===id);if(!r)return;const bounds=[];drawRecord(r,'#dc2626',.9,bounds,true);if(bounds.length)map.fitBounds(bounds,{padding:[38,38]});el('active-route-name').textContent=`${r.traveler}｜${r.locationText}`;renderRecordList()}function drawRecord(r,color,opacity,bounds,markers){const latlngs=r.path.map(p=>[p.lat,p.lng]);latlngs.forEach(p=>bounds.push(p));if(latlngs.length>=2)L.polyline(latlngs,{color,weight:markers?6:4,opacity}).addTo(historyLayer);if(markers)r.path.forEach((p,i)=>L.circleMarker([p.lat,p.lng],{radius:7,color,weight:2,fillColor:'#fff',fillOpacity:.95}).bindPopup(`<strong>${escapeHtml(r.locationText)}</strong><br>点位：${i+1}/${r.path.length}<br>出行人：${escapeHtml(r.traveler)}<br>事由：${escapeHtml(r.reason)}<br>Hash：${r.hash}`).addTo(historyLayer))}
-function exportJson(){downloadFile(`itinerary-archive-${dateStamp()}.json`,JSON.stringify({exportedAt:new Date().toISOString(),records,audits},null,2),'application/json')}function exportCsv(){const rows=[['id','createdAt','recordHash','recorder','traveler','startTime','endTime','locationText','travelMode','vehicle','reason','pointCount','path']];records.forEach(r=>rows.push([r.id,r.createdAt,r.hash,r.recorder,r.traveler,r.startTime,r.endTime||'',r.locationText,r.travelMode,r.vehicle,r.reason,r.pointCount,JSON.stringify(r.path)]));downloadFile(`itinerary-archive-${dateStamp()}.csv`,rows.map(row=>row.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv;charset=utf-8')}function downloadFile(name,content,type){const b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);toast(`已导出 ${name}`)}function dateStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`}function formatDate(v){const d=new Date(v);return Number.isNaN(d.getTime())?v:d.toLocaleString('zh-CN',{hour12:false})}function escapeHtml(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
-const observer=new MutationObserver(()=>{const dark=document.documentElement.classList.contains('dark');const newUrl=dark?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';map.eachLayer(layer=>{if(layer instanceof L.TileLayer)layer.setUrl(newUrl)})});observer.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+(() => {
+const STORAGE_KEY='steelstructure_itinerary_records_v1';
+const AUDIT_KEY='steelstructure_itinerary_audit_v1';
+let records=loadArray(STORAGE_KEY),audits=loadArray(AUDIT_KEY),draftPoints=[],activeRecordId=null;
+const fields={recorder:el('recorder'),traveler:el('traveler'),startTime:el('startTime'),endTime:el('endTime'),locationText:el('locationText'),travelMode:el('travelMode'),vehicle:el('vehicle'),reason:el('reason'),filterInput:el('filterInput')};
+// Card text and map popups change with the UI. Stored option values and point sources stay unchanged.
+const words = (en, zh) => currentLang === 'zh' ? zh : en;
+const pointCount = n => words(n === 1 ? '1 point' : n + ' points', n + ' 个点');
+const pointSource = source => source === '地图点击' ? words('Map click', source) :
+  source === '浏览器定位' ? words('Browser location', source) : source;
+const placeholders = [...document.querySelectorAll('.map-sidebar [data-placeholder-zh]')]
+  .map(input => [input, input.placeholder]);
+const optionLabels = new Map([...document.querySelectorAll('.map-sidebar option')].map(o => [o.value, o.textContent]));
+const optionText = value => words(optionLabels.get(value) || value, value);
+
+const map = window.L ? L.map('map').setView([23.1291,113.2644], 5) : null;
+const draftLayer = map && L.layerGroup().addTo(map);
+const historyLayer = map && L.layerGroup().addTo(map);
+
+if (map) {
+  siteMapTiles().addTo(map);
+  map.on('click', e => addDraftPoint(e.latlng.lat, e.latlng.lng, '地图点击'));
+} else {
+  el('map').classList.add('map-unavailable');
+  el('route-instructions').hidden = true;
+  el('route-unavailable').hidden = false;
+  document.querySelector('.legend-bar').hidden = true;
+  el('active-route-name').hidden = true;
+  el('showAllBtn').hidden = true;
+}
+
+function updateItineraryLanguage() {
+  for (const [input, en] of placeholders) input.placeholder = words(en, input.dataset.placeholderZh);
+  el('toast').classList.remove('show');
+  renderPointList();
+  renderRecordList();
+  redrawDraftPath();
+  if (map) {
+    const zoomIn = map.zoomControl.getContainer().querySelector('.leaflet-control-zoom-in');
+    const zoomOut = map.zoomControl.getContainer().querySelector('.leaflet-control-zoom-out');
+    for (const [control, label] of [[zoomIn, words('Zoom in', '放大')], [zoomOut, words('Zoom out', '缩小')]]) {
+      control.title = label;
+      control.setAttribute('aria-label', label);
+    }
+    // Refresh popup labels without moving the viewport or changing the selection.
+    const selected = records.find(r => r.id === activeRecordId);
+    if (selected) {
+      historyLayer.clearLayers();
+      drawRecord(selected, '#dc2626', .9, [], true);
+    } else {
+      el('active-route-name').textContent = routeLabel();
+    }
+  }
+}
+function routeLabel() {
+  return records.length ? words('All saved routes', '全部历史轨迹') : words('Click the map to add points', '点击地图添加轨迹点');
+}
+
+setDefaultStartTime();
+renderAll();
+updateItineraryLanguage();
+window.addEventListener('site-language-change', updateItineraryLanguage);
+el('locateBtn').addEventListener('click', useCurrentLocation);
+el('undoPointBtn').addEventListener('click', undoPoint);
+el('clearPathBtn').addEventListener('click', clearDraftPath);
+el('saveBtn').addEventListener('click', saveRecord);
+el('exportJsonBtn').addEventListener('click', exportJson);
+el('exportCsvBtn').addEventListener('click', exportCsv);
+el('showAllBtn').addEventListener('click', () => showAllRoutes(true));
+fields.filterInput.addEventListener('input', renderRecordList);
+
+function el(id){return document.getElementById(id)}
+function loadArray(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}}
+function saveArray(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function setDefaultStartTime(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());fields.startTime.value=d.toISOString().slice(0,16)}
+function toast(m){const t=el('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function addDraftPoint(lat,lng,source){draftPoints.push({lat:+lat.toFixed(6),lng:+lng.toFixed(6),source,addedAt:new Date().toISOString()});redrawDraftPath();renderPointList()}
+function redrawDraftPath() {
+  if (!map) return;
+  draftLayer.clearLayers();
+  draftPoints.forEach((p,i) => L.circleMarker([p.lat,p.lng], {
+    radius:7, color:'#2563eb', weight:2, fillColor:'#fff', fillOpacity:.95
+  }).bindPopup(`<strong>${words('Draft point', '草稿点')} ${i+1}</strong><br>${p.lat}, ${p.lng}<br>${escapeHtml(pointSource(p.source))}`).addTo(draftLayer));
+  if (draftPoints.length >= 2) L.polyline(draftPoints.map(p=>[p.lat,p.lng]), {
+    color:'#2563eb', weight:5, opacity:.88
+  }).addTo(draftLayer);
+}
+function renderPointList() {
+  el('point-count').textContent = pointCount(draftPoints.length);
+  const list = el('pointList');
+  list.replaceChildren();
+  if (!draftPoints.length) {
+    const empty = document.createElement('div');
+    empty.className = 'point-item';
+    empty.textContent = map ? words('Click the map to add your first point.', '点击地图添加第一个轨迹点。')
+      : words('Use your location to add a point.', '使用当前位置添加轨迹点。');
+    list.append(empty);
+    return;
+  }
+  draftPoints.forEach((p,i) => {
+    const row = document.createElement('div');
+    row.className = 'point-item';
+    row.textContent = `#${i+1} ${pointSource(p.source)} · ${p.lat}, ${p.lng}`;
+    list.append(row);
+  });
+}
+function undoPoint() { draftPoints.pop(); redrawDraftPath(); renderPointList(); }
+function clearDraftPath() { draftPoints=[]; redrawDraftPath(); renderPointList(); }
+function useCurrentLocation() {
+  if (!navigator.geolocation) {
+    toast(words('Location services are unavailable in this browser.', '当前浏览器不支持定位'));
+    return;
+  }
+  toast(words('Getting your location…', '正在获取当前位置…'));
+  navigator.geolocation.getCurrentPosition(p => {
+    addDraftPoint(p.coords.latitude, p.coords.longitude, '浏览器定位');
+    map?.setView([p.coords.latitude, p.coords.longitude], 14);
+    toast(words('Current location added.', '已添加当前位置'));
+  }, () => toast(words('Unable to locate you. Check browser permissions.', '无法获取定位，请检查浏览器权限')),
+  {enableHighAccuracy:true, timeout:10000, maximumAge:30000});
+}
+
+async function saveRecord(){for(const k of ['recorder','traveler','startTime','locationText','travelMode','vehicle','reason']){if(!String(fields[k].value||'').trim()){toast(words('Complete the required fields.', '请完整填写必填信息'));fields[k].focus();return}}if(draftPoints.length<2){toast(words('Add at least two route points.', '请至少添加 2 个轨迹点'));return}const createdAt=new Date().toISOString();const r={id:`ITN-${createdAt.replace(/[-:.TZ]/g,'').slice(0,14)}-${Math.random().toString(16).slice(2,8).toUpperCase()}`,createdAt,updatedAt:createdAt,recorder:fields.recorder.value.trim(),traveler:fields.traveler.value.trim(),startTime:fields.startTime.value,endTime:fields.endTime.value,locationText:fields.locationText.value.trim(),travelMode:fields.travelMode.value,vehicle:fields.vehicle.value,reason:fields.reason.value.trim(),path:draftPoints.slice(),pointCount:draftPoints.length,source:'GitHub Pages static itinerary log',userAgent:navigator.userAgent};r.hash=await sha256(JSON.stringify(r));records.push(r);const a={action:'CREATE_RECORD',recordId:r.id,recordHash:r.hash,timestamp:createdAt,recorder:r.recorder,traveler:r.traveler};a.hash=await sha256(JSON.stringify(a));audits.push(a);saveArray(STORAGE_KEY,records);saveArray(AUDIT_KEY,audits);activeRecordId=r.id;clearDraftPath();fields.reason.value='';renderAll();displayRecord(r.id);toast(r.hash === 'sha256-unavailable' ? words('Trip saved without a hash.', '行程已保存，哈希功能暂不可用。') : words('Trip and hash saved.', '已保存行程和哈希值。'))}
+async function sha256(text){if(!crypto.subtle)return'sha256-unavailable';const data=new TextEncoder().encode(text);const h=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function renderAll(){renderPointList();renderStats();renderRecordList();showAllRoutes(false)}
+function renderStats(){el('recordTotal').textContent=records.length;el('pointTotal').textContent=records.reduce((s,r)=>s+(r.path?r.path.length:0),0);el('auditTotal').textContent=audits.length}
+function renderRecordList() {
+  const query = fields.filterInput.value.trim().toLowerCase();
+  const list = el('recordList');
+  list.replaceChildren();
+  const matches = records.slice().reverse().filter(r => !query || [
+    r.recorder, r.traveler, r.locationText, r.reason, r.travelMode, r.vehicle,
+    optionLabels.get(r.travelMode), optionLabels.get(r.vehicle)
+  ].join(' ').toLowerCase().includes(query));
+  if (!matches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'point-item';
+    empty.textContent = query ? words('No matching trips.', '未找到符合条件的行程。') : words('No saved trips yet.', '暂无历史记录。');
+    list.append(empty);
+  }
+  matches.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'record-card' + (r.id === activeRecordId ? ' active' : '');
+    card.innerHTML = `
+      <strong>${escapeHtml(r.locationText)}</strong>
+      ${escapeHtml(formatDate(r.startTime))} · ${escapeHtml(r.traveler)}
+      <div class="record-tags">
+        <span>${words('Recorded by ', '记录人：')}${escapeHtml(r.recorder)}</span>
+        <span>${escapeHtml(optionText(r.travelMode))}</span>
+        <span>${escapeHtml(optionText(r.vehicle))}</span>
+        <span>${escapeHtml(pointCount(r.pointCount))}</span>
+      </div>
+      <div class="hash">${words('Hash ', '哈希值 ')}${escapeHtml(r.hash)}</div>`;
+    card.addEventListener('click', () => displayRecord(r.id));
+    list.append(card);
+  });
+}
+function showAllRoutes(showToast) {
+  activeRecordId = null;
+  if (map) {
+    historyLayer.clearLayers();
+    const bounds = [];
+    records.forEach(r => drawRecord(r, '#16a34a', .42, bounds, false));
+    if (bounds.length) map.fitBounds(bounds, {padding:[28,28]});
+    el('active-route-name').textContent = routeLabel();
+    if (showToast) toast(words('Showing all saved routes.', '已显示全部历史轨迹'));
+  }
+  renderRecordList();
+}
+function displayRecord(id) {
+  const r = records.find(x => x.id === id);
+  if (!r) return;
+  activeRecordId = id;
+  if (map) {
+    historyLayer.clearLayers();
+    const bounds = [];
+    drawRecord(r, '#dc2626', .9, bounds, true);
+    if (bounds.length) map.fitBounds(bounds, {padding:[38,38]});
+    el('active-route-name').textContent = `${r.traveler} · ${r.locationText}`;
+  }
+  renderRecordList();
+}
+function drawRecord(r, color, opacity, bounds, markers) {
+  const latlngs = r.path.map(p => [p.lat,p.lng]);
+  latlngs.forEach(p => bounds.push(p));
+  if (latlngs.length >= 2) L.polyline(latlngs, {color, weight:markers?6:4, opacity}).addTo(historyLayer);
+  if (markers) r.path.forEach((p,i) => L.circleMarker([p.lat,p.lng], {
+    radius:7, color, weight:2, fillColor:'#fff', fillOpacity:.95
+  }).bindPopup(`
+    <strong>${escapeHtml(r.locationText)}</strong>
+    <br>${words('Point', '点位')} ${i+1}/${r.path.length}
+    <br>${words('Traveler', '出行人')} · ${escapeHtml(r.traveler)}
+    <br>${words('Purpose', '事由')} · ${escapeHtml(r.reason)}
+    <br>${words('Hash', '哈希值')} · ${escapeHtml(r.hash)}`).addTo(historyLayer));
+}
+
+function exportJson(){downloadFile(`itinerary-archive-${dateStamp()}.json`,JSON.stringify({exportedAt:new Date().toISOString(),records,audits},null,2),'application/json')}
+function exportCsv(){const rows=[['id','createdAt','recordHash','recorder','traveler','startTime','endTime','locationText','travelMode','vehicle','reason','pointCount','path']];records.forEach(r=>rows.push([r.id,r.createdAt,r.hash,r.recorder,r.traveler,r.startTime,r.endTime||'',r.locationText,r.travelMode,r.vehicle,r.reason,r.pointCount,JSON.stringify(r.path)]));downloadFile(`itinerary-archive-${dateStamp()}.csv`,rows.map(row=>row.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv;charset=utf-8')}
+function downloadFile(name,content,type){const b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);toast(words('Exported ', '已导出 ') + name)}
+function dateStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`}
+function formatDate(v){const d=new Date(v);return Number.isNaN(d.getTime())?v:d.toLocaleString(words('en', 'zh-CN'),{hour12:false})}
+function escapeHtml(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+})();
 </script>
 </body>
 </html>

@@ -1,77 +1,289 @@
 {
   "schemaVersion": "0.1",
   "description": "Owner and client records referenced by Daily Steel Structure Brief signals.",
-  "lastUpdated": "2026-06-18T20:30:00-06:00",
+  "lastUpdated": "2026-12-16T17:23:51+08:00",
   "owners": [
     {
       "ownerId": "micron",
       "name": "Micron",
       "type": "Semiconductor manufacturer",
-      "sectors": ["Semiconductor", "Advanced manufacturing"],
-      "projectRefs": ["micron-new-york-semiconductor-megafab"],
-      "epcRefs": ["bechtel"],
-      "signals": ["2026-06-18-micron-bechtel-ny-semiconductor", "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand", "2026-06-18-bechtel-industrial-workload-follow-up"],
+      "sectors": [
+        "Semiconductor",
+        "Advanced manufacturing"
+      ],
+      "projectRefs": [
+        "micron-new-york-semiconductor-megafab"
+      ],
+      "epcRefs": [
+        "bechtel"
+      ],
+      "signals": [
+        "2026-06-18-micron-bechtel-ny-semiconductor",
+        "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand",
+        "2026-06-18-bechtel-industrial-workload-follow-up"
+      ],
       "steelStructureInterest": "Advanced manufacturing buildings, cleanroom support steel, utility racks, equipment platforms, pipe supports, secondary steel, and MEP rack interfaces."
     },
     {
       "ownerId": "eni",
       "name": "Eni and partners",
       "type": "Energy company / project owner group",
-      "sectors": ["FLNG", "Offshore gas"],
-      "projectRefs": ["coral-norte-flng"],
-      "epcRefs": ["technip-energies"],
-      "signals": ["2026-06-18-technip-energies-coral-norte-flng"],
+      "sectors": [
+        "FLNG",
+        "Offshore gas"
+      ],
+      "projectRefs": [
+        "coral-norte-flng",
+        "argentina-lng-ngl"
+      ],
+      "epcRefs": [
+        "technip-energies",
+        "mcdermott"
+      ],
+      "signals": [
+        "2026-06-18-technip-energies-coral-norte-flng",
+        "2026-12-16-argentina-lng-ngl-early-works"
+      ],
       "steelStructureInterest": "FLNG topsides module steel, process skids, equipment supports, offshore access steel, lifting interfaces, and integration supports."
     },
     {
       "ownerId": "cheniere",
       "name": "Cheniere",
       "type": "LNG owner / operator",
-      "sectors": ["LNG"],
-      "projectRefs": ["cheniere-sabine-pass-train-7"],
-      "epcRefs": ["bechtel"],
-      "signals": ["2026-06-18-bechtel-cheniere-sabine-pass-train-7", "2026-06-18-bechtel-industrial-workload-follow-up"],
+      "sectors": [
+        "LNG"
+      ],
+      "projectRefs": [
+        "cheniere-sabine-pass-train-7"
+      ],
+      "epcRefs": [
+        "bechtel"
+      ],
+      "signals": [
+        "2026-06-18-bechtel-cheniere-sabine-pass-train-7",
+        "2026-06-18-bechtel-industrial-workload-follow-up"
+      ],
       "steelStructureInterest": "LNG module steel, pipe racks, equipment supports, OSBL structures, access steel, coating, fireproofing, and Gulf Coast logistics."
     },
     {
       "ownerId": "qatarenergy",
       "name": "QatarEnergy",
       "type": "Energy owner / operator",
-      "sectors": ["LNG", "Offshore infrastructure"],
-      "projectRefs": ["qatarenergy-north-field-east-offshore"],
-      "epcRefs": ["mcdermott"],
-      "signals": ["2026-06-18-mcdermott-qatarenergy-nfe-execution-risk", "2026-06-18-gulf-logistics-lng-delivery-buffer-risk"],
+      "sectors": [
+        "LNG",
+        "Offshore infrastructure"
+      ],
+      "projectRefs": [
+        "qatarenergy-north-field-east-offshore"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ],
+      "signals": [
+        "2026-06-18-mcdermott-qatarenergy-nfe-execution-risk",
+        "2026-06-18-gulf-logistics-lng-delivery-buffer-risk"
+      ],
       "steelStructureInterest": "Offshore platform structures, subsea support structures, pipe racks, logistics-sensitive steel packages, marine transport, and site integration."
     },
     {
       "ownerId": "commonwealth-lng",
       "name": "Commonwealth LNG",
       "type": "LNG project developer",
-      "sectors": ["LNG", "Modular LNG"],
-      "projectRefs": ["commonwealth-lng-project"],
-      "epcRefs": ["technip-energies"],
-      "signals": ["2026-06-18-technip-energies-commonwealth-lng-fntp"],
+      "sectors": [
+        "LNG",
+        "Modular LNG"
+      ],
+      "projectRefs": [
+        "commonwealth-lng-project"
+      ],
+      "epcRefs": [
+        "technip-energies"
+      ],
+      "signals": [
+        "2026-06-18-technip-energies-commonwealth-lng-fntp"
+      ],
       "steelStructureInterest": "Modular train steel supports, pipe racks, equipment structures, shipping frames, lifting points, fabrication jigs, coating, and dimensional control."
     },
     {
       "ownerId": "meta",
       "name": "Meta",
       "type": "Technology company / data center owner",
-      "sectors": ["Data center", "AI infrastructure"],
-      "projectRefs": ["meta-tulsa-data-center"],
+      "sectors": [
+        "Data center",
+        "AI infrastructure"
+      ],
+      "projectRefs": [
+        "meta-tulsa-data-center"
+      ],
       "epcRefs": [],
-      "signals": ["2026-06-18-ai-data-center-advanced-manufacturing-steel-demand"],
+      "signals": [
+        "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand"
+      ],
       "steelStructureInterest": "Data center building steel, utility support steel, MEP rack supports, equipment platforms, substation-related steel, and secondary steel."
     },
     {
       "ownerId": "firmus-technologies",
       "name": "Firmus Technologies",
       "type": "Technology / AI infrastructure company",
-      "sectors": ["AI infrastructure", "Industrial building"],
-      "projectRefs": ["firmus-bell-bay-ai-factory"],
+      "sectors": [
+        "AI infrastructure",
+        "Industrial building"
+      ],
+      "projectRefs": [
+        "firmus-bell-bay-ai-factory"
+      ],
       "epcRefs": [],
-      "signals": ["2026-06-18-ai-data-center-advanced-manufacturing-steel-demand"],
+      "signals": [
+        "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand"
+      ],
       "steelStructureInterest": "AI factory industrial buildings, utility support structures, equipment platforms, access steel, and MEP supports."
+    },
+    {
+      "ownerId": "lucara-diamond",
+      "name": "Lucara Diamond Corp.",
+      "type": "Mine owner",
+      "steelStructureInterest": "The mine owner has confirmed steel procurement for the underground conveying system. It has not identified a steel fabricator or disclosed tonnage.",
+      "sectors": [
+        "Mining"
+      ],
+      "projectRefs": [
+        "karowe-underground"
+      ],
+      "signals": [
+        "2026-12-16-karowe-materials-handling"
+      ],
+      "epcRefs": []
+    },
+    {
+      "ownerId": "brunei-shell-petroleum",
+      "name": "Brunei Shell Petroleum",
+      "type": "Offshore operator",
+      "steelStructureInterest": "The contract includes fabrication and offshore work. Confirm whether individual work orders include replacement supports or access platforms.",
+      "sectors": [
+        "Offshore maintenance"
+      ],
+      "projectRefs": [
+        "bsp-offshore-maintenance"
+      ],
+      "signals": [
+        "2026-12-16-brunei-ptas-offshore"
+      ],
+      "epcRefs": [
+        "ptas-aker-solutions"
+      ]
+    },
+    {
+      "ownerId": "skyborn-renewables",
+      "name": "Skyborn Renewables",
+      "type": "Offshore wind developer",
+      "steelStructureInterest": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+      "sectors": [
+        "Offshore wind"
+      ],
+      "projectRefs": [
+        "gennaker-offshore-wind"
+      ],
+      "signals": [
+        "2026-12-16-gennaker-monopiles"
+      ],
+      "epcRefs": [
+        "eew-spc",
+        "dajin-heavy-industry",
+        "seaway-7"
+      ]
+    },
+    {
+      "ownerId": "stadtwerke-muenchen",
+      "name": "Stadtwerke München",
+      "type": "Utility / project partner",
+      "steelStructureInterest": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+      "sectors": [
+        "Offshore wind"
+      ],
+      "projectRefs": [
+        "gennaker-offshore-wind"
+      ],
+      "signals": [
+        "2026-12-16-gennaker-monopiles"
+      ],
+      "epcRefs": [
+        "eew-spc",
+        "dajin-heavy-industry",
+        "seaway-7"
+      ]
+    },
+    {
+      "ownerId": "ypf",
+      "name": "YPF",
+      "type": "Project sponsor",
+      "steelStructureInterest": "Pipe racks and equipment supports are worth tracking as the design develops. The announcement does not specify a steelwork package.",
+      "sectors": [
+        "Gas processing"
+      ],
+      "projectRefs": [
+        "argentina-lng-ngl"
+      ],
+      "signals": [
+        "2026-12-16-argentina-lng-ngl-early-works"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ]
+    },
+    {
+      "ownerId": "xrg",
+      "name": "XRG",
+      "type": "Project sponsor",
+      "steelStructureInterest": "Pipe racks and equipment supports are worth tracking as the design develops. The announcement does not specify a steelwork package.",
+      "sectors": [
+        "Gas processing"
+      ],
+      "projectRefs": [
+        "argentina-lng-ngl"
+      ],
+      "signals": [
+        "2026-12-16-argentina-lng-ngl-early-works"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ]
+    },
+    {
+      "ownerId": "low-carbon-infrastructure",
+      "name": "Low Carbon Infrastructure",
+      "type": "Power project developer",
+      "steelStructureInterest": "The CO₂ compression package is modular. The split between steel supplied with the package and steel installed on site affects the bid quantity.",
+      "sectors": [
+        "Power and carbon capture"
+      ],
+      "projectRefs": [
+        "broadwing-energy"
+      ],
+      "signals": [
+        "2026-12-16-broadwing-construction"
+      ],
+      "epcRefs": [
+        "kiewit-power-constructors",
+        "mhi-group"
+      ]
+    },
+    {
+      "ownerId": "federated-co-operatives",
+      "name": "Federated Co-operatives Limited",
+      "type": "Industrial client",
+      "steelStructureInterest": "The design and procurement award gives suppliers a contact for equipment interfaces. Responsibility for site steelwork remains unclear.",
+      "sectors": [
+        "Industrial carbon capture"
+      ],
+      "projectRefs": [
+        "fcl-saskatchewan-carbon-capture"
+      ],
+      "signals": [
+        "2026-12-16-fcl-fluor-engineering-procurement"
+      ],
+      "epcRefs": [
+        "fluor"
+      ]
     }
   ]
 }

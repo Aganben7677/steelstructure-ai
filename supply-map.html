@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Supply Chain Map - steelstructure.ai</title>
 <meta name="description" content="Interactive global steel structure supply chain resource map"/>
-<link rel="stylesheet" href="css/style.css"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="css/style.css?v=20261216"/>
+<link rel="stylesheet" href="css/brand-refresh.css?v=20261216"/>
+<link rel="stylesheet" href="css/logo-update.css?v=20261216"/>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=3"/>
 <style>
-.map-wrapper { display: flex; height: calc(100vh - 64px); margin-top: 64px; }
+.map-wrapper {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: calc(100dvh - var(--nav-height, 76px));
+  min-height: 500px;
+  margin-top: var(--nav-height, 76px);
+}
 .map-sidebar {
   width: 320px;
   background: var(--card-bg);
@@ -24,6 +32,7 @@
   margin-bottom: 12px;
   color: var(--text-primary);
 }
+.map-note { font-size: .8rem; margin-bottom: 12px; color: var(--text-secondary); }
 .category-section {
   margin-bottom: 12px;
   border: 1px solid var(--border);
@@ -31,6 +40,10 @@
   overflow: hidden;
 }
 .category-header {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font: inherit;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -39,6 +52,7 @@
   cursor: pointer;
   transition: background 0.2s;
 }
+.category-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .category-header:hover { background: var(--border); }
 .category-header .dot {
   width: 8px; height: 8px;
@@ -121,7 +135,7 @@
   border-top: 1px solid var(--border);
 }
 .btn-sm {
-  padding: 5px 12px;
+  padding: 9px 12px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--bg-primary);
@@ -133,7 +147,7 @@
 .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
 .btn-sm.primary {
   background: var(--accent);
-  color: white;
+  color: var(--bg-primary);
   border-color: var(--accent);
 }
 .btn-sm.primary:hover { background: var(--accent-hover); }
@@ -145,17 +159,30 @@
 }
 #map {
   flex: 1;
+  min-width: 0;
   height: 100%;
-  min-height: 500px;
 }
-.leaflet-popup-content-wrapper {
+.map-list {
+  overflow: auto;
+  background: var(--bg-secondary);
+  padding: 16px;
+}
+.map-list > p { margin: 0 0 12px; color: var(--text-secondary); font-size: .9rem; }
+.map-list .popup-content {
+  padding: 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.map-list + .legend-bar { display: none; }
+#map .leaflet-popup-content-wrapper {
   background: var(--card-bg);
   color: var(--text-primary);
   border-radius: 12px;
   box-shadow: var(--card-shadow);
-  min-width: 260px;
 }
-.leaflet-popup-tip { background: var(--card-bg); }
+#map .leaflet-popup-tip { background: var(--card-bg); }
 .popup-content h3 {
   font-size: 1rem;
   font-weight: 700;
@@ -234,90 +261,100 @@
 }
 .dark .leaflet-container { background: #1a1a2e; }
 @media (max-width: 768px) {
-  .map-sidebar { width: 100%; height: auto; max-height: 50vh; }
-  .map-wrapper { flex-direction: column; }
+  .map-sidebar { width: 100%; max-height: 38dvh; border: none; border-bottom: 1px solid var(--border); }
+  .map-wrapper { flex-direction: column; height: auto; }
+  #map { flex: none; height: clamp(360px, 54dvh, 530px); }
+  .legend-bar { display: none; }
 }
 </style>
 
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main navigation" data-label="nav_main">
   <div class="nav-inner">
-    <a href="index.html" class="logo">steelstructure<span>.ai</span></a>
-<ul class="nav-links">
+    <a href="index.html" class="logo" aria-label="Steelstructure.ai"></a>
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="index.html" data-i18n="nav_home">Home</a></li>
       <li><a href="daily.html" data-i18n="nav_daily">Daily Brief</a></li>
       <li><a href="epc.html" data-i18n="nav_epc">EPC News</a></li>
       <li><a href="hot-projects-map.html" data-i18n="nav_projects">Project Map</a></li>
-      <li><a href="supply-map.html" class="active" data-i18n="nav_supply">Supply Map</a></li>
+      <li><a href="supply-map.html" class="active" aria-current="page" data-i18n="nav_supply">Supply Map</a></li>
       <li><a href="knowledge.html" data-i18n="nav_knowledge">Knowledge</a></li>
       <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+      <li><a href="community.html" data-i18n="nav_community">Community</a></li>
       <li><a href="about.html" data-i18n="nav_about">About</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="btn-icon" id="search-btn" title="Search">🔍</button>
-      <button class="btn-icon" id="theme-toggle" title="Toggle Theme">🌙</button>
-      <button class="btn-icon" id="lang-toggle" title="Switch Language" style="font-size:0.75rem;font-weight:600;">中文</button>
-      <a href="sign-in.html" class="btn-icon" title="Sign In" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">👤</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button type="button" class="btn-icon" id="search-btn" data-label="search_open" aria-label="Search" aria-haspopup="dialog" aria-controls="search-overlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
       </button>
+      <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9.3 9.3 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="lang-toggle" aria-label="Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+        <span lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
-<div class="search-overlay" id="search-overlay">
-  <div class="search-box">
-    <input type="text" id="search-input" data-i18n="search_placeholder" placeholder="Search projects, companies, technologies..."/>
+<dialog id="search-overlay" aria-label="Search" data-label="search_open">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="search-input" data-i18n="search_placeholder" data-label="search_open" placeholder="Search pages and topics" autocomplete="off" autofocus/>
+    <button type="button" class="btn-icon" id="search-close" data-label="search_close" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
-</div>
+  <div class="site-search-results" id="search-results" aria-live="polite"></div>
+</dialog>
 
 <div class="map-wrapper">
   <div class="map-sidebar">
     <h2 data-i18n="map_filter_title">Filter Resources</h2>
+    <p class="map-note" data-zh="收起不需要的类别，再点击“应用筛选”。产能与业务数据请向企业核实。">Collapse categories to exclude them, then apply filters. Confirm capacity and services with each company.</p>
 
     <!-- Steel Mills -->
     <div class="category-section open" data-type="steel-mill">
-      <div class="category-header" onclick="toggleCategory(this)">
-        <div class="dot" style="background:#ef4444"></div>
+      <button type="button" class="category-header" aria-pressed="true">
+        <span class="dot" style="background:#ef4444"></span>
         <span class="name" data-i18n="map_steel_mills">Steel Mills</span>
         <span class="count">8</span>
-        <span class="arrow">▶</span>
-      </div>
+        <span class="arrow" aria-hidden="true">▶</span>
+      </button>
       <div class="category-filters">
         <div class="filter-row">
-          <label class="filter-label" data-i18n="mill_product">Product Category</label>
-          <select class="filter-select" data-filter="mill-product">
-            <option value="all">All Products</option>
-            <option value="heavy-plate">Heavy Plate</option>
-            <option value="h-beam">H-Beam / Section Steel</option>
-            <option value="hot-rolled">Hot Rolled Coil</option>
-            <option value="high-strength">High-Strength Steel</option>
-            <option value="pipe">Steel Pipe</option>
-            <option value="wire">Wire Rod / Rebar</option>
+          <label class="filter-label" for="mill-product" data-i18n="mill_product">Product Category</label>
+          <select id="mill-product" class="filter-select" data-filter="mill-product">
+            <option value="all" data-i18n="opt_all">All Products</option>
+            <option value="heavy-plate" data-i18n="opt_heavy_plate">Heavy Plate</option>
+            <option value="h-beam" data-i18n="opt_h_beam">H-Beam / Section Steel</option>
+            <option value="hot-rolled" data-i18n="opt_hot_rolled">Hot Rolled Coil</option>
+            <option value="high-strength" data-i18n="opt_high_strength">High-Strength Steel</option>
+            <option value="pipe" data-i18n="opt_pipe">Steel Pipe</option>
+            <option value="wire" data-i18n="opt_wire">Wire Rod / Rebar</option>
           </select>
         </div>
         <div class="filter-row">
-          <label class="filter-label" data-i18n="mill_capacity">Annual Capacity</label>
-          <select class="filter-select" data-filter="mill-capacity">
-            <option value="all">All Capacities</option>
-            <option value="10plus">Over 50M tons</option>
-            <option value="20-50">20M - 50M tons</option>
-            <option value="10-20">10M - 20M tons</option>
-            <option value="under10">Under 10M tons</option>
+          <label class="filter-label" for="mill-capacity" data-i18n="mill_capacity">Annual Capacity</label>
+          <select id="mill-capacity" class="filter-select" data-filter="mill-capacity">
+            <option value="all" data-i18n="opt_all">All Capacities</option>
+            <option value="10plus" data-i18n="opt_10plus">Over 50M tons</option>
+            <option value="20-50" data-zh="2000万至5000万吨">20M - 50M tons</option>
+            <option value="10-20" data-i18n="opt_10_20">10M - 20M tons</option>
+            <option value="under10" data-i18n="opt_under10">Under 10M tons</option>
           </select>
         </div>
         <div class="filter-row">
-          <label class="filter-label" data-i18n="mill_employees">Employees</label>
-          <select class="filter-select" data-filter="mill-employees">
-            <option value="all">All Sizes</option>
-            <option value="50kplus">50,000+</option>
-            <option value="10k-50k">10,000 - 50,000</option>
-            <option value="5k-10k">5,000 - 10,000</option>
-            <option value="under5k">Under 5,000</option>
+          <label class="filter-label" for="mill-employees" data-i18n="mill_employees">Employees</label>
+          <select id="mill-employees" class="filter-select" data-filter="mill-employees">
+            <option value="all" data-i18n="opt_all">All Sizes</option>
+            <option value="50kplus" data-i18n="opt_50kplus">50,000+</option>
+            <option value="10k-50k" data-i18n="opt_10k_50k">10,000 - 50,000</option>
+            <option value="5k-10k" data-i18n="opt_5k_10k">5,000 - 10,000</option>
+            <option value="under5k" data-i18n="opt_under5k">Under 5,000</option>
           </select>
         </div>
       </div>
@@ -325,33 +362,33 @@
 
     <!-- Fabricators -->
     <div class="category-section open" data-type="fabricator">
-      <div class="category-header" onclick="toggleCategory(this)">
-        <div class="dot" style="background:#22c55e"></div>
+      <button type="button" class="category-header" aria-pressed="true">
+        <span class="dot" style="background:#22c55e"></span>
         <span class="name" data-i18n="map_fabricators">Fabricators</span>
         <span class="count">10</span>
-        <span class="arrow">▶</span>
-      </div>
+        <span class="arrow" aria-hidden="true">▶</span>
+      </button>
       <div class="category-filters">
         <div class="filter-row">
-          <label class="filter-label" data-i18n="fab_type">Facility Type</label>
-          <select class="filter-select" data-filter="fab-type">
-            <option value="all">All Types</option>
-            <option value="offshore">Offshore Platform</option>
-            <option value="building">Building / Bridge</option>
-            <option value="module">Modular / FPSO</option>
-            <option value="wind">Offshore Wind</option>
-            <option value="heavy">Heavy Industrial</option>
+          <label class="filter-label" for="fab-type" data-i18n="fab_type">Facility Type</label>
+          <select id="fab-type" class="filter-select" data-filter="fab-type">
+            <option value="all" data-i18n="opt_all">All Types</option>
+            <option value="offshore" data-i18n="opt_offshore">Offshore Platform</option>
+            <option value="building" data-i18n="opt_building">Building / Bridge</option>
+            <option value="module" data-i18n="opt_module">Modular / FPSO</option>
+            <option value="wind" data-i18n="opt_wind">Offshore Wind</option>
+            <option value="heavy" data-i18n="opt_heavy">Heavy Industrial</option>
           </select>
         </div>
         <div class="filter-row">
-          <label class="filter-label" data-i18n="fab_specialty">Specialty</label>
-          <select class="filter-select" data-filter="fab-specialty">
-            <option value="all">All Specialties</option>
-            <option value="jacket">Jackets / Monopiles</option>
-            <option value="topsides">Topsides / Modules</option>
-            <option value="building">Buildings / Stadiums</option>
-            <option value="bridge">Bridges</option>
-            <option value="pipeline">Pipelines</option>
+          <label class="filter-label" for="fab-specialty" data-i18n="fab_specialty">Specialty</label>
+          <select id="fab-specialty" class="filter-select" data-filter="fab-specialty">
+            <option value="all" data-i18n="opt_all">All Specialties</option>
+            <option value="jacket" data-i18n="opt_jacket">Jackets / Monopiles</option>
+            <option value="topsides" data-i18n="opt_topsides">Topsides / Modules</option>
+            <option value="building" data-zh="建筑与体育场馆">Buildings / Stadiums</option>
+            <option value="bridge" data-i18n="opt_bridge">Bridges</option>
+            <option value="pipeline" data-i18n="opt_pipeline">Pipelines</option>
           </select>
         </div>
       </div>
@@ -359,31 +396,31 @@
 
     <!-- Ports -->
     <div class="category-section open" data-type="port">
-      <div class="category-header" onclick="toggleCategory(this)">
-        <div class="dot" style="background:#f59e0b"></div>
+      <button type="button" class="category-header" aria-pressed="true">
+        <span class="dot" style="background:#f59e0b"></span>
         <span class="name" data-i18n="map_ports">Ports & Terminals</span>
         <span class="count">8</span>
-        <span class="arrow">▶</span>
-      </div>
+        <span class="arrow" aria-hidden="true">▶</span>
+      </button>
       <div class="category-filters">
         <div class="filter-row">
-          <label class="filter-label" data-i18n="port_throughput">Throughput</label>
-          <select class="filter-select" data-filter="port-throughput">
-            <option value="all">All Throughputs</option>
-            <option value="30plus">30M+ TEU</option>
-            <option value="10-30">10M - 30M TEU</option>
-            <option value="5-10">5M - 10M TEU</option>
-            <option value="under5">Under 5M TEU</option>
+          <label class="filter-label" for="port-throughput" data-i18n="port_throughput">Throughput</label>
+          <select id="port-throughput" class="filter-select" data-filter="port-throughput">
+            <option value="all" data-i18n="opt_all">All Throughputs</option>
+            <option value="30plus" data-i18n="opt_30plus">30M+ TEU</option>
+            <option value="10-30" data-i18n="opt_10_30">10M - 30M TEU</option>
+            <option value="5-10" data-i18n="opt_5_10">5M - 10M TEU</option>
+            <option value="under5" data-i18n="opt_under5">Under 5M TEU</option>
           </select>
         </div>
         <div class="filter-row">
-          <label class="filter-label" data-i18n="port_service">Service Type</label>
-          <select class="filter-select" data-filter="port-service">
-            <option value="all">All Services</option>
-            <option value="container">Container</option>
-            <option value="bulk">Bulk / Heavy Cargo</option>
-            <option value="energy">Energy / LNG</option>
-            <option value="general">General Cargo</option>
+          <label class="filter-label" for="port-service" data-i18n="port_service">Service Type</label>
+          <select id="port-service" class="filter-select" data-filter="port-service">
+            <option value="all" data-i18n="opt_all">All Services</option>
+            <option value="container" data-i18n="opt_container">Container</option>
+            <option value="bulk" data-i18n="opt_bulk">Bulk / Heavy Cargo</option>
+            <option value="energy" data-i18n="opt_energy">Energy / LNG</option>
+            <option value="general" data-i18n="opt_general">General Cargo</option>
           </select>
         </div>
       </div>
@@ -391,31 +428,31 @@
 
     <!-- Warehouses -->
     <div class="category-section open" data-type="warehouse">
-      <div class="category-header" onclick="toggleCategory(this)">
-        <div class="dot" style="background:#a855f7"></div>
+      <button type="button" class="category-header" aria-pressed="true">
+        <span class="dot" style="background:#a855f7"></span>
         <span class="name" data-i18n="map_warehouses">Warehouses</span>
         <span class="count">6</span>
-        <span class="arrow">▶</span>
-      </div>
+        <span class="arrow" aria-hidden="true">▶</span>
+      </button>
       <div class="category-filters">
         <div class="filter-row">
-          <label class="filter-label" data-i18n="wh_area">Storage Area</label>
-          <select class="filter-select" data-filter="wh-area">
-            <option value="all">All Areas</option>
-            <option value="100plus">100,000+ sqm</option>
-            <option value="50-100">50,000 - 100,000 sqm</option>
-            <option value="20-50">20,000 - 50,000 sqm</option>
-            <option value="under20">Under 20,000 sqm</option>
+          <label class="filter-label" for="wh-area" data-i18n="wh_area">Storage Area</label>
+          <select id="wh-area" class="filter-select" data-filter="wh-area">
+            <option value="all" data-i18n="opt_all">All Areas</option>
+            <option value="100plus" data-i18n="opt_100plus">100,000+ sqm</option>
+            <option value="50-100" data-i18n="opt_50_100">50,000 - 100,000 sqm</option>
+            <option value="20-50" data-zh="2万至5万平方米">20,000 - 50,000 sqm</option>
+            <option value="under20" data-i18n="opt_under20">Under 20,000 sqm</option>
           </select>
         </div>
         <div class="filter-row">
-          <label class="filter-label" data-i18n="wh_service">Service Scope</label>
-          <select class="filter-select" data-filter="wh-service">
-            <option value="all">All Services</option>
-            <option value="storage">Storage Only</option>
-            <option value="processing">Storage + Processing</option>
-            <option value="distribution">Distribution Hub</option>
-            <option value="project">Project Staging</option>
+          <label class="filter-label" for="wh-service" data-i18n="wh_service">Service Scope</label>
+          <select id="wh-service" class="filter-select" data-filter="wh-service">
+            <option value="all" data-i18n="opt_all">All Services</option>
+            <option value="storage" data-i18n="opt_storage">Storage Only</option>
+            <option value="processing" data-i18n="opt_processing">Storage + Processing</option>
+            <option value="distribution" data-i18n="opt_distribution">Distribution Hub</option>
+            <option value="project" data-i18n="opt_project">Project Staging</option>
           </select>
         </div>
       </div>
@@ -423,124 +460,127 @@
 
     <!-- EPC Offices -->
     <div class="category-section open" data-type="epc-office">
-      <div class="category-header" onclick="toggleCategory(this)">
-        <div class="dot" style="background:#3b82f6"></div>
+      <button type="button" class="category-header" aria-pressed="true">
+        <span class="dot" style="background:#3b82f6"></span>
         <span class="name" data-i18n="map_epc_offices">EPC Offices</span>
         <span class="count">12</span>
-        <span class="arrow">▶</span>
-      </div>
+        <span class="arrow" aria-hidden="true">▶</span>
+      </button>
       <div class="category-filters">
         <div class="filter-row">
-          <label class="filter-label" data-i18n="epc_sector">Specialty Sector</label>
-          <select class="filter-select" data-filter="epc-sector">
-            <option value="all">All Sectors</option>
-            <option value="lng">LNG / Gas</option>
-            <option value="offshore">Offshore / Marine</option>
-            <option value="power">Power / Renewables</option>
-            <option value="infra">Infrastructure / Buildings</option>
-            <option value="chemical">Chemicals / Refining</option>
+          <label class="filter-label" for="epc-sector" data-i18n="epc_sector">Specialty Sector</label>
+          <select id="epc-sector" class="filter-select" data-filter="epc-sector">
+            <option value="all" data-i18n="opt_all">All Sectors</option>
+            <option value="lng" data-i18n="opt_lng">LNG / Gas</option>
+            <option value="offshore" data-i18n="opt_offshore_marine">Offshore / Marine</option>
+            <option value="power" data-i18n="opt_power">Power / Renewables</option>
+            <option value="infra" data-i18n="opt_infra">Infrastructure / Buildings</option>
+            <option value="chemical" data-i18n="opt_chemical">Chemicals / Refining</option>
           </select>
         </div>
         <div class="filter-row">
-          <label class="filter-label" data-i18n="epc_revenue">Annual Revenue</label>
-          <select class="filter-select" data-filter="epc-revenue">
-            <option value="all">All Revenues</option>
-            <option value="10bplus">$10B+</option>
-            <option value="5-10">$5B - $10B</option>
-            <option value="1-5">$1B - $5B</option>
-            <option value="under1">Under $1B</option>
+          <label class="filter-label" for="epc-revenue" data-i18n="epc_revenue">Annual Revenue</label>
+          <select id="epc-revenue" class="filter-select" data-filter="epc-revenue">
+            <option value="all" data-i18n="opt_all">All Revenues</option>
+            <option value="10bplus" data-i18n="opt_10bplus">$10B+</option>
+            <option value="5-10" data-i18n="opt_5_10b">$5B - $10B</option>
+            <option value="1-5" data-i18n="opt_1_5b">$1B - $5B</option>
+            <option value="under1" data-i18n="opt_under1b">Under $1B</option>
           </select>
         </div>
       </div>
     </div>
 
     <div class="filter-actions">
-      <button class="btn-sm primary" onclick="applyAllFilters()" data-i18n="map_apply">Apply Filters</button>
-      <button class="btn-sm" onclick="resetFilters()" data-i18n="map_reset">Reset All</button>
+      <button class="btn-sm primary" data-map-apply data-i18n="map_apply">Apply Filters</button>
+      <button class="btn-sm" data-map-reset data-i18n="map_reset">Reset All</button>
     </div>
-    <div class="result-bar" id="result-count" data-i18n="map_showing">Showing 44 resources</div>
+    <div class="result-bar" id="result-count" role="status"></div>
   </div>
 
-  <div id="map"></div>
+  <div id="map" class="map-list"></div>
 
   <div class="legend-bar">
     <h4 data-i18n="map_legend">Legend</h4>
-    <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>Steel Mill</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Fabricator</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>Port</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div>Warehouse</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>EPC Office</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div><span data-i18n="map_type_steel-mill">Steel Mill</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div><span data-i18n="map_type_fabricator">Fabricator</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div><span data-i18n="map_type_port">Port</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div><span data-i18n="map_type_warehouse">Warehouse</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div><span data-i18n="map_type_epc-office">EPC Office</span></div>
   </div>
 </div>
 
-<footer style="margin-top:0">
+<footer>
   <div class="footer-inner">
     <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
     <div class="footer-links">
-      <a href="about.html" data-i18n="nav_about" data-i18n="footer_about">About</a>
+      <a href="community.html" data-i18n="nav_community">Community</a>
+      <a href="about.html" data-i18n="footer_about">About</a>
       <a href="contact.html" data-i18n="footer_contact">Contact</a>
     </div>
   </div>
 </footer>
 
-<script src="js/i18n.js?v=20260907"></script>
-<script src="js/main.js?v=20260907"></script>
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/main.js?v=20261216b"></script>
+<script src="js/map-tiles.js?v=1"></script>
+<script src="js/map-i18n.js?v=1"></script>
 <script>
 // Supply chain resource data with extended attributes
 const resources = [
   // Steel Mills
-  { name: "Baowu Steel (Baoshan)", type: "steel-mill", lat: 31.4, lng: 121.5, desc: "World's largest steel producer. Key supplier for mega projects.", location: "Shanghai, China", capacity: ">100M", capacityNum: 100, employees: "100,000+", empNum: 100, product: "heavy-plate", products: "Heavy Plate, H-Beam, Hot Rolled Coil" },
-  { name: "Ansteel (Anshan)", type: "steel-mill", lat: 41.1, lng: 123.0, desc: "Major heavy plate and H-beam producer for construction and bridges.", location: "Anshan, China", capacity: "60M", capacityNum: 60, employees: "60,000", empNum: 60, product: "heavy-plate", products: "Heavy Plate, H-Beam, Bridge Steel" },
-  { name: "POSCO (Pohang)", type: "steel-mill", lat: 36.0, lng: 129.4, desc: "South Korea's largest steelmaker. Advanced high-strength steel for shipbuilding.", location: "Pohang, South Korea", capacity: "42M", capacityNum: 42, employees: "35,000", empNum: 35, product: "high-strength", products: "High-Strength Steel, Auto Steel, Pipe" },
-  { name: "JFE Steel (Chiba)", type: "steel-mill", lat: 35.6, lng: 140.1, desc: "Premium steel plates and pipes for energy and infrastructure.", location: "Chiba, Japan", capacity: "28M", capacityNum: 28, employees: "52,000", empNum: 52, product: "heavy-plate", products: "Heavy Plate, Steel Pipe, Galvanized" },
-  { name: "ArcelorMittal (Ghent)", type: "steel-mill", lat: 51.0, lng: 3.7, desc: "Europe's largest steel producer. Wide range of construction steel.", location: "Ghent, Belgium", capacity: "55M", capacityNum: 55, employees: "150,000", empNum: 150, product: "h-beam", products: "H-Beam, Section Steel, Wire Rod" },
-  { name: "Nucor (Charlotte)", type: "steel-mill", lat: 35.2, lng: -80.8, desc: "North America's largest steel producer. Electric arc furnace specialist.", location: "North Carolina, USA", capacity: "27M", capacityNum: 27, employees: "28,000", empNum: 28, product: "hot-rolled", products: "Hot Rolled, Cold Rolled, Rebar" },
-  { name: "Tata Steel (Jamshedpur)", type: "steel-mill", lat: 22.8, lng: 86.2, desc: "India's oldest integrated steel plant. Structural steel specialist.", location: "Jamshedpur, India", capacity: "19M", capacityNum: 19, employees: "35,000", empNum: 35, product: "h-beam", products: "H-Beam, Heavy Plate, Railway Steel" },
-  { name: "Severstal (Cherepovets)", type: "steel-mill", lat: 59.1, lng: 37.9, desc: "Russia's leading steel producer. Heavy plates for Arctic projects.", location: "Cherepovets, Russia", capacity: "16M", capacityNum: 16, employees: "50,000", empNum: 50, product: "heavy-plate", products: "Heavy Plate, Pipe, Galvanized" },
+  { name: "Baowu Steel (Baoshan)", type: "steel-mill", lat: 31.4, lng: 121.5, desc: "World's largest steel producer. Key supplier for mega projects.", location: "Shanghai, China", capacity: ">100M", capacityNum: 100, employees: "100,000+", empNum: 100, product: "heavy-plate", products: "Heavy Plate, H-Beam, Hot Rolled Coil", descZh: "全球最大的钢铁生产商，也是大型工程的重要钢材供应商。", locationZh: "中国上海", productsZh: "厚板、H 型钢、热轧卷板" },
+  { name: "Ansteel (Anshan)", type: "steel-mill", lat: 41.1, lng: 123.0, desc: "Major heavy plate and H-beam producer for construction and bridges.", location: "Anshan, China", capacity: "60M", capacityNum: 60, employees: "60,000", empNum: 60, product: "heavy-plate", products: "Heavy Plate, H-Beam, Bridge Steel", descZh: "为建筑和桥梁工程供应厚板与 H 型钢的主要生产商。", locationZh: "中国鞍山", productsZh: "厚板、H 型钢、桥梁钢" },
+  { name: "POSCO (Pohang)", type: "steel-mill", lat: 36.0, lng: 129.4, desc: "South Korea's largest steelmaker. Advanced high-strength steel for shipbuilding.", location: "Pohang, South Korea", capacity: "42M", capacityNum: 42, employees: "35,000", empNum: 35, product: "high-strength", products: "High-Strength Steel, Auto Steel, Pipe", descZh: "韩国最大的钢铁生产商，供应先进的船用高强钢。", locationZh: "韩国浦项", productsZh: "高强钢、汽车用钢、钢管" },
+  { name: "JFE Steel (Chiba)", type: "steel-mill", lat: 35.6, lng: 140.1, desc: "Premium steel plates and pipes for energy and infrastructure.", location: "Chiba, Japan", capacity: "28M", capacityNum: 28, employees: "52,000", empNum: 52, product: "heavy-plate", products: "Heavy Plate, Steel Pipe, Galvanized", descZh: "为能源和基础设施项目供应优质钢板和钢管。", locationZh: "日本千叶", productsZh: "厚板、钢管、镀锌钢材" },
+  { name: "ArcelorMittal (Ghent)", type: "steel-mill", lat: 51.0, lng: 3.7, desc: "Europe's largest steel producer. Wide range of construction steel.", location: "Ghent, Belgium", capacity: "55M", capacityNum: 55, employees: "150,000", empNum: 150, product: "h-beam", products: "H-Beam, Section Steel, Wire Rod", descZh: "欧洲最大的钢铁生产商，供应多种建筑用钢。", locationZh: "比利时根特", productsZh: "H 型钢、型钢、线材" },
+  { name: "Nucor (Charlotte)", type: "steel-mill", lat: 35.2, lng: -80.8, desc: "North America's largest steel producer. Electric arc furnace specialist.", location: "North Carolina, USA", capacity: "27M", capacityNum: 27, employees: "28,000", empNum: 28, product: "hot-rolled", products: "Hot Rolled, Cold Rolled, Rebar", descZh: "北美最大的钢铁生产商，专长为电弧炉炼钢。", locationZh: "美国北卡罗来纳州", productsZh: "热轧钢材、冷轧钢材、螺纹钢" },
+  { name: "Tata Steel (Jamshedpur)", type: "steel-mill", lat: 22.8, lng: 86.2, desc: "India's oldest integrated steel plant. Structural steel specialist.", location: "Jamshedpur, India", capacity: "19M", capacityNum: 19, employees: "35,000", empNum: 35, product: "h-beam", products: "H-Beam, Heavy Plate, Railway Steel", descZh: "印度历史最悠久的钢铁联合企业，专长为结构钢生产。", locationZh: "印度贾姆谢德布尔", productsZh: "H 型钢、厚板、铁路用钢" },
+  { name: "Severstal (Cherepovets)", type: "steel-mill", lat: 59.1, lng: 37.9, desc: "Russia's leading steel producer. Heavy plates for Arctic projects.", location: "Cherepovets, Russia", capacity: "16M", capacityNum: 16, employees: "50,000", empNum: 50, product: "heavy-plate", products: "Heavy Plate, Pipe, Galvanized", descZh: "俄罗斯主要钢铁生产商，为北极地区项目供应厚板。", locationZh: "俄罗斯切列波韦茨", productsZh: "厚板、钢管、镀锌钢材" },
 
   // Fabricators
-  { name: "China Construction Steel Structure", type: "fabricator", lat: 39.9, lng: 116.4, desc: "CSCEC subsidiary. Fabricated Bird's Nest stadium.", location: "Beijing, China", fabType: "building", specialty: "building" },
-  { name: "Zhenhua Heavy Industries", type: "fabricator", lat: 31.2, lng: 121.5, desc: "World-leading offshore steel structure fabricator.", location: "Shanghai, China", fabType: "offshore", specialty: "jacket" },
-  { name: "Wison Offshore & Marine", type: "fabricator", lat: 31.0, lng: 121.8, desc: "FPSO modules, offshore platforms, LNG modules.", location: "Nantong, China", fabType: "module", specialty: "topsides" },
-  { name: "Saipem Yard (Ambarli)", type: "fabricator", lat: 40.9, lng: 28.7, desc: "Major Mediterranean yard for jackets and pipelines.", location: "Istanbul, Turkey", fabType: "offshore", specialty: "jacket" },
-  { name: "McDermott Yard (Batam)", type: "fabricator", lat: 1.1, lng: 104.0, desc: "SE Asia's largest offshore fab yard. Jackets, topsides.", location: "Batam, Indonesia", fabType: "offshore", specialty: "topsides" },
-  { name: "Lamprell (Hamriyah)", type: "fabricator", lat: 25.4, lng: 55.5, desc: "Leading Middle East fab for offshore and renewables.", location: "Sharjah, UAE", fabType: "offshore", specialty: "jacket" },
-  { name: "Bladt Industries", type: "fabricator", lat: 56.2, lng: 10.2, desc: "European offshore wind foundation specialist.", location: "Aalborg, Denmark", fabType: "wind", specialty: "jacket" },
-  { name: "Sif Group", type: "fabricator", lat: 51.9, lng: 4.5, desc: "World's largest monopile manufacturer.", location: "Rotterdam, Netherlands", fabType: "wind", specialty: "jacket" },
-  { name: "Kiewit Infrastructure", type: "fabricator", lat: 41.3, lng: -96.0, desc: "Major North American bridge and building fabricator.", location: "Omaha, USA", fabType: "building", specialty: "bridge" },
-  { name: "Cimolai (Monfalcone)", type: "fabricator", lat: 45.8, lng: 13.5, desc: "Italian heavy steel specialist. Bridges, stadiums.", location: "Monfalcone, Italy", fabType: "heavy", specialty: "building" },
+  { name: "China Construction Steel Structure", type: "fabricator", lat: 39.9, lng: 116.4, desc: "CSCEC subsidiary. Fabricated Bird's Nest stadium.", location: "Beijing, China", fabType: "building", specialty: "building", descZh: "中国建筑旗下企业，曾承担国家体育场“鸟巢”的钢结构制作。", locationZh: "中国北京" },
+  { name: "Zhenhua Heavy Industries", type: "fabricator", lat: 31.2, lng: 121.5, desc: "World-leading offshore steel structure fabricator.", location: "Shanghai, China", fabType: "offshore", specialty: "jacket", descZh: "全球领先的海洋工程钢结构制造商。", locationZh: "中国上海" },
+  { name: "Wison Offshore & Marine", type: "fabricator", lat: 31.0, lng: 121.8, desc: "FPSO modules, offshore platforms, LNG modules.", location: "Nantong, China", fabType: "module", specialty: "topsides", descZh: "制造浮式生产储卸油装置（FPSO）模块、海上平台及液化天然气（LNG）模块。", locationZh: "中国南通" },
+  { name: "Saipem Yard (Ambarli)", type: "fabricator", lat: 40.9, lng: 28.7, desc: "Major Mediterranean yard for jackets and pipelines.", location: "Istanbul, Turkey", fabType: "offshore", specialty: "jacket", descZh: "地中海地区主要的导管架和管道制造基地。", locationZh: "土耳其伊斯坦布尔" },
+  { name: "McDermott Yard (Batam)", type: "fabricator", lat: 1.1, lng: 104.0, desc: "SE Asia's largest offshore fab yard. Jackets, topsides.", location: "Batam, Indonesia", fabType: "offshore", specialty: "topsides", descZh: "东南亚最大的海工制造基地，主要制造导管架和平台上部组块。", locationZh: "印度尼西亚巴淡岛" },
+  { name: "Lamprell (Hamriyah)", type: "fabricator", lat: 25.4, lng: 55.5, desc: "Leading Middle East fab for offshore and renewables.", location: "Sharjah, UAE", fabType: "offshore", specialty: "jacket", descZh: "中东地区领先的海工与可再生能源设备制造商。", locationZh: "阿联酋沙迦" },
+  { name: "Bladt Industries", type: "fabricator", lat: 56.2, lng: 10.2, desc: "European offshore wind foundation specialist.", location: "Aalborg, Denmark", fabType: "wind", specialty: "jacket", descZh: "专注于海上风电基础制造的欧洲企业。", locationZh: "丹麦奥尔堡" },
+  { name: "Sif Group", type: "fabricator", lat: 51.9, lng: 4.5, desc: "World's largest monopile manufacturer.", location: "Rotterdam, Netherlands", fabType: "wind", specialty: "jacket", descZh: "全球最大的单桩制造商。", locationZh: "荷兰鹿特丹" },
+  { name: "Kiewit Infrastructure", type: "fabricator", lat: 41.3, lng: -96.0, desc: "Major North American bridge and building fabricator.", location: "Omaha, USA", fabType: "building", specialty: "bridge", descZh: "北美主要的桥梁与建筑钢结构制造商。", locationZh: "美国奥马哈" },
+  { name: "Cimolai (Monfalcone)", type: "fabricator", lat: 45.8, lng: 13.5, desc: "Italian heavy steel specialist. Bridges, stadiums.", location: "Monfalcone, Italy", fabType: "heavy", specialty: "building", descZh: "意大利重型钢结构制造商，专长为桥梁和体育场馆。", locationZh: "意大利蒙法尔科内" },
 
   // Ports
-  { name: "Port of Shanghai", type: "port", lat: 31.2, lng: 121.5, desc: "World's busiest container port. Steel export hub.", location: "Shanghai, China", throughput: "47M", throughputNum: 47, service: "container" },
-  { name: "Port of Rotterdam", type: "port", lat: 51.9, lng: 4.1, desc: "Europe's largest seaport. Steel distribution hub.", location: "Rotterdam, Netherlands", throughput: "14.7M", throughputNum: 14.7, service: "container" },
-  { name: "Port of Singapore", type: "port", lat: 1.3, lng: 103.8, desc: "Global transshipment hub for SE Asian projects.", location: "Singapore", throughput: "37.5M", throughputNum: 37.5, service: "container" },
-  { name: "Port of Houston", type: "port", lat: 29.7, lng: -95.0, desc: "US Gulf Coast energy hub. Steel import for LNG.", location: "Houston, USA", throughput: "3.2M", throughputNum: 3.2, service: "energy" },
-  { name: "Port of Jebel Ali", type: "port", lat: 24.9, lng: 55.0, desc: "Middle East's largest port. GCC construction gateway.", location: "Dubai, UAE", throughput: "14M", throughputNum: 14, service: "container" },
-  { name: "Port of Hamburg", type: "port", lat: 53.5, lng: 9.9, desc: "Northern Europe's heavy cargo handling port.", location: "Hamburg, Germany", throughput: "8.5M", throughputNum: 8.5, service: "bulk" },
-  { name: "Port of Busan", type: "port", lat: 35.1, lng: 129.0, desc: "Korea's largest port. Steel export for shipbuilders.", location: "Busan, South Korea", throughput: "22.7M", throughputNum: 22.7, service: "container" },
-  { name: "Port of Dammam", type: "port", lat: 26.4, lng: 50.1, desc: "Saudi's primary industrial port. NEOM projects.", location: "Dammam, Saudi Arabia", throughput: "1.5M", throughputNum: 1.5, service: "bulk" },
+  { name: "Port of Shanghai", type: "port", lat: 31.2, lng: 121.5, desc: "World's busiest container port. Steel export hub.", location: "Shanghai, China", throughput: "47M", throughputNum: 47, service: "container", descZh: "全球最繁忙的集装箱港口，也是钢材出口枢纽。", locationZh: "中国上海" },
+  { name: "Port of Rotterdam", type: "port", lat: 51.9, lng: 4.1, desc: "Europe's largest seaport. Steel distribution hub.", location: "Rotterdam, Netherlands", throughput: "14.7M", throughputNum: 14.7, service: "container", descZh: "欧洲最大的海港，也是钢材集散枢纽。", locationZh: "荷兰鹿特丹" },
+  { name: "Port of Singapore", type: "port", lat: 1.3, lng: 103.8, desc: "Global transshipment hub for SE Asian projects.", location: "Singapore", throughput: "37.5M", throughputNum: 37.5, service: "container", descZh: "服务东南亚工程项目的国际转运枢纽。", locationZh: "新加坡" },
+  { name: "Port of Houston", type: "port", lat: 29.7, lng: -95.0, desc: "US Gulf Coast energy hub. Steel import for LNG.", location: "Houston, USA", throughput: "3.2M", throughputNum: 3.2, service: "energy", descZh: "美国墨西哥湾沿岸的能源枢纽，承接 LNG 项目用钢进口。", locationZh: "美国休斯敦" },
+  { name: "Port of Jebel Ali", type: "port", lat: 24.9, lng: 55.0, desc: "Middle East's largest port. GCC construction gateway.", location: "Dubai, UAE", throughput: "14M", throughputNum: 14, service: "container", descZh: "中东最大的港口，也是海合会国家建设项目的物流门户。", locationZh: "阿联酋迪拜" },
+  { name: "Port of Hamburg", type: "port", lat: 53.5, lng: 9.9, desc: "Northern Europe's heavy cargo handling port.", location: "Hamburg, Germany", throughput: "8.5M", throughputNum: 8.5, service: "bulk", descZh: "北欧地区的重件货物装卸港。", locationZh: "德国汉堡" },
+  { name: "Port of Busan", type: "port", lat: 35.1, lng: 129.0, desc: "Korea's largest port. Steel export for shipbuilders.", location: "Busan, South Korea", throughput: "22.7M", throughputNum: 22.7, service: "container", descZh: "韩国最大的港口，承担船舶制造用钢的出口运输。", locationZh: "韩国釜山" },
+  { name: "Port of Dammam", type: "port", lat: 26.4, lng: 50.1, desc: "Saudi's primary industrial port. NEOM projects.", location: "Dammam, Saudi Arabia", throughput: "1.5M", throughputNum: 1.5, service: "bulk", descZh: "沙特阿拉伯主要工业港，为 NEOM 项目提供港口服务。", locationZh: "沙特阿拉伯达曼" },
 
   // Warehouses
-  { name: "Jebel Ali Free Zone Stockyard", type: "warehouse", lat: 24.9, lng: 55.1, desc: "50,000 sqm steel stockyard. Coils, beams, plates.", location: "Dubai, UAE", area: "50,000", areaNum: 50, serviceScope: "distribution" },
-  { name: "Antwerp Steel Terminal", type: "warehouse", lat: 51.2, lng: 4.3, desc: "Europe's largest steel distribution center.", location: "Antwerp, Belgium", area: "120,000", areaNum: 120, serviceScope: "processing" },
-  { name: "Tianjin Steel Logistics Park", type: "warehouse", lat: 39.0, lng: 117.7, desc: "Northern China's largest steel logistics hub.", location: "Tianjin, China", area: "200,000", areaNum: 200, serviceScope: "processing" },
-  { name: "Galveston Heavy Cargo Yard", type: "warehouse", lat: 29.3, lng: -94.8, desc: "US Gulf project staging. Modules, jackets.", location: "Galveston, USA", area: "80,000", areaNum: 80, serviceScope: "project" },
-  { name: "Jurong Island Material Yard", type: "warehouse", lat: 1.3, lng: 103.7, desc: "Singapore petrochemical hub steel storage.", location: "Singapore", area: "35,000", areaNum: 35, serviceScope: "storage" },
-  { name: "Mundra Steel Stockyard", type: "warehouse", lat: 22.8, lng: 69.7, desc: "Western India's import steel gateway.", location: "Mundra, India", area: "75,000", areaNum: 75, serviceScope: "distribution" },
+  { name: "Jebel Ali Free Zone Stockyard", type: "warehouse", lat: 24.9, lng: 55.1, desc: "50,000 sqm steel stockyard. Coils, beams, plates.", location: "Dubai, UAE", area: "50,000", areaNum: 50, serviceScope: "distribution", descZh: "占地 50,000 平方米的钢材堆场，可存放钢卷、型钢和钢板。", locationZh: "阿联酋迪拜" },
+  { name: "Antwerp Steel Terminal", type: "warehouse", lat: 51.2, lng: 4.3, desc: "Europe's largest steel distribution center.", location: "Antwerp, Belgium", area: "120,000", areaNum: 120, serviceScope: "processing", descZh: "欧洲最大的钢材配送中心。", locationZh: "比利时安特卫普" },
+  { name: "Tianjin Steel Logistics Park", type: "warehouse", lat: 39.0, lng: 117.7, desc: "Northern China's largest steel logistics hub.", location: "Tianjin, China", area: "200,000", areaNum: 200, serviceScope: "processing", descZh: "中国北方最大的钢材物流枢纽。", locationZh: "中国天津" },
+  { name: "Galveston Heavy Cargo Yard", type: "warehouse", lat: 29.3, lng: -94.8, desc: "US Gulf project staging. Modules, jackets.", location: "Galveston, USA", area: "80,000", areaNum: 80, serviceScope: "project", descZh: "为美国墨西哥湾项目提供模块和导管架集结场地。", locationZh: "美国加尔维斯顿" },
+  { name: "Jurong Island Material Yard", type: "warehouse", lat: 1.3, lng: 103.7, desc: "Singapore petrochemical hub steel storage.", location: "Singapore", area: "35,000", areaNum: 35, serviceScope: "storage", descZh: "为新加坡石化产业基地提供钢材仓储服务。", locationZh: "新加坡" },
+  { name: "Mundra Steel Stockyard", type: "warehouse", lat: 22.8, lng: 69.7, desc: "Western India's import steel gateway.", location: "Mundra, India", area: "75,000", areaNum: 75, serviceScope: "distribution", descZh: "印度西部进口钢材的集散地。", locationZh: "印度蒙德拉" },
 
   // EPC Offices
-  { name: "Bechtel HQ", type: "epc-office", lat: 37.8, lng: -122.4, desc: "Global EPC leader. $17.6B revenue. LNG & infrastructure.", location: "San Francisco, USA", sector: "lng", revenue: "$17.6B", revenueNum: 17.6 },
-  { name: "Fluor HQ", type: "epc-office", lat: 32.9, lng: -97.0, desc: "Fortune 500 EPC. LNG, chemicals, infrastructure.", location: "Irving, USA", sector: "chemical", revenue: "$14.2B", revenueNum: 14.2 },
-  { name: "Technip Energies HQ", type: "epc-office", lat: 48.9, lng: 2.3, desc: "LNG and hydrogen EPC. Modular LNG leader.", location: "Paris, France", sector: "lng", revenue: "$11.8B", revenueNum: 11.8 },
-  { name: "McDermott HQ", type: "epc-office", lat: 29.7, lng: -95.5, desc: "Offshore EPCI leader. Jackets, pipelines, FPSO.", location: "Houston, USA", sector: "offshore", revenue: "$9.5B", revenueNum: 9.5 },
-  { name: "Saipem HQ", type: "epc-office", lat: 44.4, lng: 8.9, desc: "Italian offshore EPCI. Post-merger €430B backlog.", location: "Milan, Italy", sector: "offshore", revenue: "$12.1B", revenueNum: 12.1 },
-  { name: "JGC HQ", type: "epc-office", lat: 34.7, lng: 135.5, desc: "Japan's LNG plant EPC. Partner on LNG Canada.", location: "Yokohama, Japan", sector: "lng", revenue: "$8.3B", revenueNum: 8.3 },
-  { name: "Worley HQ", type: "epc-office", lat: -33.9, lng: 151.2, desc: "Australian energy EPC. Alaska LNG, hydrogen, CCS.", location: "Sydney, Australia", sector: "power", revenue: "$10.5B", revenueNum: 10.5 },
-  { name: "Samsung E&C HQ", type: "epc-office", lat: 37.5, lng: 127.0, desc: "Korean EPC. LNG, petrochemical, power globally.", location: "Seoul, South Korea", sector: "lng", revenue: "$16.2B", revenueNum: 16.2 },
-  { name: "Petrofac HQ", type: "epc-office", lat: 51.5, lng: -0.1, desc: "UK oil & gas EPC. Middle East & Africa specialist.", location: "London, UK", sector: "chemical", revenue: "$5.1B", revenueNum: 5.1 },
-  { name: "Larsen & Toubro HQ", type: "epc-office", lat: 19.1, lng: 72.9, desc: "India's largest EPC. Heavy civil & hydrocarbon.", location: "Mumbai, India", sector: "infra", revenue: "$21.8B", revenueNum: 21.8 },
-  { name: "China Energy Engineering HQ", type: "epc-office", lat: 39.9, lng: 116.3, desc: "China's largest power & infrastructure EPC group.", location: "Beijing, China", sector: "power", revenue: "$38.6B", revenueNum: 38.6 },
-  { name: "Daewoo E&C HQ", type: "epc-office", lat: 37.4, lng: 127.0, desc: "Korean EPC. LNG, refinery, buildings in Middle East.", location: "Seoul, South Korea", sector: "lng", revenue: "$7.4B", revenueNum: 7.4 },
+  { name: "Bechtel HQ", type: "epc-office", lat: 37.8, lng: -122.4, desc: "Global EPC leader. $17.6B revenue. LNG & infrastructure.", location: "San Francisco, USA", sector: "lng", revenue: "$17.6B", revenueNum: 17.6, descZh: "全球领先的 EPC 承包商，营收 176 亿美元，业务涵盖 LNG 和基础设施。", locationZh: "美国旧金山" },
+  { name: "Fluor HQ", type: "epc-office", lat: 32.9, lng: -97.0, desc: "Fortune 500 EPC. LNG, chemicals, infrastructure.", location: "Irving, USA", sector: "chemical", revenue: "$14.2B", revenueNum: 14.2, descZh: "《财富》500 强 EPC 企业，业务涵盖 LNG、化工和基础设施。", locationZh: "美国欧文" },
+  { name: "Technip Energies HQ", type: "epc-office", lat: 48.9, lng: 2.3, desc: "LNG and hydrogen EPC. Modular LNG leader.", location: "Paris, France", sector: "lng", revenue: "$11.8B", revenueNum: 11.8, descZh: "承接 LNG 和氢能项目的 EPC 业务，在模块化 LNG 领域处于领先地位。", locationZh: "法国巴黎" },
+  { name: "McDermott HQ", type: "epc-office", lat: 29.7, lng: -95.5, desc: "Offshore EPCI leader. Jackets, pipelines, FPSO.", location: "Houston, USA", sector: "offshore", revenue: "$9.5B", revenueNum: 9.5, descZh: "领先的海洋工程 EPCI 承包商，业务涵盖导管架、管道及 FPSO。", locationZh: "美国休斯敦" },
+  { name: "Saipem HQ", type: "epc-office", lat: 44.4, lng: 8.9, desc: "Italian offshore EPCI. Post-merger €430B backlog.", location: "Milan, Italy", sector: "offshore", revenue: "$12.1B", revenueNum: 12.1, descZh: "意大利海洋工程 EPCI 承包商，合并后在手订单总额为 4,300 亿欧元。", locationZh: "意大利米兰" },
+  { name: "JGC HQ", type: "epc-office", lat: 34.7, lng: 135.5, desc: "Japan's LNG plant EPC. Partner on LNG Canada.", location: "Yokohama, Japan", sector: "lng", revenue: "$8.3B", revenueNum: 8.3, descZh: "日本 LNG 工厂 EPC 承包商，也是 LNG Canada 项目的合作伙伴。", locationZh: "日本横滨" },
+  { name: "Worley HQ", type: "epc-office", lat: -33.9, lng: 151.2, desc: "Australian energy EPC. Alaska LNG, hydrogen, CCS.", location: "Sydney, Australia", sector: "power", revenue: "$10.5B", revenueNum: 10.5, descZh: "澳大利亚能源 EPC 承包商，业务涉及阿拉斯加 LNG 项目、氢能及碳捕集与封存（CCS）。", locationZh: "澳大利亚悉尼" },
+  { name: "Samsung E&C HQ", type: "epc-office", lat: 37.5, lng: 127.0, desc: "Korean EPC. LNG, petrochemical, power globally.", location: "Seoul, South Korea", sector: "lng", revenue: "$16.2B", revenueNum: 16.2, descZh: "韩国 EPC 承包商，在全球承接 LNG、石化和电力项目。", locationZh: "韩国首尔" },
+  { name: "Petrofac HQ", type: "epc-office", lat: 51.5, lng: -0.1, desc: "UK oil & gas EPC. Middle East & Africa specialist.", location: "London, UK", sector: "chemical", revenue: "$5.1B", revenueNum: 5.1, descZh: "英国油气 EPC 承包商，专注于中东和非洲市场。", locationZh: "英国伦敦" },
+  { name: "Larsen & Toubro HQ", type: "epc-office", lat: 19.1, lng: 72.9, desc: "India's largest EPC. Heavy civil & hydrocarbon.", location: "Mumbai, India", sector: "infra", revenue: "$21.8B", revenueNum: 21.8, descZh: "印度最大的 EPC 承包商，业务涵盖大型土木工程和油气工程。", locationZh: "印度孟买" },
+  { name: "China Energy Engineering HQ", type: "epc-office", lat: 39.9, lng: 116.3, desc: "China's largest power & infrastructure EPC group.", location: "Beijing, China", sector: "power", revenue: "$38.6B", revenueNum: 38.6, descZh: "中国最大的电力与基础设施 EPC 集团。", locationZh: "中国北京" },
+  { name: "Daewoo E&C HQ", type: "epc-office", lat: 37.4, lng: 127.0, desc: "Korean EPC. LNG, refinery, buildings in Middle East.", location: "Seoul, South Korea", sector: "lng", revenue: "$7.4B", revenueNum: 7.4, descZh: "韩国 EPC 承包商，在中东承接 LNG、炼油和建筑项目。", locationZh: "韩国首尔" },
 ];
 
 const typeColors = {
@@ -551,71 +591,20 @@ const typeColors = {
   "epc-office": "#3b82f6"
 };
 
-const typeLabels = {
-  "steel-mill": "Steel Mill",
-  "fabricator": "Fabricator",
-  "port": "Port",
-  "warehouse": "Warehouse",
-  "epc-office": "EPC Office"
-};
-
-// Initialize map
-const map = L.map('map').setView([25, 10], 2);
-const isDark = document.documentElement.classList.contains('dark');
-const tileUrl = isDark
-  ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-  : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
-L.tileLayer(tileUrl, {
-  attribution: '&copy; OpenStreetMap &copy; CARTO',
-  subdomains: 'abcd',
-  maxZoom: 19
-}).addTo(map);
-
-const markers = {};
-
-function getPopupHtml(r) {
-  let extraTags = '';
-  if (r.capacity) extraTags += `<span class="popup-tag">⚙️ ${r.capacity} t/y</span>`;
-  if (r.employees) extraTags += `<span class="popup-tag">👥 ${r.employees}</span>`;
-  if (r.throughput) extraTags += `<span class="popup-tag">📦 ${r.throughput} TEU</span>`;
-  if (r.area) extraTags += `<span class="popup-tag">🏭 ${r.area} sqm</span>`;
-  if (r.revenue) extraTags += `<span class="popup-tag">💰 ${r.revenue}</span>`;
-  if (r.products) extraTags += `<span class="popup-tag">📋 ${r.products}</span>`;
-  if (r.specialty) extraTags += `<span class="popup-tag">🔧 ${r.specialty}</span>`;
-  if (r.serviceScope) extraTags += `<span class="popup-tag">📦 ${r.serviceScope}</span>`;
-
-  return `
-    <div class="popup-content">
-      <span class="popup-type ${r.type}">${typeLabels[r.type]}</span>
-      <h3>${r.name}</h3>
-      <p>${r.desc}</p>
-      <div class="popup-tags">${extraTags}</div>
-      <div class="popup-meta">📍 ${r.location}</div>
-    </div>
-  `;
-}
-
-// Add all markers
-resources.forEach((r, idx) => {
-  const color = typeColors[r.type];
-  const marker = L.circleMarker([r.lat, r.lng], {
-    radius: 8,
-    fillColor: color,
-    color: color,
-    weight: 2,
-    opacity: 0.9,
-    fillOpacity: 0.7
-  }).addTo(map);
-
-  marker.bindPopup(getPopupHtml(r));
-  markers[idx] = { marker, resource: r };
-});
-
-// Category toggle
-function toggleCategory(header) {
-  const section = header.closest('.category-section');
-  section.classList.toggle('open');
+function resourceDetail(resource) {
+  const { capacity, employees, throughput, area, revenue, products, specialty, serviceScope } = resource;
+  const filterLabel = (id, value) => document.getElementById(id).querySelector('option[value="' + value + '"]').textContent;
+  const millionsZh = text => text.replace(/([\d.]+)M$/, (_, n) => Math.round(n * 100).toLocaleString('zh-CN') + ' 万');
+  return mapDetail(resource, [
+    capacity && '⚙️ ' + mapText(capacity + ' t/y', millionsZh(capacity) + '吨/年'),
+    employees && '👥 ' + employees + mapText(' employees', ' 人'),
+    throughput && '📦 ' + mapText(throughput, millionsZh(throughput)) + ' TEU',
+    area && '🏭 ' + area + mapText(' sqm', ' 平方米'),
+    revenue && '💰 ' + revenue,
+    products && '📋 ' + mapText(products, resource.productsZh),
+    specialty && '🔧 ' + filterLabel('fab-specialty', specialty),
+    serviceScope && '📦 ' + filterLabel('wh-service', serviceScope)
+  ]);
 }
 
 // Filter logic
@@ -699,68 +688,19 @@ function matchesFilters(r, type, filters) {
   return true;
 }
 
-function applyAllFilters() {
-  // Collect all filter values
-  const filters = {};
-  document.querySelectorAll('.filter-select').forEach(sel => {
-    filters[sel.dataset.filter] = sel.value;
-  });
-
-  // Check which categories are open (enabled)
-  const enabledTypes = new Set();
-  document.querySelectorAll('.category-section.open').forEach(sec => {
-    enabledTypes.add(sec.dataset.type);
-  });
-
-  let shown = 0;
-
-  Object.values(markers).forEach(({ marker, resource }) => {
-    const type = resource.type;
-
-    // Must be enabled category AND match filters
-    if (enabledTypes.has(type) && matchesFilters(resource, type, filters)) {
-      marker.addTo(map);
-      shown++;
-    } else {
-      map.removeLayer(marker);
-    }
-  });
-
-  document.getElementById('result-count').textContent = `Showing ${shown} of ${resources.length} resources`;
-}
-
-function resetFilters() {
-  // Reset all selects to "all"
-  document.querySelectorAll('.filter-select').forEach(sel => {
-    sel.value = 'all';
-  });
-
-  // Open all categories
-  document.querySelectorAll('.category-section').forEach(sec => {
-    sec.classList.add('open');
-  });
-
-  // Show all markers
-  Object.values(markers).forEach(({ marker }) => {
-    marker.addTo(map);
-  });
-
-  document.getElementById('result-count').textContent = `Showing ${resources.length} resources`;
-}
-
-// Watch for dark mode changes
-const observer = new MutationObserver(() => {
-  const dark = document.documentElement.classList.contains('dark');
-  const newUrl = dark
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-  map.eachLayer(layer => {
-    if (layer instanceof L.TileLayer) {
-      layer.setUrl(newUrl);
-    }
+// Read translated option labels after the shared language initializer has run.
+document.addEventListener('DOMContentLoaded', () => {
+  createDirectoryMap({
+    records: resources,
+    colors: typeColors,
+    center: [25, 10],
+    matches: matchesFilters,
+    detail: resourceDetail,
+    countText: (shown, total) => mapText(
+      `Showing ${shown} of ${total} resources`, `已显示 ${shown} / ${total} 项资源`
+    )
   });
 });
-observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 </script>
 </body>
 </html>

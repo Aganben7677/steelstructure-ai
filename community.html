@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Marketplace &amp; Q&amp;A | Steelstructure.ai</title>
+<meta name="description" content="Find structural steel suppliers, request services, ask technical questions and share project requirements."/>
+<link rel="canonical" href="https://steelstructure.ai/community.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Steelstructure.ai"/>
+<meta property="og:title" content="Marketplace &amp; Q&amp;A | Steelstructure.ai"/>
+<meta property="og:description" content="Find structural steel suppliers, request services, ask technical questions and share project requirements."/>
+<meta property="og:url" content="https://steelstructure.ai/community.html"/>
+<meta property="og:image" content="https://steelstructure.ai/assets/images/sector-ai-v2/power-utilities.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=3"/>
+<link rel="stylesheet" href="css/style.css?v=20261216"/>
+<link rel="stylesheet" href="css/brand-refresh.css?v=20261216"/>
+<link rel="stylesheet" href="css/logo-update.css?v=20261216"/>
+<link rel="stylesheet" href="css/community.css?v=20261216"/>
+</head>
+<body class="content-home">
+
+<nav aria-label="Main navigation" data-label="nav_main">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Steelstructure.ai"></a>
+    <ul class="nav-links" id="primary-navigation">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="daily.html" data-i18n="nav_daily">Daily Brief</a></li>
+      <li><a href="epc.html" data-i18n="nav_epc">EPC News</a></li>
+      <li><a href="hot-projects-map.html" data-i18n="nav_projects">Project Map</a></li>
+      <li><a href="supply-map.html" data-i18n="nav_supply">Supply Map</a></li>
+      <li><a href="knowledge.html" data-i18n="nav_knowledge">Knowledge</a></li>
+      <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+      <li><a href="community.html" class="active" aria-current="page" data-i18n="nav_community">Community</a></li>
+      <li><a href="about.html" data-i18n="nav_about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="btn-icon" id="search-btn" data-label="search_open" aria-label="Search" aria-haspopup="dialog" aria-controls="search-overlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9.3 9.3 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="lang-toggle" aria-label="Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+        <span lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<dialog id="search-overlay" aria-label="Search" data-label="search_open">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="search-input" data-i18n="search_placeholder" data-label="search_open" placeholder="Search pages and topics" autocomplete="off" autofocus/>
+    <button type="button" class="btn-icon" id="search-close" data-label="search_close" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="site-search-results" id="search-results" aria-live="polite"></div>
+</dialog>
+
+<main class="community container">
+  <div class="community-intro">
+    <div>
+      <h1 class="page-title" data-zh="供需与问答">Marketplace &amp; Q&amp;A</h1>
+      <p class="page-desc" data-zh="寻找钢结构供应商和专业服务，交流技术问题，发布项目需求。">Find steel suppliers and services, ask technical questions or share project requirements.</p>
+    </div>
+    <button class="primary" id="new-thread" type="button" data-zh="＋ 发布新帖">＋ New post</button>
+  </div>
+  <div id="thread-tools">
+    <form id="thread-search" role="search">
+      <input type="search" id="thread-query" maxlength="100" aria-label="Search posts" placeholder="Search posts"/>
+      <button type="submit" data-zh="搜索">Search</button>
+      <button type="button" id="thread-reset" data-zh="重置">Reset</button>
+    </form>
+    <div id="thread-categories"></div>
+  </div>
+  <a id="thread-back" href="#threads" hidden data-zh="← 返回全部帖子">← Back to posts</a>
+  <div id="thread-status" role="status" tabindex="-1"></div>
+  <section id="thread-results" tabindex="-1" aria-live="polite"></section>
+  <form id="thread-editor" hidden autocomplete="off">
+    <h2 id="editor-title" tabindex="-1"></h2>
+    <fieldset>
+      <div class="thread-fields">
+        <label><span data-zh="分类">Category</span><select name="category" required></select></label>
+        <label><span data-zh="标题（4–120 字）">Title (4–120 characters)</span><input name="title" required minlength="4" maxlength="120"/></label>
+      </div>
+      <label>
+        <span data-zh="正文（10–3000 字）">Message (10–3,000 characters)</span>
+        <small id="editor-tip"></small>
+        <textarea name="body" required minlength="10" maxlength="3000" rows="5" aria-describedby="editor-tip"></textarea>
+      </label>
+      <div class="thread-fields">
+        <label><span data-zh="公开昵称（2–60 字）">Public name (2–60 characters)</span><input name="author" required minlength="2" maxlength="60"/></label>
+        <label><span data-zh="机构（选填，公开）">Organization (optional, public)</span><input name="organization" maxlength="100"/></label>
+        <label><span data-zh="地区（选填，公开）">Region (optional, public)</span><input name="region" maxlength="100"/></label>
+        <label><span data-zh="联系邮箱（选填，仅站务可见）">Email (optional, moderators only)</span><input type="email" name="contact" maxlength="254"/></label>
+      </div>
+      <label class="website" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"/></label>
+      <label class="community-consent">
+        <input type="checkbox" name="consent" required/>
+        <span data-zh="我同意社区规则。帖子和回复经站务审核后才公开。公开内容不含机密、电话、邮箱或其他联系方式。选填的邮箱仅供站务联系。">I agree to the community rules. Posts and replies are published after moderator approval. My public text contains no confidential information, phone numbers, email addresses or other contact details. Only moderators may use my optional email to contact me.</span>
+      </label>
+      <p id="editor-error" role="alert"></p>
+      <div class="editor-actions">
+        <button class="primary" type="submit" data-zh="提交审核">Submit for review</button>
+        <button type="button" id="editor-cancel" data-zh="取消">Cancel</button>
+      </div>
+    </fieldset>
+  </form>
+  <noscript data-zh="请启用 JavaScript 查看社区帖子。">Enable JavaScript to browse community posts.</noscript>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
+    <div class="footer-links">
+      <a href="community.html" data-i18n="nav_community">Community</a>
+      <a href="about.html" data-i18n="footer_about">About</a>
+      <a href="contact.html" data-i18n="footer_contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/main.js?v=20261216b"></script>
+<script src="js/community.js?v=20261216"></script>
+</body>
+</html>

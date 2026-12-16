@@ -16,74 +16,120 @@
 <meta name="twitter:title" content="Daily Brief - steelstructure.ai"/>
 <meta name="twitter:description" content="5-minute must-read steel structure industry digest"/>
 <meta name="twitter:image" content="https://steelstructure.ai/assets/images/steel-hero.jpg"/>
-<link rel="stylesheet" href="css/style.css"/>
-<link rel="stylesheet" href="css/brand-refresh.css?v=2"/>
-<link rel="stylesheet" href="css/logo-update.css?v=20260907"/>
+<link rel="stylesheet" href="css/style.css?v=20261216"/>
+<link rel="stylesheet" href="css/brand-refresh.css?v=20261216"/>
+<link rel="stylesheet" href="css/logo-update.css?v=20261216"/>
 
-<link rel="stylesheet" href="css/content-library.css?v=1"/>
+<link rel="stylesheet" href="css/content-library.css?v=20261216c"/>
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=3"/>
 </head>
 <body class="library-body">
 
-<nav>
+<nav aria-label="Main navigation" data-label="nav_main">
   <div class="nav-inner">
-    <a href="index.html" class="logo">steelstructure<span>.ai</span></a>
-<ul class="nav-links">
+    <a href="index.html" class="logo" aria-label="Steelstructure.ai"></a>
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="index.html" data-i18n="nav_home">Home</a></li>
-      <li><a href="daily.html" class="active" data-i18n="nav_daily">Daily Brief</a></li>
+      <li><a href="daily.html" class="active" aria-current="page" data-i18n="nav_daily">Daily Brief</a></li>
       <li><a href="epc.html" data-i18n="nav_epc">EPC News</a></li>
       <li><a href="hot-projects-map.html" data-i18n="nav_projects">Project Map</a></li>
       <li><a href="supply-map.html" data-i18n="nav_supply">Supply Map</a></li>
       <li><a href="knowledge.html" data-i18n="nav_knowledge">Knowledge</a></li>
       <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+      <li><a href="community.html" data-i18n="nav_community">Community</a></li>
       <li><a href="about.html" data-i18n="nav_about">About</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="btn-icon" id="search-btn" title="Search" aria-label="Search">⌕</button>
-      <button class="btn-icon" id="theme-toggle" title="Toggle Theme" aria-label="Toggle theme">◐</button>
-      <button class="btn-icon" id="lang-toggle" title="Switch Language" aria-label="Switch language">中文</button>
-      <a href="sign-in.html" class="btn-icon" title="Sign In" aria-label="Sign in">◎</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button type="button" class="btn-icon" id="search-btn" data-label="search_open" aria-label="Search" aria-haspopup="dialog" aria-controls="search-overlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9.3 9.3 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="lang-toggle" aria-label="Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+        <span lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
-<div class="search-overlay" id="search-overlay">
-  <div class="search-box">
-    <input type="text" id="search-input" data-i18n="search_placeholder" placeholder="Search projects, EPC companies, suppliers, standards..."/>
+<dialog id="search-overlay" aria-label="Search" data-label="search_open">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="search-input" data-i18n="search_placeholder" data-label="search_open" placeholder="Search pages and topics" autocomplete="off" autofocus/>
+    <button type="button" class="btn-icon" id="search-close" data-label="search_close" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
-</div>
+  <div class="site-search-results" id="search-results" aria-live="polite"></div>
+</dialog>
 
-<main class="page-content library-page">
+<main class="page-content library-page brief-page">
   <div class="container">
-    <h1 class="page-title" data-i18n="daily_title">Daily Brief</h1>
-    <p class="page-desc" data-i18n="daily_desc">5-minute must-read steel structure industry digest</p>
-    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:32px;">Historical data archived in <a href="daily-archive.html" style="color:var(--accent);">Daily Brief Archive</a>.</p>
+    <h1 class="page-title" data-zh="每日简报">Daily Brief</h1>
+    <p class="page-desc" data-zh="跟踪海外钢结构采购、制造与项目授标，点击来源可查阅原始公告。">Track steel procurement, fabrication and contract awards through original announcements.</p>
+    <section id="public-announcements" aria-labelledby="announcement-title" hidden></section>
     <section id="published-brief" class="published-brief">
-      <p class="library-notice" data-i18n="brief_reader_notice">Dated public-source briefs. Check the issue date before using project status information.</p>
       <details class="brief-editions"><summary data-i18n="brief_editions">Previous sourced issues</summary><div id="brief-archive-list"></div></details>
-      <div id="latest-brief" aria-live="polite"><a href="data/briefs/latest.json">Published brief data</a></div>
+      <div id="latest-brief" aria-live="polite"><a href="data/briefs/latest.json" data-zh="已发布的简报数据">Published brief data</a></div>
     </section>
-    <details class="legacy-summaries"><summary data-i18n="brief_legacy">Other historical summaries</summary>
+    <details class="legacy-summaries"><summary data-zh="2026 年 7 月历史摘要">July 2026 summaries</summary>
     <div class="card-grid">
-      <div class="card"><div class="card-header"><div class="card-meta" style="margin-left:0"><h3>July 20, 2026</h3><span class="status-badge status-signed">2026-07-20</span></div></div><div class="card-title">Global Steel Structure Market Brief</div><div class="card-desc">Middle East LNG projects continue to heat up, Commonwealth LNG signs $9.75B financing, steel demand expected to grow 12%...</div><div class="card-footer"><span>📰 Daily Brief</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-meta" style="margin-left:0"><h3>July 18, 2026</h3><span class="status-badge status-building">Read</span></div></div><div class="card-title">European Offshore Wind Steel Demand Surges</div><div class="card-desc">Multiple North Sea offshore wind projects enter construction, jacket and monopile orders rise significantly...</div><div class="card-footer"><span>📰 Daily Brief</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-meta" style="margin-left:0"><h3>July 15, 2026</h3><span class="status-badge status-building">Read</span></div></div><div class="card-title">Steel Price Weekly Report</div><div class="card-desc">Domestic rebar prices up 1.8%, HRC prices stable, iron ore fluctuations...</div><div class="card-footer"><span>📰 Daily Brief</span></div></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-meta">
+            <h3 data-zh="2026 年 7 月 20 日">July 20, 2026</h3>
+            <span class="status-badge status-signed" data-zh="已归档">Archived</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="全球钢结构市场简报">Global Steel Structure Market Brief</div>
+        <div class="card-desc" data-zh="7 月摘要回顾了中东 LNG 项目动态、Commonwealth LNG 的 97.5 亿美元融资，以及当时钢材需求增长 12% 的预测。">The July summary covered LNG activity in the Middle East, $9.75 billion in financing for Commonwealth LNG and a forecast of 12% growth in steel demand.</div>
+        <div class="card-footer"><span data-zh="每日简报">Daily Brief</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-meta">
+            <h3 data-zh="2026 年 7 月 18 日">July 18, 2026</h3>
+            <span class="status-badge status-building" data-zh="已归档">Archived</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="欧洲海上风电用钢需求上升">European Offshore Wind Steel Demand Surges</div>
+        <div class="card-desc" data-zh="北海多个海上风电项目进入施工阶段，导管架和单桩基础订单增加。">Several North Sea offshore wind projects entered construction, with orders rising for jackets and monopiles.</div>
+        <div class="card-footer"><span data-zh="每日简报">Daily Brief</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-meta">
+            <h3 data-zh="2026 年 7 月 15 日">July 15, 2026</h3>
+            <span class="status-badge status-building" data-zh="已归档">Archived</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="钢价周报">Steel Price Weekly Report</div>
+        <div class="card-desc" data-zh="国内螺纹钢价格上涨 1.8%，热轧卷板价格持稳，铁矿石价格波动。">Domestic rebar prices rose 1.8%, hot-rolled coil prices were stable and iron ore prices fluctuated.</div>
+        <div class="card-footer"><span data-zh="每日简报">Daily Brief</span></div>
+      </div>
     </div>
     </details>
+    <p class="earlier-issues"><a href="daily-archive.html" data-zh="查看 2026 年 4 月和 5 月的历史摘要">View summaries from April and May 2026</a></p>
   </div>
 </main>
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Intelligence Platform</div>
-    <div class="footer-links"><a href="about.html" data-i18n="footer_about">About</a><a href="contact.html" data-i18n="footer_contact">Contact</a></div>
+    <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
+    <div class="footer-links">
+      <a href="community.html" data-i18n="nav_community">Community</a>
+      <a href="about.html" data-i18n="footer_about">About</a>
+      <a href="contact.html" data-i18n="footer_contact">Contact</a>
+    </div>
   </div>
 </footer>
 
-<script src="js/i18n.js?v=20260907"></script>
-<script src="js/main.js?v=20260907"></script>
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/main.js?v=20261216b"></script>
 
-<script src="js/daily-briefs.js?v=20260907"></script>
+<script src="js/daily-briefs.js?v=20261216b"></script>
+<script src="js/public-announcements.js?v=20261216c"></script>
 </body>
 </html>

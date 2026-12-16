@@ -1,32 +1,57 @@
-# Steelstructure.ai Intelligence Data Layer
+# Publishing a Daily Brief
 
-This folder stores structured intelligence extracted from Daily Steel Structure Briefs.
+Prepare a UTF-8 JSON draft outside the public site. Verify each original
+announcement, its date and the exact scope awarded. Keep possible steel packages
+and follow-up questions separate from confirmed work. The script checks the
+data structure. It does not check external facts or deploy the site.
 
-The purpose is to make each Daily Brief more than a published article. Every update should also become a reusable data source for future project tracking, EPC profiling, owner tracking, supply-chain mapping, search, and AI-assisted tender intelligence.
+From the repository root, replace `path/to/issue.json` with your draft path.
 
-## Files
-
-- `daily-signal-log.json` — master log of all extracted Daily Brief signals.
-- `projects-index.json` — structured project records referenced by Daily Brief signals.
-- `epc-index.json` — EPC / contractor records referenced by project signals.
-- `owners-index.json` — owner / client records referenced by project signals.
-
-## Update rule
-
-Whenever a new Daily Brief is published, update these files together:
-
-1. `data/briefs/latest.json`
-2. `data/briefs/YYYY-MM-DD.json`
-3. `data/briefs/index.json`
-4. `data/intelligence/daily-signal-log.json`
-5. `data/intelligence/projects-index.json`
-6. `data/intelligence/epc-index.json`
-7. `data/intelligence/owners-index.json`
-
-Each Daily Brief item must have a stable `signalId`, for example:
-
-```json
-"signalId": "2026-06-18-micron-bechtel-ny-semiconductor"
+```sh
+node scripts/publish-brief.js --dry-run path/to/issue.json
+node scripts/publish-brief.js path/to/issue.json
+node scripts/check-publish.cjs
 ```
 
-Indexes should reference these IDs so that future project pages, EPC pages, maps, search features, and AI workflows can trace every record back to its originating brief.
+Omit the file path to read JSON from standard input. The dry run validates
+the draft and reports proposed files without writing them. The test runs
+the command in a temporary copy of the data.
+
+## Structured issue fields
+
+- Use the editorial `date` in `YYYY-MM-DD` format, a `generatedAt` timestamp,
+  `language` set to `en`, `title`, `summary` and matching `translations.zh` fields.
+- Include `entities.owners` and `entities.epcs` as objects keyed by stable IDs.
+  Define each new entity with `name` and `type`. Reuse existing IDs for the same
+  organization. Use an empty object when there are no confirmed contractors.
+- Give each section a `kind` of `steel` or `epc`, a `title`, a
+  `translations.zh.title` and a non-empty `items` array.
+- Give each item a unique `signalId` such as `2026-12-16-project-name-milestone`.
+  Keep it stable during corrections. Include `signalType`, `confidence`,
+  `potentialPackages` as a string array and `entityRefs` with arrays for
+  `projects` (one ID), `owners` (at least one) and `epcs` (can be empty).
+- Supply `headline`, `project`, `company`, `location`, `country`, `region`,
+  `sector`, `stage`, `progress`, `impact` and `followUp` in English and
+  under `translations.zh`.
+- Every item needs at least one entry in `sources`. Provide the source
+  `name`, direct HTTP(S) `url` and original publication `date` in
+  `YYYY-MM-DD` format. This date cannot be later than the issue date.
+
+## Files and corrections
+
+The publisher saves the dated issue to `data/briefs/YYYY-MM-DD.json`, updates
+the bilingual titles in `data/briefs/index.json` and adds `hasProjects: true`
+for structured issues. Only the newest date can update `data/briefs/latest.json`.
+
+To correct an issue, edit a copy of its dated JSON and rerun the same commands.
+The publisher rebuilds the following indexes from structured issues in date
+order. It preserves the original manually curated signals and profiles.
+
+- `daily-signal-log.json` links signals to issues, sources and entities.
+- `projects-index.json` links projects to owners, contractors and signals.
+- `epc-index.json` links contractors to projects, owners and signals.
+- `owners-index.json` links owners to projects, contractors and signals.
+
+Legacy briefs without `entities` still update the brief archive and leave
+the four indexes untouched. Keep their original format when replaying older
+issues. Review the changed files and preview both languages before release.

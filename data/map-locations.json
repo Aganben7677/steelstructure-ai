@@ -1,0 +1,32 @@
+{
+  "karowe-underground": {
+    "type": "mining",
+    "country": "Botswana",
+    "lat": -21.50972,
+    "lng": 25.47028,
+    "precision": "Mine site",
+    "precisionZh": "矿区位置",
+    "reference": "Lucara Diamond · 2024 Annual Information Form, §4.3.2",
+    "url": "https://lucaradiamond.com/site/assets/files/63108/lucara-annual-information-form-2024-year-end-final.pdf#page=22"
+  },
+  "gennaker-offshore-wind": {
+    "type": "offshore-wind",
+    "country": "Germany",
+    "lat": 54.57159,
+    "lng": 12.46378,
+    "precision": "Planned turbine GN01",
+    "precisionZh": "规划机位 GN01",
+    "reference": "OWP Gennaker · UVP-Bericht, Tab. 3-1, GN01",
+    "url": "https://www.uvp-verbund.de/documents-ige-ng/igc_mv/a0dd84e2-37ae-471d-925d-132a3e9766b7/14.2.28-GEN-UVP-Bericht%2012.03.25.pdf#page=100"
+  },
+  "broadwing-energy": {
+    "type": "industrial",
+    "country": "United States",
+    "lat": 39.85567,
+    "lng": -88.93447,
+    "precision": "City only · Decatur",
+    "precisionZh": "城市级定位 · 迪凯特",
+    "reference": "U.S. Census Bureau · Decatur city, Illinois, GEOID 1718823",
+    "url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/bas27/tigerweb_bas27_incplace_2026_acs26_il.html"
+  }
+}

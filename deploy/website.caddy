@@ -1,0 +1,32 @@
+(steelstructure_static) {
+    encode gzip
+    header {
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        X-Frame-Options "SAMEORIGIN"
+        -Server
+    }
+    @forum path /api/community/* /community/thread/* /community/sitemap.xml
+    handle @forum {
+        request_body {
+            max_size 32KB
+        }
+        reverse_proxy 127.0.0.1:18491
+    }
+    handle_path /data/* {
+        root * /srv/steelstructure/feeds/current
+        header Cache-Control "no-cache"
+        file_server
+    }
+    handle {
+        root * /opt/steelstructure/current/public
+        header Cache-Control "no-cache"
+        file_server
+    }
+}
+steelstructure.ai {
+    import steelstructure_static
+}
+www.steelstructure.ai {
+    redir https://steelstructure.ai{uri} permanent
+}

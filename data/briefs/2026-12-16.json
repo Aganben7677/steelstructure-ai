@@ -1,0 +1,439 @@
+{
+  "date": "2026-12-16",
+  "title": "Steel structure brief · Procurement, fabrication and EPC",
+  "summary": "Six projects covered in seven announcements from 8–15 December 2026. Lucara reports structural steel procurement at Karowe. In Germany, Gennaker has named the manufacturers of its monopiles and transition pieces. The questions below are for supplier follow-up. None of the announcements invites bids for steelwork.",
+  "language": "en",
+  "translations": {
+    "zh": {
+      "title": "钢结构简报 · 采购、制造与工程承包",
+      "summary": "本期根据 2026 年 12 月 8 日至 15 日的七份公告，梳理六个海外项目的进展。Karowe 矿已推进结构钢采购，德国 Gennaker 风场已明确单桩和过渡段制造商。下文列出供应商可跟进的问题，所引公告均未发布钢结构招标邀请。"
+    }
+  },
+  "sections": [
+    {
+      "kind": "steel",
+      "title": "Steel procurement and fabrication",
+      "translations": {
+        "zh": {
+          "title": "钢材采购与钢结构制造"
+        }
+      },
+      "items": [
+        {
+          "signalId": "2026-12-16-karowe-materials-handling",
+          "signalType": "steel_procurement",
+          "headline": "Karowe mine advances structural steel procurement",
+          "project": "Karowe underground mine",
+          "company": "Lucara Diamond",
+          "country": "Botswana",
+          "region": "Africa",
+          "location": "Karowe Diamond Mine",
+          "sector": "Mining",
+          "stage": "Procurement in progress",
+          "progress": "Lucara reports that both shafts are operating. It is procuring structural steel, conveyor components and other equipment as it prepares to build the permanent underground materials handling system.",
+          "impact": "The mine owner has confirmed steel procurement for the underground conveying system. It has not identified a steel fabricator or disclosed tonnage.",
+          "followUp": "Ask whether conveyor supports and access platforms come with the equipment or will be purchased separately. Request the package list before estimating quantities.",
+          "potentialPackages": [
+            "Conveyor support steel",
+            "Access platforms"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "karowe-underground"
+            ],
+            "owners": [
+              "lucara-diamond"
+            ],
+            "epcs": []
+          },
+          "translations": {
+            "zh": {
+              "headline": "博茨瓦纳 Karowe 矿推进结构钢采购",
+              "project": "Karowe 地下矿",
+              "company": "Lucara Diamond",
+              "country": "博茨瓦纳",
+              "region": "非洲",
+              "location": "Karowe 钻石矿",
+              "sector": "矿业",
+              "stage": "采购推进中",
+              "progress": "Lucara 表示，生产井和通风井均已投入运行。矿方正在为井下永久物料输送系统施工做准备，推进结构钢、输送机部件及配套设备采购。",
+              "impact": "业主已确认井下输送系统涉及结构钢采购，尚未披露钢结构制造商或采购吨位。",
+              "followUp": "先向采购方索取分包清单，确认输送机支架和检修平台是随设备供货还是单独采购，再核算工程量。"
+            }
+          },
+          "sources": [
+            {
+              "name": "Lucara Diamond",
+              "url": "https://lucaradiamond.com/newsroom/news-releases/lucara-continues-to-advance-karowe-underground-pro-122943/",
+              "date": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-16-brunei-ptas-offshore",
+          "signalType": "services_contract",
+          "headline": "PTAS Aker signs five-year offshore services deal in Brunei",
+          "project": "BSP offshore facilities",
+          "company": "PTAS Aker Solutions",
+          "country": "Brunei",
+          "region": "Southeast Asia",
+          "location": "BSP offshore assets",
+          "sector": "Offshore maintenance",
+          "stage": "Services contract signed",
+          "progress": "Brunei Shell Petroleum contracted PTAS Aker Solutions for maintenance, turnarounds and construction. The parties are starting mobilisation and plan to begin full service on 1 July 2027.",
+          "impact": "The contract includes fabrication and offshore work. Confirm whether individual work orders include replacement supports or access platforms.",
+          "followUp": "Check the local contractor’s supplier qualification process and ask how much notice fabricators receive before each shutdown.",
+          "potentialPackages": [
+            "Replacement supports",
+            "Access steel"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "bsp-offshore-maintenance"
+            ],
+            "owners": [
+              "brunei-shell-petroleum"
+            ],
+            "epcs": [
+              "ptas-aker-solutions"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "PTAS Aker 签订文莱海上设施五年服务合同",
+              "project": "文莱壳牌海上设施",
+              "company": "PTAS Aker Solutions",
+              "country": "文莱",
+              "region": "东南亚",
+              "location": "文莱壳牌海上作业区",
+              "sector": "海工检修",
+              "stage": "服务合同已签署",
+              "progress": "文莱壳牌石油公司委托 PTAS Aker Solutions 承担日常维护、停产检修及施工。双方开始动员和交接，计划于 2027 年 7 月 1 日全面履约。",
+              "impact": "合同包括预制和海上施工。具体工单是否包含支架或通行平台更换，尚需核实。",
+              "followUp": "了解当地承包商的供应商准入流程，确认每次停产检修前能给预制厂留出多少备料和制作时间。"
+            }
+          },
+          "sources": [
+            {
+              "name": "Aker Solutions",
+              "url": "https://www.akersolutions.com/news/news-archive/2026/aker-solutions-signs-brownfield-services-contract-in-brunei/",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-16-gennaker-monopiles",
+          "signalType": "fabrication_start",
+          "headline": "EEW starts production of 63 monopiles for Gennaker",
+          "project": "Gennaker offshore wind farm",
+          "company": "EEW SPC · Dajin Heavy Industry · Seaway 7",
+          "country": "Germany",
+          "region": "Europe",
+          "location": "German Baltic Sea · fabrication in Rostock",
+          "sector": "Offshore wind",
+          "stage": "Fabrication started",
+          "progress": "Gennaker reports that EEW Special Pipe Constructions has started work in Rostock on the monopiles for 63 turbines in the German Baltic Sea. The project pairs each pile with a transition piece.",
+          "impact": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+          "followUp": "Check delivery sequences with the named contractors. Confirm who supplies transport frames and temporary supports before treating them as a separate order.",
+          "potentialPackages": [
+            "Monopiles",
+            "Transition pieces"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "gennaker-offshore-wind"
+            ],
+            "owners": [
+              "skyborn-renewables",
+              "stadtwerke-muenchen"
+            ],
+            "epcs": [
+              "eew-spc",
+              "dajin-heavy-industry",
+              "seaway-7"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "德国 Gennaker 风场 63 根单桩启动制造",
+              "project": "Gennaker 海上风电场",
+              "company": "EEW SPC · 大金重工 · Seaway 7",
+              "country": "德国",
+              "region": "欧洲",
+              "location": "德国波罗的海海域，单桩在罗斯托克生产",
+              "sector": "海上风电",
+              "stage": "已启动制造",
+              "progress": "项目方披露，EEW Special Pipe Constructions 已在罗斯托克启动单桩制造。项目位于德国波罗的海海域，共 63 台风机，每根单桩配一件过渡段。",
+              "impact": "单桩由 EEW 制造，63 件过渡段由大金重工制造，基础构件的运输和安装由 Seaway 7 负责。",
+              "followUp": "跟踪三方交货批次，核实运输工装和临时支撑由谁供货，避免把已定厂的基础构件列为待投标项目。"
+            }
+          },
+          "sources": [
+            {
+              "name": "Gennaker",
+              "url": "https://www.owf-gennaker.de/news/fabrication-for-the-gennaker-owf-starts-in-rostock-eew-to-manufacture-63-monopiles-for-offshore-wind-farm",
+              "date": "2026-12-10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "epc",
+      "title": "Engineering and construction contracts",
+      "translations": {
+        "zh": {
+          "title": "设计、采购与工程承包"
+        }
+      },
+      "items": [
+        {
+          "signalId": "2026-12-16-argentina-lng-ngl-early-works",
+          "signalType": "early_works_award",
+          "headline": "McDermott wins early work for Argentina LNG’s liquids plant",
+          "project": "Argentina LNG · NGL plant",
+          "company": "McDermott",
+          "country": "Argentina",
+          "region": "South America",
+          "location": "Río Negro Province",
+          "sector": "Gas processing",
+          "stage": "Early works awarded",
+          "progress": "After completing front-end engineering for the Río Negro plant, McDermott expects to start detailed engineering and advance long-lead purchases for the project sponsors. McDermott has not announced an award for the full execution phase.",
+          "impact": "Pipe racks and equipment supports are worth tracking as the design develops. The announcement does not specify a steelwork package.",
+          "followUp": "Check when the procurement team will issue a package register and whether module fabricators or site contractors will supply the racks.",
+          "potentialPackages": [
+            "Pipe racks",
+            "Equipment supports"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "argentina-lng-ngl"
+            ],
+            "owners": [
+              "eni",
+              "ypf",
+              "xrg"
+            ],
+            "epcs": [
+              "mcdermott"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "McDermott 获阿根廷 LNG 项目天然气凝液厂前期合同",
+              "project": "阿根廷 LNG 天然气凝液厂",
+              "company": "McDermott",
+              "country": "阿根廷",
+              "region": "南美洲",
+              "location": "里奥内格罗省",
+              "sector": "天然气处理",
+              "stage": "前期工作授标",
+              "progress": "McDermott 已完成里奥内格罗省天然气凝液厂的前端工程设计。本次获授前期工作，预计将开展详细设计并推进长周期物项采购，完整工程实施合同仍待确认。",
+              "impact": "详细设计阶段可跟踪管廊和设备支架的供货划分。公告尚未列出独立钢结构标包。",
+              "followUp": "跟踪采购包清单的发布日期，核实管廊由模块制造厂配套供货，还是交由现场承包商采购。"
+            }
+          },
+          "sources": [
+            {
+              "name": "McDermott",
+              "url": "https://www.mcdermott.com/press-release-detail/123082/mcdermott-awarded-early-activities-argentina-lng-ngl-plant",
+              "date": "2026-12-15"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-16-broadwing-construction",
+          "signalType": "construction_start",
+          "headline": "Kiewit leads EPC as Broadwing starts construction in Illinois",
+          "project": "Broadwing Energy",
+          "company": "Kiewit Power Constructors",
+          "country": "United States",
+          "region": "North America",
+          "location": "Decatur, Illinois",
+          "sector": "Power and carbon capture",
+          "stage": "Construction underway",
+          "progress": "Low Carbon Infrastructure has taken the final investment decision on the Decatur cogeneration plant. Construction has begun, with Kiewit as EPC contractor. Mitsubishi Heavy Industries Group will supply the gas turbine, carbon capture equipment and a modular CO₂ compression package.",
+          "impact": "The CO₂ compression package is modular. The split between steel supplied with the package and steel installed on site affects the bid quantity.",
+          "followUp": "Compare the equipment vendor’s scope with Kiewit’s drawings for the skid base, external pipe supports and maintenance platforms. Flag overlaps before pricing.",
+          "potentialPackages": [
+            "Compressor package supports",
+            "Access platforms",
+            "Pipe racks"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "broadwing-energy"
+            ],
+            "owners": [
+              "low-carbon-infrastructure"
+            ],
+            "epcs": [
+              "kiewit-power-constructors",
+              "mhi-group"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "美国 Broadwing 项目开工，Kiewit 承担 EPC",
+              "project": "Broadwing 热电联产项目",
+              "company": "Kiewit Power Constructors",
+              "country": "美国",
+              "region": "北美洲",
+              "location": "伊利诺伊州迪凯特",
+              "sector": "电力与碳捕集",
+              "stage": "已开工",
+              "progress": "开发商 Low Carbon Infrastructure 已对迪凯特热电联产项目作出最终投资决定，工程已开工。Kiewit 承担 EPC，三菱重工集团将供应燃气轮机、碳捕集设备和模块化二氧化碳压缩机组。",
+              "impact": "二氧化碳压缩设备按模块化成套供货。设备自带钢构件与现场安装钢结构如何划分，会直接影响报价工程量。",
+              "followUp": "对照设备商供货清单与 Kiewit 的图纸，逐项核实撬座、外接管架和检修平台是否重复计入报价。"
+            }
+          },
+          "sources": [
+            {
+              "name": "Mitsubishi Heavy Industries",
+              "url": "https://www.mhi.com/news/261210.html",
+              "date": "2026-12-10"
+            },
+            {
+              "name": "I Squared Capital",
+              "url": "https://isquaredcapital.com/news/low-carbon-infra-final-investment-decision-commit-to-build-broadwing-energy/",
+              "date": "2026-12-09"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-16-fcl-fluor-engineering-procurement",
+          "signalType": "engineering_procurement_award",
+          "headline": "Fluor wins engineering and procurement work for FCL in Canada",
+          "project": "FCL carbon capture",
+          "company": "Fluor",
+          "country": "Canada",
+          "region": "North America",
+          "location": "Saskatchewan",
+          "sector": "Industrial carbon capture",
+          "stage": "Engineering and procurement awarded",
+          "progress": "Federated Co-operatives Limited selected Fluor for engineering and procurement after the early works phase. The Saskatchewan project will use Fluor’s Econamine FG Plus technology. The release does not identify a construction contractor.",
+          "impact": "The design and procurement award gives suppliers a contact for equipment interfaces. Responsibility for site steelwork remains unclear.",
+          "followUp": "Ask which access platforms are included with the process equipment and whether Fluor or a separate contractor will purchase interconnecting pipe supports.",
+          "potentialPackages": [
+            "Equipment access platforms",
+            "Pipe supports"
+          ],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "fcl-saskatchewan-carbon-capture"
+            ],
+            "owners": [
+              "federated-co-operatives"
+            ],
+            "epcs": [
+              "fluor"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "Fluor 获加拿大 FCL 碳捕集项目设计采购合同",
+              "project": "FCL 碳捕集项目",
+              "company": "Fluor",
+              "country": "加拿大",
+              "region": "北美洲",
+              "location": "萨斯喀彻温省",
+              "sector": "工业碳捕集",
+              "stage": "设计及采购授标",
+              "progress": "前期工作结束后，Federated Co-operatives Limited 将工程设计与采购交给 Fluor。项目位于萨斯喀彻温省，将采用 Fluor 的 Econamine FG Plus 技术。公告未说明施工承包商。",
+              "impact": "核对设备接口时已有明确的设计采购责任方，现场钢结构施工范围仍需确认。",
+              "followUp": "确认工艺设备是否自带操作平台，并核实连接管线的支架由 Fluor 采购还是由后续承包商采购。"
+            }
+          },
+          "sources": [
+            {
+              "name": "Fluor",
+              "url": "https://newsroom.fluor.com/news-releases/news-details/2026/Fluor-Awarded-Engineering-and-Procurement-Contract-for-Carbon-Capture-Project-with-Federated-Co-operatives-Limited-in-Canada/default.aspx",
+              "date": "2026-12-08"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entities": {
+    "owners": {
+      "lucara-diamond": {
+        "name": "Lucara Diamond Corp.",
+        "type": "Mine owner"
+      },
+      "brunei-shell-petroleum": {
+        "name": "Brunei Shell Petroleum",
+        "type": "Offshore operator"
+      },
+      "skyborn-renewables": {
+        "name": "Skyborn Renewables",
+        "type": "Offshore wind developer"
+      },
+      "stadtwerke-muenchen": {
+        "name": "Stadtwerke München",
+        "type": "Utility / project partner"
+      },
+      "eni": {
+        "name": "Eni",
+        "type": "Project sponsor"
+      },
+      "ypf": {
+        "name": "YPF",
+        "type": "Project sponsor"
+      },
+      "xrg": {
+        "name": "XRG",
+        "type": "Project sponsor"
+      },
+      "low-carbon-infrastructure": {
+        "name": "Low Carbon Infrastructure",
+        "type": "Power project developer"
+      },
+      "federated-co-operatives": {
+        "name": "Federated Co-operatives Limited",
+        "type": "Industrial client"
+      }
+    },
+    "epcs": {
+      "ptas-aker-solutions": {
+        "name": "PTAS Aker Solutions",
+        "type": "Offshore maintenance and construction contractor"
+      },
+      "eew-spc": {
+        "name": "EEW Special Pipe Constructions",
+        "type": "Monopile fabricator"
+      },
+      "dajin-heavy-industry": {
+        "name": "Dajin Heavy Industry",
+        "type": "Transition piece fabricator"
+      },
+      "seaway-7": {
+        "name": "Seaway 7",
+        "type": "Transport and installation contractor"
+      },
+      "mcdermott": {
+        "name": "McDermott",
+        "type": "Engineering and construction contractor"
+      },
+      "kiewit-power-constructors": {
+        "name": "Kiewit Power Constructors",
+        "type": "Power EPC contractor"
+      },
+      "mhi-group": {
+        "name": "Mitsubishi Heavy Industries Group",
+        "type": "Power and carbon capture equipment supplier"
+      },
+      "fluor": {
+        "name": "Fluor",
+        "type": "Engineering and procurement contractor"
+      }
+    }
+  },
+  "generatedAt": "2026-12-16T17:23:51+08:00"
+}

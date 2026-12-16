@@ -1,40 +1,255 @@
 {
   "schemaVersion": "0.1",
   "description": "EPC and contractor records referenced by Daily Steel Structure Brief signals.",
-  "lastUpdated": "2026-06-18T20:30:00-06:00",
+  "lastUpdated": "2026-12-16T17:23:51+08:00",
   "epcs": [
     {
       "epcId": "bechtel",
       "name": "Bechtel",
       "type": "EPC / Construction partner",
-      "activeSectors": ["Semiconductor", "Advanced manufacturing", "LNG", "Industrial infrastructure"],
-      "projectRefs": ["micron-new-york-semiconductor-megafab", "cheniere-sabine-pass-train-7"],
-      "ownerRefs": ["micron", "cheniere"],
-      "signals": ["2026-06-18-micron-bechtel-ny-semiconductor", "2026-06-18-bechtel-cheniere-sabine-pass-train-7", "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand", "2026-06-18-bechtel-industrial-workload-follow-up"],
+      "activeSectors": [
+        "Semiconductor",
+        "Advanced manufacturing",
+        "LNG",
+        "Industrial infrastructure"
+      ],
+      "projectRefs": [
+        "micron-new-york-semiconductor-megafab",
+        "cheniere-sabine-pass-train-7"
+      ],
+      "ownerRefs": [
+        "micron",
+        "cheniere"
+      ],
+      "signals": [
+        "2026-06-18-micron-bechtel-ny-semiconductor",
+        "2026-06-18-bechtel-cheniere-sabine-pass-train-7",
+        "2026-06-18-ai-data-center-advanced-manufacturing-steel-demand",
+        "2026-06-18-bechtel-industrial-workload-follow-up"
+      ],
       "steelStructureRelevance": "Visible in both advanced manufacturing and LNG project signals; relevant to industrial buildings, cleanroom support steel, MEP racks, LNG module steel, pipe racks, equipment supports, coating, fireproofing, and logistics.",
-      "followUpFocus": ["Procurement channels", "Package split", "Structural steel subcontracting", "Module yard activity", "Supplier engagement", "Sector-specific capability statements"]
+      "followUpFocus": [
+        "Procurement channels",
+        "Package split",
+        "Structural steel subcontracting",
+        "Module yard activity",
+        "Supplier engagement",
+        "Sector-specific capability statements"
+      ]
     },
     {
       "epcId": "technip-energies",
       "name": "Technip Energies",
       "type": "EPC / EPCIC contractor",
-      "activeSectors": ["FLNG", "LNG", "Offshore gas", "Modular LNG"],
-      "projectRefs": ["coral-norte-flng", "commonwealth-lng-project"],
-      "ownerRefs": ["eni", "commonwealth-lng"],
-      "signals": ["2026-06-18-technip-energies-coral-norte-flng", "2026-06-18-technip-energies-commonwealth-lng-fntp"],
+      "activeSectors": [
+        "FLNG",
+        "LNG",
+        "Offshore gas",
+        "Modular LNG"
+      ],
+      "projectRefs": [
+        "coral-norte-flng",
+        "commonwealth-lng-project"
+      ],
+      "ownerRefs": [
+        "eni",
+        "commonwealth-lng"
+      ],
+      "signals": [
+        "2026-06-18-technip-energies-coral-norte-flng",
+        "2026-06-18-technip-energies-commonwealth-lng-fntp"
+      ],
       "steelStructureRelevance": "Relevant to topsides modules, process skids, offshore interfaces, modular LNG train supports, pipe racks, equipment structures, shipping frames, lifting points, coating, and interface control.",
-      "followUpFocus": ["Module fabrication strategy", "Yard selection", "Subcontracting model", "Modular package release", "Procurement timing", "Quality documentation requirements"]
+      "followUpFocus": [
+        "Module fabrication strategy",
+        "Yard selection",
+        "Subcontracting model",
+        "Modular package release",
+        "Procurement timing",
+        "Quality documentation requirements"
+      ]
     },
     {
       "epcId": "mcdermott",
       "name": "McDermott",
       "type": "EPC / Offshore contractor",
-      "activeSectors": ["LNG", "Offshore infrastructure"],
-      "projectRefs": ["qatarenergy-north-field-east-offshore"],
-      "ownerRefs": ["qatarenergy"],
-      "signals": ["2026-06-18-mcdermott-qatarenergy-nfe-execution-risk", "2026-06-18-gulf-logistics-lng-delivery-buffer-risk"],
+      "activeSectors": [
+        "LNG",
+        "Offshore infrastructure"
+      ],
+      "projectRefs": [
+        "qatarenergy-north-field-east-offshore",
+        "argentina-lng-ngl"
+      ],
+      "ownerRefs": [
+        "qatarenergy",
+        "eni",
+        "ypf",
+        "xrg"
+      ],
+      "signals": [
+        "2026-06-18-mcdermott-qatarenergy-nfe-execution-risk",
+        "2026-06-18-gulf-logistics-lng-delivery-buffer-risk",
+        "2026-12-16-argentina-lng-ngl-early-works"
+      ],
       "steelStructureRelevance": "Relevant to offshore platform steel, subsea support structures, pipe racks, marine logistics, offshore installation windows, and Qatar LNG expansion execution risk.",
-      "followUpFocus": ["Offshore milestones", "Marine transport", "Hormuz shipping normalization", "Installation windows", "Schedule knock-on effects"]
+      "followUpFocus": [
+        "Offshore milestones",
+        "Marine transport",
+        "Hormuz shipping normalization",
+        "Installation windows",
+        "Schedule knock-on effects"
+      ]
+    },
+    {
+      "epcId": "ptas-aker-solutions",
+      "name": "PTAS Aker Solutions",
+      "type": "Offshore maintenance and construction contractor",
+      "steelStructureRelevance": "The contract includes fabrication and offshore work. Confirm whether individual work orders include replacement supports or access platforms.",
+      "activeSectors": [
+        "Offshore maintenance"
+      ],
+      "followUpFocus": [
+        "Check the local contractor’s supplier qualification process and ask how much notice fabricators receive before each shutdown."
+      ],
+      "projectRefs": [
+        "bsp-offshore-maintenance"
+      ],
+      "signals": [
+        "2026-12-16-brunei-ptas-offshore"
+      ],
+      "ownerRefs": [
+        "brunei-shell-petroleum"
+      ]
+    },
+    {
+      "epcId": "eew-spc",
+      "name": "EEW Special Pipe Constructions",
+      "type": "Monopile fabricator",
+      "steelStructureRelevance": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+      "activeSectors": [
+        "Offshore wind"
+      ],
+      "followUpFocus": [
+        "Check delivery sequences with the named contractors. Confirm who supplies transport frames and temporary supports before treating them as a separate order."
+      ],
+      "projectRefs": [
+        "gennaker-offshore-wind"
+      ],
+      "signals": [
+        "2026-12-16-gennaker-monopiles"
+      ],
+      "ownerRefs": [
+        "skyborn-renewables",
+        "stadtwerke-muenchen"
+      ]
+    },
+    {
+      "epcId": "dajin-heavy-industry",
+      "name": "Dajin Heavy Industry",
+      "type": "Transition piece fabricator",
+      "steelStructureRelevance": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+      "activeSectors": [
+        "Offshore wind"
+      ],
+      "followUpFocus": [
+        "Check delivery sequences with the named contractors. Confirm who supplies transport frames and temporary supports before treating them as a separate order."
+      ],
+      "projectRefs": [
+        "gennaker-offshore-wind"
+      ],
+      "signals": [
+        "2026-12-16-gennaker-monopiles"
+      ],
+      "ownerRefs": [
+        "skyborn-renewables",
+        "stadtwerke-muenchen"
+      ]
+    },
+    {
+      "epcId": "seaway-7",
+      "name": "Seaway 7",
+      "type": "Transport and installation contractor",
+      "steelStructureRelevance": "EEW is making the monopiles, Dajin Heavy Industry is making the transition pieces, and Seaway 7 will transport and install the foundations.",
+      "activeSectors": [
+        "Offshore wind"
+      ],
+      "followUpFocus": [
+        "Check delivery sequences with the named contractors. Confirm who supplies transport frames and temporary supports before treating them as a separate order."
+      ],
+      "projectRefs": [
+        "gennaker-offshore-wind"
+      ],
+      "signals": [
+        "2026-12-16-gennaker-monopiles"
+      ],
+      "ownerRefs": [
+        "skyborn-renewables",
+        "stadtwerke-muenchen"
+      ]
+    },
+    {
+      "epcId": "kiewit-power-constructors",
+      "name": "Kiewit Power Constructors",
+      "type": "Power EPC contractor",
+      "steelStructureRelevance": "The CO₂ compression package is modular. The split between steel supplied with the package and steel installed on site affects the bid quantity.",
+      "activeSectors": [
+        "Power and carbon capture"
+      ],
+      "followUpFocus": [
+        "Compare the equipment vendor’s scope with Kiewit’s drawings for the skid base, external pipe supports and maintenance platforms. Flag overlaps before pricing."
+      ],
+      "projectRefs": [
+        "broadwing-energy"
+      ],
+      "signals": [
+        "2026-12-16-broadwing-construction"
+      ],
+      "ownerRefs": [
+        "low-carbon-infrastructure"
+      ]
+    },
+    {
+      "epcId": "mhi-group",
+      "name": "Mitsubishi Heavy Industries Group",
+      "type": "Power and carbon capture equipment supplier",
+      "steelStructureRelevance": "The CO₂ compression package is modular. The split between steel supplied with the package and steel installed on site affects the bid quantity.",
+      "activeSectors": [
+        "Power and carbon capture"
+      ],
+      "followUpFocus": [
+        "Compare the equipment vendor’s scope with Kiewit’s drawings for the skid base, external pipe supports and maintenance platforms. Flag overlaps before pricing."
+      ],
+      "projectRefs": [
+        "broadwing-energy"
+      ],
+      "signals": [
+        "2026-12-16-broadwing-construction"
+      ],
+      "ownerRefs": [
+        "low-carbon-infrastructure"
+      ]
+    },
+    {
+      "epcId": "fluor",
+      "name": "Fluor",
+      "type": "Engineering and procurement contractor",
+      "steelStructureRelevance": "The design and procurement award gives suppliers a contact for equipment interfaces. Responsibility for site steelwork remains unclear.",
+      "activeSectors": [
+        "Industrial carbon capture"
+      ],
+      "followUpFocus": [
+        "Ask which access platforms are included with the process equipment and whether Fluor or a separate contractor will purchase interconnecting pipe supports."
+      ],
+      "projectRefs": [
+        "fcl-saskatchewan-carbon-capture"
+      ],
+      "signals": [
+        "2026-12-16-fcl-fluor-engineering-procurement"
+      ],
+      "ownerRefs": [
+        "federated-co-operatives"
+      ]
     }
   ]
 }

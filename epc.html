@@ -16,71 +16,237 @@
 <meta name="twitter:title" content="EPC Contractors - steelstructure.ai"/>
 <meta name="twitter:description" content="Global EPC company steel structure project tracking for LNG, offshore, industrial, and modular steel opportunities."/>
 <meta name="twitter:image" content="https://steelstructure.ai/assets/images/steel-hero.jpg"/>
-<link rel="stylesheet" href="css/style.css"/>
-<link rel="stylesheet" href="css/brand-refresh.css?v=2"/>
-<link rel="stylesheet" href="css/logo-update.css?v=20260907"/>
+<link rel="stylesheet" href="css/style.css?v=20261216"/>
+<link rel="stylesheet" href="css/brand-refresh.css?v=20261216"/>
+<link rel="stylesheet" href="css/logo-update.css?v=20261216"/>
+<link rel="stylesheet" href="css/content-library.css?v=20261216c"/>
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=3"/>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main navigation" data-label="nav_main">
   <div class="nav-inner">
-    <a href="index.html" class="logo">steelstructure<span>.ai</span></a>
-<ul class="nav-links">
+    <a href="index.html" class="logo" aria-label="Steelstructure.ai"></a>
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="index.html" data-i18n="nav_home">Home</a></li>
       <li><a href="daily.html" data-i18n="nav_daily">Daily Brief</a></li>
-      <li><a href="epc.html" class="active" data-i18n="nav_epc">EPC News</a></li>
+      <li><a href="epc.html" class="active" aria-current="page" data-i18n="nav_epc">EPC News</a></li>
       <li><a href="hot-projects-map.html" data-i18n="nav_projects">Project Map</a></li>
       <li><a href="supply-map.html" data-i18n="nav_supply">Supply Map</a></li>
       <li><a href="knowledge.html" data-i18n="nav_knowledge">Knowledge</a></li>
       <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+      <li><a href="community.html" data-i18n="nav_community">Community</a></li>
       <li><a href="about.html" data-i18n="nav_about">About</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="btn-icon" id="search-btn" aria-label="Search">🔍</button>
-      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
-      <button class="btn-icon" id="lang-toggle" aria-label="Switch language">中文</button>
-      <a href="sign-in.html" class="btn-icon" aria-label="Sign in">👤</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button type="button" class="btn-icon" id="search-btn" data-label="search_open" aria-label="Search" aria-haspopup="dialog" aria-controls="search-overlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9.3 9.3 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="lang-toggle" aria-label="Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+        <span lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
-<div class="search-overlay" id="search-overlay">
-  <div class="search-box"><input type="text" placeholder="Search projects, EPC companies, suppliers, standards..."/></div>
-</div>
-
-<div class="page-content" style="padding:100px 20px 40px;min-height:60vh;">
-  <div class="container">
-    <h1 class="page-title">EPC Contractors</h1>
-    <p class="page-desc">Global EPC company steel structure project tracking — updated July 2026</p>
-    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:32px;">Historical data archived in <a href="epc-archive.html" style="color:var(--accent);">EPC Archive</a> for reference.</p>
-
-    <div class="card-grid">
-      <div class="card"><div class="card-header"><div class="card-company">Vw</div><div class="card-meta"><h3>Venture Global</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">Plaquemines LNG Phase 1</div><div class="card-desc">24.6MTPA LNG export facility. First cargo achieved in July 2026. One of the largest new LNG projects in US. Record steel module fabrication.</div><div class="card-footer"><span>📍 Louisiana, USA</span><span>💰 $13.2B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">SE</div><div class="card-meta"><h3>Samsung Engineering</h3><span class="status-badge status-signed">FID July 2026</span></div></div><div class="card-title">Bahrain LNG Import Terminal</div><div class="card-desc">LNG import and regasification terminal. FID achieved July 2026. Samsung EPC with Hyundai Heavy Industries tank construction. Significant steel storage tanks.</div><div class="card-footer"><span>📍 Bahrain</span><span>💰 $1.2B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Te</div><div class="card-meta"><h3>Technip Energies</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">Commonwealth LNG</div><div class="card-desc">9.3MTPA LNG export terminal. FID May 2026 with $9.75B financing. 20-bank syndicate. SnapLNG modular design. Full Notice to Proceed issued.</div><div class="card-footer"><span>📍 Louisiana, USA</span><span>💰 $9.75B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">VG</div><div class="card-meta"><h3>Venture Global</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">CP2 Phase 2</div><div class="card-desc">20MTPA LNG export facility. FID March 2026. $8.6B financing. Worley EPC. 400,000 t/y steel modules fabrication. Start-up 2029.</div><div class="card-footer"><span>📍 Louisiana, USA</span><span>💰 $8.6B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Be</div><div class="card-meta"><h3>Bechtel</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">Port Arthur LNG</div><div class="card-desc">US LNG export facility. Heavy mechanical construction ongoing in 2026. Bechtel turnkey EPC. Significant steel structural demand. Phased expansion planned.</div><div class="card-footer"><span>📍 Texas, USA</span><span>💰 —</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Qa</div><div class="card-meta"><h3>QatarEnergy</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">North Field East</div><div class="card-desc">First train commissioning in 2026. Part of $40B+ expansion reaching 32-33MTPA total capacity. Record steel intensity per MTPA in industry.</div><div class="card-footer"><span>📍 Qatar</span><span>💰 $40B+</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Sh</div><div class="card-meta"><h3>Shell-led</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">LNG Canada</div><div class="card-desc">First cargo shipped June 2025. Full commercial operations ramping through 2026. 14MTPA. Mega-scale steel modules fabricated in Asia.</div><div class="card-footer"><span>📍 British Columbia, Canada</span><span>💰 $40B+</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Woo</div><div class="card-meta"><h3>Woodside / Stonepeak</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">Louisiana LNG (Driftwood)</div><div class="card-desc">27.6MTPA export facility. FID April 2025. Bechtel turnkey. Heavy mechanical construction in 2026. First cargo 2029.</div><div class="card-footer"><span>📍 Louisiana, USA</span><span>💰 $7.5B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">De</div><div class="card-meta"><h3>Delfin Midstream</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">FLNG Vessel 1</div><div class="card-desc">Samsung Heavy Industries EPC contract June 2026. Floating LNG vessel. 3.5MTPA capacity. First US FLNG project. Significant offshore steel structure.</div><div class="card-footer"><span>📍 Offshore USA</span><span>💰 —</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Al</div><div class="card-meta"><h3>AGDC</h3><span class="status-badge status-design">In Design</span></div></div><div class="card-title">Alaska LNG</div><div class="card-desc">Labor agreement signed June 2026. 12,000 construction jobs. 42-inch pipeline with steel compressor stations. Construction window 2026-2030.</div><div class="card-footer"><span>📍 Alaska, USA</span><span>💰 —</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">CT</div><div class="card-meta"><h3>Cheniere</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">CCL Midscale Trains 8&9</div><div class="card-desc">FID June 2025. 3MTPA per train. Bechtel EPC. Expansion of existing Corpus Christi LNG facility. Significant steel additions.</div><div class="card-footer"><span>📍 Texas, USA</span><span>💰 $4.5B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">SJ</div><div class="card-meta"><h3>Sempra / JERA</h3><span class="status-badge status-signed">SPA Signed</span></div></div><div class="card-title">Port Arthur Phase 2</div><div class="card-desc">20-year SPA signed June 2026. 1.37MTPA. Bechtel EPC. Phase 2 expansion of existing Port Arthur LNG facility. Steel infrastructure expansion.</div><div class="card-footer"><span>📍 Texas, USA</span><span>💰 —</span></div></div>
-    </div>
+<dialog id="search-overlay" aria-label="Search" data-label="search_open">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="search-input" data-i18n="search_placeholder" data-label="search_open" placeholder="Search pages and topics" autocomplete="off" autofocus/>
+    <button type="button" class="btn-icon" id="search-close" data-label="search_close" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
-</div>
+  <div class="site-search-results" id="search-results" aria-live="polite"></div>
+</dialog>
+
+<main class="page-content library-page projects-page">
+  <div class="container">
+    <h1 class="page-title" data-i18n="home_section_epc">EPC project updates</h1>
+    <p class="page-desc" data-zh="按公告日期查看项目进展。可用中英文搜索项目、承包商、国家或阶段。">Projects are sorted by announcement date. Search in English or Chinese by project, contractor, country or stage.</p>
+    <section id="public-announcements" aria-labelledby="announcement-title" hidden></section>
+    <section aria-labelledby="epc-issue-title">
+      <div class="library-toolbar epc-toolbar" hidden>
+        <label id="epc-issue-title" for="epc-issue" data-i18n="home_latest_date">Issue date</label>
+        <select id="epc-issue"></select>
+        <label class="epc-filter"><span data-zh="筛选本期项目">Filter this issue</span><input type="search" id="epc-search" data-i18n="project_search" autocomplete="off" aria-controls="epc-feed"/></label>
+        <button type="button" id="epc-clear" data-zh="重置">Reset</button>
+        <output id="epc-count" for="epc-search epc-issue"></output>
+      </div>
+      <div id="epc-feed"><a href="daily.html" data-zh="查阅行业简报">Browse industry briefs</a></div>
+    </section>
+    <section id="epc-history" aria-labelledby="epc-history-heading">
+    <h2 id="epc-history-heading" data-zh="2026 年 7 月项目档案">July 2026 project archive</h2>
+    <p class="page-desc" data-zh="以下记录反映当时的项目阶段与钢结构计划，后续进展请查阅原始公告。">These records describe project status and steelwork plans at the time. Check original announcements for later changes.</p>
+    <p class="earlier-issues"><a href="epc-archive.html" data-zh="查看 2026 年 5 月的 EPC 档案">View the May 2026 EPC archive</a></p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">VG</div>
+          <div class="card-meta">
+            <h3>Venture Global</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="Plaquemines LNG 一期">Plaquemines LNG Phase 1</div>
+        <div class="card-desc" data-zh="该 LNG 出口终端年产能为 2,460 万吨，2026 年 7 月发运首批货物。项目涉及大规模钢结构模块制造。">The 24.6 million tonne per year LNG export terminal shipped its first cargo in July 2026. The project involved large-scale steel module fabrication.</div>
+        <div class="card-footer"><span data-zh="美国路易斯安那州">Louisiana, USA</span><span data-zh="132 亿美元">$13.2B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">SE</div>
+          <div class="card-meta">
+            <h3>Samsung Engineering</h3>
+            <span class="status-badge status-signed" data-zh="2026 年 7 月 · 已作出最终投资决定">Jul 2026 · FID</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="巴林 LNG 接收站">Bahrain LNG Import Terminal</div>
+        <div class="card-desc" data-zh="该 LNG 接收及再气化终端于 2026 年 7 月作出最终投资决定。Samsung 负责 EPC 总承包，Hyundai Heavy Industries 负责钢制储罐施工。">The LNG import and regasification terminal reached a final investment decision in July 2026. Samsung handled EPC and Hyundai Heavy Industries was responsible for the steel storage tanks.</div>
+        <div class="card-footer"><span data-zh="巴林">Bahrain</span><span data-zh="12 亿美元">$1.2B</span></div>
+      </div>
+      <div class="card" id="commonwealth-lng" style="scroll-margin-top:calc(var(--nav-height, 76px) + 20px)">
+        <div class="card-header">
+          <div class="card-company">Te</div>
+          <div class="card-meta">
+            <h3>Technip Energies</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title">Commonwealth LNG</div>
+        <div class="card-desc" data-zh="该出口终端年产能为 930 万吨，采用 SnapLNG 模块化设计。项目于 2026 年 5 月作出最终投资决定，获得 20 家银行组成的银团融资 97.5 亿美元，并收到全面开工通知。">The 9.3 million tonne per year terminal uses the SnapLNG modular design. The May 2026 investment decision included $9.75 billion in financing from 20 banks. The project received full notice to proceed.</div>
+        <div class="card-footer"><span data-zh="美国路易斯安那州">Louisiana, USA</span><span data-zh="97.5 亿美元">$9.75B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">VG</div>
+          <div class="card-meta">
+            <h3>Venture Global</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="CP2 二期">CP2 Phase 2</div>
+        <div class="card-desc" data-zh="项目于 2026 年 3 月作出最终投资决定，融资 86 亿美元，由 Worley 承担 EPC 总承包。计划年产 LNG 2,000 万吨，年制造钢结构模块 40 万吨，预计 2029 年投产。">The project reached a final investment decision in March 2026 with $8.6 billion in financing. Plans called for 20 million tonnes of LNG per year, 400,000 tonnes of steel modules per year and start-up in 2029. Worley was the EPC contractor.</div>
+        <div class="card-footer"><span data-zh="美国路易斯安那州">Louisiana, USA</span><span data-zh="86 亿美元">$8.6B</span></div>
+      </div>
+      <div class="card" id="port-arthur-lng" style="scroll-margin-top:calc(var(--nav-height, 76px) + 20px)">
+        <div class="card-header">
+          <div class="card-company">Be</div>
+          <div class="card-meta">
+            <h3>Bechtel</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title">Port Arthur LNG</div>
+        <div class="card-desc" data-zh="Bechtel 为这座美国 LNG 出口终端提供 EPC 交钥匙服务。2026 年的施工涉及重型机械安装和大量钢结构工程，项目计划分期扩建。">Bechtel was the turnkey EPC contractor for this US LNG export terminal. Heavy mechanical work was under way in 2026. The project involved substantial structural steel work, with expansion planned in phases.</div>
+        <div class="card-footer"><span data-zh="美国得克萨斯州">Texas, USA</span><span>—</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Qa</div>
+          <div class="card-meta">
+            <h3>QatarEnergy</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title">North Field East</div>
+        <div class="card-desc" data-zh="扩建计划投资超过 400 亿美元，目标总产能为每年 3,200 万至 3,300 万吨。首条生产线计划于 2026 年调试，单位产能用钢量较高。">The expansion plan exceeded $40 billion and targeted a total capacity of 32–33 million tonnes per year. The first train was scheduled for commissioning in 2026. The project had high steel demand per unit of capacity.</div>
+        <div class="card-footer"><span data-zh="卡塔尔">Qatar</span><span data-zh="超 400 亿美元">$40B+</span></div>
+      </div>
+      <div class="card" id="lng-canada" style="scroll-margin-top:calc(var(--nav-height, 76px) + 20px)">
+        <div class="card-header">
+          <div class="card-company">Sh</div>
+          <div class="card-meta">
+            <h3 data-zh="Shell 牵头">Shell-led</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title">LNG Canada</div>
+        <div class="card-desc" data-zh="项目于 2025 年 6 月发运首批货物，年产能为 1,400 万吨。2026 年逐步提升商业运营负荷，大型钢结构模块在亚洲制造。">The first cargo shipped in June 2025. The 14 million tonne per year facility was ramping up commercial operations in 2026. Fabricators in Asia supplied large steel modules.</div>
+        <div class="card-footer"><span data-zh="加拿大不列颠哥伦比亚省">British Columbia, Canada</span><span>$40B+</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Woo</div>
+          <div class="card-meta">
+            <h3>Woodside / Stonepeak</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title">Louisiana LNG (Driftwood)</div>
+        <div class="card-desc" data-zh="该出口终端年产能为 2,760 万吨，2025 年 4 月作出最终投资决定，由 Bechtel 负责交钥匙工程。重型机械安装计划于 2026 年开展，首批货物计划于 2029 年发运。">The 27.6 million tonne per year project reached a final investment decision in April 2025. Bechtel was the turnkey contractor. Heavy mechanical work was scheduled for 2026 and first cargo for 2029.</div>
+        <div class="card-footer"><span data-zh="美国路易斯安那州">Louisiana, USA</span><span data-zh="75 亿美元">$7.5B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">De</div>
+          <div class="card-meta">
+            <h3>Delfin Midstream</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="1 号浮式液化天然气船（FLNG）">FLNG Vessel 1</div>
+        <div class="card-desc" data-zh="Samsung Heavy Industries 于 2026 年 6 月签署 EPC 合同。这艘浮式液化天然气船年产能为 350 万吨，涉及大量海工钢结构。">Samsung Heavy Industries signed the EPC contract in June 2026. The 3.5 million tonne per year floating LNG vessel required substantial offshore steel structures.</div>
+        <div class="card-footer"><span data-zh="美国近海">Offshore USA</span><span>—</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Al</div>
+          <div class="card-meta">
+            <h3>AGDC</h3>
+            <span class="status-badge status-design" data-zh="2026 年 7 月 · 设计中">Jul 2026 · In Design</span>
+          </div>
+        </div>
+        <div class="card-title">Alaska LNG</div>
+        <div class="card-desc" data-zh="2026 年 6 月签署的劳工协议涉及 12,000 个计划中的施工岗位。项目计划于 2026 至 2030 年建设 42 英寸管道和钢结构压缩机站。">A June 2026 labor agreement covered plans for 12,000 construction jobs. The 2026–2030 construction program included a 42-inch pipeline and steel-framed compressor stations.</div>
+        <div class="card-footer"><span data-zh="美国阿拉斯加州">Alaska, USA</span><span>—</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">CT</div>
+          <div class="card-meta">
+            <h3>Cheniere</h3>
+            <span class="status-badge status-building" data-zh="2026 年 7 月 · 施工中">Jul 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="CCL 中型液化生产线 8 号及 9 号">CCL Midscale Trains 8&amp;9</div>
+        <div class="card-desc" data-zh="Corpus Christi LNG 扩建项目于 2025 年 6 月作出最终投资决定。两条新增生产线的设计年产能各为 300 万吨。Bechtel 承担 EPC 总承包，工程涉及大量新增钢结构。">The Corpus Christi LNG expansion reached a final investment decision in June 2025. The two new trains each had a planned capacity of 3 million tonnes per year. Bechtel’s EPC work included substantial new steel structures.</div>
+        <div class="card-footer"><span data-zh="美国得克萨斯州">Texas, USA</span><span data-zh="45 亿美元">$4.5B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">SJ</div>
+          <div class="card-meta">
+            <h3>Sempra / JERA</h3>
+            <span class="status-badge status-signed" data-zh="2026 年 7 月 · 已签署购销协议">Jul 2026 · SPA Signed</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="Port Arthur 二期">Port Arthur Phase 2</div>
+        <div class="card-desc" data-zh="Sempra 与 JERA 于 2026 年 6 月签署为期 20 年的购销协议，每年供应 137 万吨。二期扩建由 Bechtel 承担 EPC 总承包，涉及新增钢结构设施。">Sempra and JERA signed a 20-year sales and purchase agreement in June 2026 for 1.37 million tonnes per year. Bechtel was the EPC contractor for the second phase, which included new steel infrastructure.</div>
+        <div class="card-footer"><span data-zh="美国得克萨斯州">Texas, USA</span><span>—</span></div>
+      </div>
+    </div>
+    </section>
+  </div>
+</main>
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-left">© 2026 steelstructure.ai · Steel Structure Industry Intelligence Platform</div>
-    <div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
+    <div class="footer-links">
+      <a href="community.html" data-i18n="nav_community">Community</a>
+      <a href="about.html" data-i18n="footer_about">About</a>
+      <a href="contact.html" data-i18n="footer_contact">Contact</a>
+    </div>
   </div>
 </footer>
 
-<script src="js/i18n.js?v=20260907"></script>
-<script src="js/main.js?v=20260907"></script>
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/main.js?v=20261216b"></script>
+<script src="js/epc-briefs.js?v=20261216b"></script>
+<script src="js/public-announcements.js?v=20261216c"></script>
 </body>
 </html>

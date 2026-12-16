@@ -1,0 +1,9 @@
+{
+    admin off
+    auto_https off
+}
+import ./static.caddy
+http://127.0.0.1:18490 {
+    bind 127.0.0.1
+    import steelstructure_static
+}

@@ -16,21 +16,19 @@
 <meta name="twitter:title" content="Project Map - steelstructure.ai"/>
 <meta name="twitter:description" content="Global high-demand steel structure projects interactive map and historical records"/>
 <meta name="twitter:image" content="https://steelstructure.ai/assets/images/steel-hero.jpg"/>
-<link rel="stylesheet" href="css/style.css"/>
-<link rel="stylesheet" href="css/brand-refresh.css?v=2"/>
-<link rel="stylesheet" href="css/logo-update.css?v=20260907"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="css/style.css?v=20261216"/>
+<link rel="stylesheet" href="css/brand-refresh.css?v=20261216"/>
+<link rel="stylesheet" href="css/logo-update.css?v=20261216"/>
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=3"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 /* Sub-nav tabs */
 .sub-nav {
-  margin-top: 64px;
+  margin-top: var(--nav-height, 76px);
   background: var(--card-bg);
   border-bottom: 1px solid var(--border);
   padding: 0 24px;
   position: sticky;
-  top: 64px;
+  top: var(--nav-height, 76px);
   z-index: 100;
 }
 .sub-nav-inner {
@@ -62,7 +60,13 @@
 .section-panel.active { display: block; }
 
 /* Map section */
-.map-wrapper { display: flex; height: calc(100vh - 64px - 45px); }
+.map-wrapper {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: calc(100dvh - var(--nav-height, 76px) - 45px);
+  min-height: 500px;
+}
 .map-sidebar {
   width: 320px;
   background: var(--card-bg);
@@ -71,6 +75,27 @@
   overflow-y: auto;
   flex-shrink: 0;
 }
+.map-note { font-size: .8rem; margin-bottom: 12px; color: var(--text-secondary); }
+.map-update-link { display: block; font-size: .87rem; margin: 0 0 16px; }
+.map-update-link, .map-feed a, #map .popup-content a { color: var(--accent); text-underline-offset: 3px; }
+.map-feed { width: min(1100px, 100% - 40px); margin-inline: auto; padding-block: 32px 52px; min-height: 64vh; }
+.map-feed > p { max-width: 76ch; color: var(--text-secondary); line-height: 1.65; }
+.map-feed h2 { font-size: 1.6rem; margin-bottom: 10px; }
+.map-feed h3 { font-size: 1.12rem; margin-top: 32px; padding-bottom: 12px; border-bottom: 2px solid var(--text-primary); }
+.map-update { padding-block: 22px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.8fr) minmax(0,.85fr); gap: 24px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.map-update h4 { font-size: 1.05rem; margin-bottom: 6px; }
+.map-update p { line-height: 1.65; }
+.map-update small { display: block; color: var(--text-secondary); font-size: .88rem; }
+.map-update .update-stage { color: var(--accent); font-size: .9rem; margin-bottom: 6px; font-weight: 600; }
+.update-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 16px; margin-top: 10px; font-size: .87rem; }
+.popup-content .update-links { font-size: .8rem; line-height: 1.55; }
+.map-update .update-sources { margin-top: 0; align-content: start; gap: 12px; }
+.update-sources time { white-space: nowrap; }
+.update-followups { display: grid; gap: 6px; width: 100%; padding-top: 8px; border-top: 1px solid var(--border); }
+.update-followups strong { font-size: .85em; color: var(--text-secondary); }
+#map .popup-content[data-project-id] { overflow-wrap: anywhere; }
+#map .leaflet-popup-content .popup-content[data-project-id] { max-height: min(48vh, 300px); overflow-y: auto; }
+#map .leaflet-popup-content .popup-content[data-project-id] p { margin: 4px 0; }
 .map-sidebar h2 {
   font-size: 1rem;
   font-weight: 700;
@@ -84,6 +109,10 @@
   overflow: hidden;
 }
 .category-header {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font: inherit;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -92,6 +121,7 @@
   cursor: pointer;
   transition: background 0.2s;
 }
+.category-header:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .category-header:hover { background: var(--border); }
 .category-header .dot {
   width: 8px; height: 8px;
@@ -111,45 +141,22 @@
   padding: 1px 6px;
   border-radius: 8px;
 }
-.category-header .arrow {
-  font-size: 0.7rem;
-  color: var(--text-light);
-  transition: transform 0.2s;
-}
-.category-section.open .arrow { transform: rotate(90deg); }
-.category-filters {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.category-section.open .category-filters {
-  max-height: 600px;
-}
-.filter-row {
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-}
-.filter-label {
+.category-header .check {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 4px;
   font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-  display: block;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  color: transparent;
 }
-.filter-select {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-size: 0.8rem;
-  cursor: pointer;
-  outline: none;
+.category-section.open .check {
+  color: var(--bg-primary);
+  background: var(--accent);
+  border-color: var(--accent);
 }
-.filter-select:focus { border-color: var(--accent); }
 .filter-actions {
   display: flex;
   gap: 8px;
@@ -157,7 +164,7 @@
   border-top: 1px solid var(--border);
 }
 .btn-sm {
-  padding: 5px 12px;
+  padding: 9px 12px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--bg-primary);
@@ -169,7 +176,7 @@
 .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
 .btn-sm.primary {
   background: var(--accent);
-  color: white;
+  color: var(--bg-primary);
   border-color: var(--accent);
 }
 .btn-sm.primary:hover { background: var(--accent-hover); }
@@ -181,17 +188,30 @@
 }
 #map {
   flex: 1;
+  min-width: 0;
   height: 100%;
-  min-height: 500px;
 }
-.leaflet-popup-content-wrapper {
+.map-list {
+  overflow: auto;
+  background: var(--bg-secondary);
+  padding: 16px;
+}
+.map-list > p { margin: 0 0 12px; color: var(--text-secondary); font-size: .9rem; }
+.map-list .popup-content {
+  padding: 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.map-list + .legend-bar { display: none; }
+#map .leaflet-popup-content-wrapper {
   background: var(--card-bg);
   color: var(--text-primary);
   border-radius: 12px;
   box-shadow: var(--card-shadow);
-  min-width: 280px;
 }
-.leaflet-popup-tip { background: var(--card-bg); }
+#map .leaflet-popup-tip { background: var(--card-bg); }
 .popup-content h3 {
   font-size: 1rem;
   font-weight: 700;
@@ -386,9 +406,15 @@
 .dark .status-filling { background: #1a2a3a; color: #7dd3fc; }
 
 @media (max-width: 768px) {
-  .map-sidebar { width: 100%; height: auto; max-height: 50vh; }
-  .map-wrapper { flex-direction: column; }
+  .map-update { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .map-feed { padding-top: 20px; }
+  .map-sidebar { width: 100%; max-height: 38dvh; border: none; border-bottom: 1px solid var(--border); }
+  .map-wrapper { flex-direction: column; height: auto; }
+  #map { flex: none; height: clamp(360px, 54dvh, 530px); }
+  .legend-bar { display: none; }
+  .sub-nav { padding: 0 8px; }
   .sub-nav-inner { overflow-x: auto; }
+  .sub-nav-tab { padding: 12px 8px; font-size: .8rem; }
   .project-grid { grid-template-columns: 1fr; }
   .historical-container { padding: 16px; }
 }
@@ -397,40 +423,52 @@
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main navigation" data-label="nav_main">
   <div class="nav-inner">
-    <a href="index.html" class="logo">steelstructure<span>.ai</span></a>
-<ul class="nav-links">
+    <a href="index.html" class="logo" aria-label="Steelstructure.ai"></a>
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="index.html" data-i18n="nav_home">Home</a></li>
       <li><a href="daily.html" data-i18n="nav_daily">Daily Brief</a></li>
       <li><a href="epc.html" data-i18n="nav_epc">EPC News</a></li>
-      <li><a href="hot-projects-map.html" class="active" data-i18n="nav_projects">Project Map</a></li>
+      <li><a href="hot-projects-map.html" class="active" aria-current="page" data-i18n="nav_projects">Project Map</a></li>
       <li><a href="supply-map.html" data-i18n="nav_supply">Supply Map</a></li>
       <li><a href="knowledge.html" data-i18n="nav_knowledge">Knowledge</a></li>
       <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+      <li><a href="community.html" data-i18n="nav_community">Community</a></li>
       <li><a href="about.html" data-i18n="nav_about">About</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="btn-icon" id="search-btn" title="Search">🔍</button>
-      <button class="btn-icon" id="theme-toggle" title="Toggle Theme">🌙</button>
-      <button class="btn-icon" id="lang-toggle" title="Switch Language" style="font-size:0.75rem;font-weight:600;">中文</button>
-      <a href="sign-in.html" class="btn-icon" title="Sign In" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">👤</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button type="button" class="btn-icon" id="search-btn" data-label="search_open" aria-label="Search" aria-haspopup="dialog" aria-controls="search-overlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9.3 9.3 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="lang-toggle" aria-label="Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+        <span lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
-<div class="search-overlay" id="search-overlay">
-  <div class="search-box">
-    <input type="text" id="search-input" placeholder="Search projects, companies, technologies..."/>
+<dialog id="search-overlay" aria-label="Search" data-label="search_open">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="search-input" data-i18n="search_placeholder" data-label="search_open" placeholder="Search pages and topics" autocomplete="off" autofocus/>
+    <button type="button" class="btn-icon" id="search-close" data-label="search_close" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
-</div>
+  <div class="site-search-results" id="search-results" aria-live="polite"></div>
+</dialog>
 
 <!-- Sub-navigation tabs -->
 <div class="sub-nav">
   <div class="sub-nav-inner">
-    <button class="sub-nav-tab active" data-section="current" onclick="switchSection('current')">Current Projects</button>
-    <button class="sub-nav-tab" data-section="historical" onclick="switchSection('historical')">Major Historical Projects</button>
+    <button class="sub-nav-tab active" data-section="current" onclick="location.hash='current'" data-zh="跟踪项目">Project map</button>
+    <button class="sub-nav-tab" data-section="updates" onclick="location.hash='updates'" data-zh="简报动态">Brief updates</button>
+    <button class="sub-nav-tab" data-section="historical" onclick="location.hash='historical'" data-zh="历史项目">History</button>
   </div>
 </div>
 
@@ -438,188 +476,203 @@
 <div id="section-current" class="section-panel active">
   <div class="map-wrapper">
     <div class="map-sidebar">
-      <h2>Filter by Project Type</h2>
+      <h2 data-zh="按项目类型筛选">Filter by project type</h2>
+      <p class="map-note" data-zh="项目状态为收录时的记录，最新进展请以业主公告为准。">Statuses reflect the records on file. Check owner announcements for updates.</p>
+      <a href="#updates" class="map-update-link" id="map-update-count"></a>
 
       <div class="category-section open" data-type="lng">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#3b82f6"></div>
-          <span class="name">LNG / Natural Gas</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#3b82f6"></span>
+          <span class="name" data-i18n="map_type_lng">LNG / Natural Gas</span>
           <span class="count" id="count-lng">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="petrochemical">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#f59e0b"></div>
-          <span class="name">Petrochemical</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#f59e0b"></span>
+          <span class="name" data-i18n="map_type_petrochemical">Petrochemical</span>
           <span class="count" id="count-petrochemical">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="mining">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#22c55e"></div>
-          <span class="name">Mining</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#22c55e"></span>
+          <span class="name" data-i18n="map_type_mining">Mining</span>
           <span class="count" id="count-mining">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="smelting">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#ef4444"></div>
-          <span class="name">Smelting / Metallurgy</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#ef4444"></span>
+          <span class="name" data-i18n="map_type_smelting">Smelting / Metallurgy</span>
           <span class="count" id="count-smelting">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="industrial">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#a855f7"></div>
-          <span class="name">Industrial Plant</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#a855f7"></span>
+          <span class="name" data-i18n="map_type_industrial">Industrial Plant</span>
           <span class="count" id="count-industrial">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="highrise">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#ec4899"></div>
-          <span class="name">High-Rise Building</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#ec4899"></span>
+          <span class="name" data-i18n="map_type_highrise">High-Rise Building</span>
           <span class="count" id="count-highrise">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="bridge">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#14b8a6"></div>
-          <span class="name">Bridge</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#14b8a6"></span>
+          <span class="name" data-i18n="map_type_bridge">Bridge</span>
           <span class="count" id="count-bridge">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="offshore-wind">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#0ea5e9"></div>
-          <span class="name">Offshore Wind</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#0ea5e9"></span>
+          <span class="name" data-i18n="map_type_offshore-wind">Offshore Wind</span>
           <span class="count" id="count-offshore-wind">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="category-section open" data-type="infrastructure">
-        <div class="category-header" onclick="toggleCategory(this)">
-          <div class="dot" style="background:#eab308"></div>
-          <span class="name">Infrastructure</span>
+        <button type="button" class="category-header" aria-pressed="true">
+          <span class="dot" style="background:#eab308"></span>
+          <span class="name" data-i18n="map_type_infrastructure">Infrastructure</span>
           <span class="count" id="count-infrastructure">0</span>
-          <span class="arrow">▶</span>
-        </div>
+          <span class="check" aria-hidden="true">✓</span>
+        </button>
       </div>
 
       <div class="filter-actions">
-        <button class="btn-sm primary" onclick="applyFilters()">Apply Filters</button>
-        <button class="btn-sm" onclick="resetFilters()">Reset All</button>
+        <button class="btn-sm primary" data-map-apply data-i18n="map_apply">Apply Filters</button>
+        <button class="btn-sm" data-map-reset data-i18n="map_reset">Reset All</button>
       </div>
-      <div class="result-bar" id="result-count">Showing 0 projects</div>
+      <div class="result-bar" id="result-count" role="status"></div>
     </div>
 
-    <div id="map"></div>
+    <div id="map" class="map-list"></div>
 
     <div class="legend-bar">
-      <h4>Project Types</h4>
-      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>LNG / Gas</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>Petrochemical</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Mining</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>Smelting</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div>Industrial</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#ec4899"></div>High-Rise</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#14b8a6"></div>Bridge</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#0ea5e9"></div>Offshore Wind</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#eab308"></div>Infrastructure</div>
+      <h4 data-zh="项目类型">Project types</h4>
+      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div><span data-i18n="map_type_lng">LNG / Gas</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div><span data-i18n="map_type_petrochemical">Petrochemical</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div><span data-i18n="map_type_mining">Mining</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div><span data-i18n="map_type_smelting">Smelting</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div><span data-i18n="map_type_industrial">Industrial</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ec4899"></div><span data-i18n="map_type_highrise">High-Rise</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#14b8a6"></div><span data-i18n="map_type_bridge">Bridge</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0ea5e9"></div><span data-i18n="map_type_offshore-wind">Offshore Wind</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#eab308"></div><span data-i18n="map_type_infrastructure">Infrastructure</span></div>
     </div>
   </div>
+</div>
+
+<div id="section-updates" class="section-panel">
+  <section class="map-feed" aria-labelledby="map-feed-heading">
+    <h2 id="map-feed-heading" data-zh="简报项目动态">Project updates from briefs</h2>
+    <p data-zh="项目阶段以最近一期相关简报为准，后续公告可点击查阅。地图只标注已核实的位置，城市级标记仅供参考。">Stages reflect the latest relevant brief. Follow the links for subsequent announcements. Only verified locations appear on the map. City markers indicate the general area.</p>
+    <div id="map-update-list"></div>
+  </section>
 </div>
 
 <!-- Major Historical Projects Section -->
 <div id="section-historical" class="section-panel">
   <div class="historical-container">
     <div class="historical-header">
-      <h2>Major Historical Projects</h2>
-      <p>Completed and operating landmark steel structure projects worldwide.</p>
+      <h2 data-zh="历史项目">Historical projects</h2>
+      <p data-zh="回顾世界各地的代表性钢结构工程。">Explore landmark steel structure projects around the world.</p>
     </div>
     <div class="project-grid" id="historical-grid"></div>
   </div>
 </div>
 
-<footer style="margin-top:0">
+<footer>
   <div class="footer-inner">
-    <div class="footer-left">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
+    <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
     <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="community.html" data-i18n="nav_community">Community</a>
+      <a href="about.html" data-i18n="footer_about">About</a>
+      <a href="contact.html" data-i18n="footer_contact">Contact</a>
     </div>
   </div>
 </footer>
 
-<script src="js/main.js?v=20260907"></script>
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/main.js?v=20261216b"></script>
+<script src="js/map-tiles.js?v=1"></script>
+<script src="js/map-i18n.js?v=2"></script>
+<script src="js/project-updates.js?v=1"></script>
 <script>
 // ====== PROJECT DATA ======
 const allProjects = [
   // ====== CURRENT PROJECTS ======
-  { name: "QatarEnergy Blue Ammonia & Urea Facility", type: "lng", lat: 25.1, lng: 51.3, desc: "World-scale ammonia and urea expansion. EPC tendering in progress with multiple global consortia bidding.", location: "Mesaieed, Qatar", investment: "~$10B", status: "Tendering", steelDemand: "200K+ tons" },
-  { name: "QatarEnergy North Field West (NFW) LNG", type: "lng", lat: 25.9, lng: 51.5, desc: "Two 8MTPA mega-trains. EPC contract signed Feb 2026 with Technip Energies/CCC/GAC JV. First LNG cargo target end-2031.", location: "Ras Laffan, Qatar", investment: "~$8B+", status: "Under Construction", steelDemand: "500K+ tons" },
-  { name: "Commonwealth LNG", type: "lng", lat: 29.8, lng: -93.5, desc: "6-train 9.3MTPA export terminal. Full Notice to Proceed received May 2026. SnapLNG modular design.", location: "Cameron Parish, Louisiana, USA", investment: "~$10B+", status: "Under Construction", steelDemand: "300K+ tons" },
-  { name: "Louisiana LNG (Driftwood LNG)", type: "lng", lat: 30.1, lng: -93.3, desc: "27.6MTPA export facility. FID approved Apr 2025. Bechtel turnkey EPC. First cargo 2029.", location: "Calcasieu Parish, Louisiana, USA", investment: "~$7.5B", status: "Foundation Phase", steelDemand: "280K+ tons" },
-  { name: "Port Arthur LNG Phase 2", type: "lng", lat: 29.7, lng: -94.0, desc: "Trains 3 & 4 expansion. FID approved Sep 2025. Bechtel turnkey EPC. Train 3 COD 2030, Train 4 COD 2031.", location: "Jefferson County, Texas, USA", investment: "$4B", status: "Under Construction", steelDemand: "180K+ tons" },
-  { name: "ADNOC NGL5 (Ruwais Train 5)", type: "lng", lat: 24.1, lng: 52.7, desc: "Natural gas liquids fractionation Train 5. FEED-to-EPC awarded to Tecnimont Mar 2026. 4-5 year construction.", location: "Ruwais, Abu Dhabi, UAE", investment: "Multi-billion $", status: "Pre-FID", steelDemand: "150K+ tons" },
-  { name: "LNG Canada Phase 2", type: "lng", lat: 54.8, lng: -128.7, desc: "Phase 1 commissioned Jun 2025. Phase 2 FID target end-2026. Shell-led consortium. Federal and BC govt investment partnership announced.", location: "Kitimat, BC, Canada", investment: "Multi-billion C$", status: "Pre-FID", steelDemand: "400K+ tons" },
-  { name: "Taziz Chemical Plants Complex", type: "petrochemical", lat: 24.0, lng: 52.8, desc: "Salt and specialty chemicals complex. EPC awarded to CC7 (China Chemical Eng 7th Construction) Nov 2025. Completion target Q4 2028.", location: "Ruwais, UAE", investment: "~$1.99B", status: "Under Construction", steelDemand: "120K+ tons" },
-  { name: "Spence Concentrator Upgrade (SCUR)", type: "mining", lat: -24.3, lng: -69.3, desc: "BHP copper concentrator expansion. EIA submitted Q1 2025. FID target CY27. MHI internal project.", location: "Antofagasta Region, Chile", investment: "$0.4-0.6B", status: "Pre-FID / Study", steelDemand: "60K+ tons" },
-  { name: "Oklahoma Aluminum (Inola Smelter)", type: "smelting", lat: 36.1, lng: -95.5, desc: "Greenfield primary aluminum smelter. EGA (60%) / Century Aluminum (40%) JV. Bechtel preliminary engineering. DOE $500M grant.", location: "Inola, Oklahoma, USA", investment: "~$3B", status: "Pre-Construction", steelDemand: "80K+ tons" },
-  { name: "Weisweiler CCGT Power Plant (H2-Ready)", type: "industrial", lat: 50.9, lng: 6.4, desc: "Hydrogen-ready gas combined cycle. Tecnimont + Ansaldo Energia consortium. COD target 2029-2030.", location: "Weisweiler, Germany", investment: "~€1B+", status: "Permitting", steelDemand: "40K+ tons" },
-  { name: "Greenlight Electricity Centre", type: "industrial", lat: 53.8, lng: -113.6, desc: "907MW gas CCGT for data center power. AESO allocation approved. Land acquired Q4 2025. FID target H1 2026.", location: "Sturgeon County, Alberta, Canada", investment: "~$5-6B", status: "Pre-Construction", steelDemand: "100K+ tons" },
-  { name: "Louisiana LNG Phase 3 & 4", type: "lng", lat: 30.0, lng: -93.4, desc: "Third and fourth train expansion. FEED completed. Early development in progress. Woodside + Stonepeak JV.", location: "Calcasieu Parish, Louisiana, USA", investment: "TBD", status: "Early Development", steelDemand: "TBD" },
-  { name: "SABIC Jafurah Methanol Plant", type: "petrochemical", lat: 25.0, lng: 49.5, desc: "World's largest methanol plant. 1.8M t/y capacity. Extensive steel structures.", location: "Saudi Arabia", investment: "$4.8B", status: "Under Construction", steelDemand: "200K+ tons" },
-  { name: "Braskem Mexico Ethylene Complex", type: "petrochemical", lat: 22.2, lng: -97.8, desc: "1.05M t/y ethylene cracker. Naphtha-fed complex with derivative units.", location: "Altamira, Mexico", investment: "$5.2B", status: "Construction", steelDemand: "180K+ tons" },
-  { name: "INEOS Project One", type: "petrochemical", lat: 51.2, lng: 4.3, desc: "Europe's largest ethane cracker in 20 years. 1.45M t/y ethylene.", location: "Antwerp, Belgium", investment: "$4.5B", status: "Under Construction", steelDemand: "160K+ tons" },
-  { name: "Simandou Iron Ore", type: "mining", lat: 7.5, lng: -9.0, desc: "World's largest untapped iron ore deposit. 120M t/y capacity. Massive steel infrastructure.", location: "Guinea", investment: "$15B", status: "Under Construction", steelDemand: "400K+ tons" },
-  { name: "Belazkar Potash Mine", type: "mining", lat: 54.8, lng: 61.5, desc: "Russia's largest potash project. Deep shaft mining with processing plant.", location: "Urals, Russia", investment: "$2.5B", status: "Under Construction", steelDemand: "80K+ tons" },
-  { name: "BHP Olympic Dam Expansion", type: "smelting", lat: -30.4, lng: 136.9, desc: "Copper-uranium-gold mine and smelter. One of world's largest ore bodies.", location: "South Australia", investment: "$15B", status: "Planning", steelDemand: "250K+ tons" },
-  { name: "NEOM The Line", type: "industrial", lat: 28.2, lng: 34.8, desc: "170km linear city. Mirror-clad vertical industrial zones. Unprecedented steel demand.", location: "Saudi Arabia", investment: "$500B", status: "Under Construction", steelDemand: "10M+ tons" },
-  { name: "Samsung Pyeongtaek Semiconductor", type: "industrial", lat: 36.9, lng: 126.8, desc: "World's largest chip fab complex. Multiple P3/P4 plants.", location: "Pyeongtaek, South Korea", investment: "$30B", status: "Under Construction", steelDemand: "150K+ tons" },
-  { name: "TSMC Arizona Fab 21", type: "industrial", lat: 33.3, lng: -111.8, desc: "US most advanced semiconductor fab. Two phases, 5nm/3nm production.", location: "Phoenix, USA", investment: "$40B", status: "Under Construction", steelDemand: "120K+ tons" },
-  { name: "CERN Future Circular Collider", type: "industrial", lat: 46.2, lng: 6.0, desc: "100km underground particle accelerator. 16T superconducting magnets.", location: "Geneva, Switzerland", investment: "$17B", status: "Design", steelDemand: "200K+ tons" },
-  { name: "Jeddah Tower", type: "highrise", lat: 21.7, lng: 39.1, desc: "World's tallest building when complete. 1,008m height. Steel-concrete hybrid core.", location: "Jeddah, Saudi Arabia", investment: "$1.2B", status: "Construction Resumed", steelDemand: "80K+ tons" },
-  { name: "Greenland Wuhan Center", type: "highrise", lat: 30.6, lng: 114.3, desc: "475m super-tall skyscraper. Tapering steel diagrid facade.", location: "Wuhan, China", investment: "$1.5B", status: "Under Construction", steelDemand: "65K+ tons" },
-  { name: "Sixth & Guadalupe", type: "highrise", lat: 30.3, lng: -97.7, desc: "Austin's tallest building. 317m. Steel-frame office tower.", location: "Austin, USA", investment: "$500M", status: "Under Construction", steelDemand: "25K+ tons" },
-  { name: "Gordie Howe International Bridge", type: "bridge", lat: 42.3, lng: -83.1, desc: "2.5km cable-stayed bridge. US-Canada border crossing.", location: "Detroit-Windsor", investment: "$5.7B", status: "Under Construction", steelDemand: "60K+ tons" },
-  { name: "Dogger Bank Wind Farm", type: "offshore-wind", lat: 54.8, lng: 1.9, desc: "World's largest offshore wind farm. 3.6GW across three phases.", location: "North Sea, UK", investment: "$12B", status: "Under Construction", steelDemand: "450K+ tons" },
-  { name: "Hornsea 3", type: "offshore-wind", lat: 53.5, lng: 1.5, desc: "2.9GW offshore wind. 231 turbines, each 14MW.", location: "North Sea, UK", investment: "$8B", status: "Approved", steelDemand: "280K+ tons" },
-  { name: "Vineyard Wind 1", type: "offshore-wind", lat: 41.3, lng: -70.8, desc: "US first utility-scale offshore wind. 800MW.", location: "Massachusetts, USA", investment: "$2.8B", status: "Under Construction", steelDemand: "90K+ tons" },
-  { name: "Greater Changhua 2b & 4", type: "offshore-wind", lat: 24.0, lng: 120.2, desc: "Taiwan's largest offshore wind. 920MW.", location: "Taiwan Strait", investment: "$3.2B", status: "Under Construction", steelDemand: "110K+ tons" },
-  { name: "Hollandse Kust West", type: "offshore-wind", lat: 52.3, lng: 4.2, desc: "1.4GW Dutch offshore wind. Monopile foundations.", location: "North Sea, Netherlands", investment: "$4.5B", status: "Under Construction", steelDemand: "140K+ tons" },
-  { name: "California High-Speed Rail", type: "infrastructure", lat: 36.7, lng: -119.8, desc: "800km high-speed rail network. 350km/h design speed. Elevated viaducts.", location: "California, USA", investment: "$80B", status: "Under Construction", steelDemand: "1M+ tons" },
-  { name: "Chacao Channel Bridge", type: "infrastructure", lat: -41.8, lng: -73.5, desc: "2.8km cable-stayed bridge. Connects Chiloe Island to mainland.", location: "Chile", investment: "$750M", status: "Under Construction", steelDemand: "45K+ tons" },
+  { name: "QatarEnergy Blue Ammonia & Urea Facility", type: "lng", lat: 25.1, lng: 51.3, desc: "World-scale ammonia and urea expansion. EPC tendering in progress with multiple global consortia bidding.", location: "Mesaieed, Qatar", investment: "~$10B", status: "Tendering", steelDemand: "200K+ tons", descZh: "大型合成氨和尿素扩建项目正在进行 EPC 招标，多家国际联合体参与竞标。", locationZh: "卡塔尔梅赛义德" },
+  { name: "QatarEnergy North Field West (NFW) LNG", type: "lng", lat: 25.9, lng: 51.5, desc: "Two 8MTPA mega-trains. EPC contract signed Feb 2026 with Technip Energies/CCC/GAC JV. First LNG cargo target end-2031.", location: "Ras Laffan, Qatar", investment: "~$8B+", status: "Under Construction", steelDemand: "500K+ tons", descZh: "建设两条年产能各 800 万吨的液化生产线。2026 年 2 月与 Technip Energies、CCC 和 GAC 联合体签订 EPC 合同，计划于 2031 年底交付首批 LNG。", locationZh: "卡塔尔拉斯拉凡" },
+  { projectId: "commonwealth-lng-project", name: "Commonwealth LNG", type: "lng", lat: 29.8, lng: -93.5, desc: "6-train 9.3MTPA export terminal. Full Notice to Proceed received May 2026. SnapLNG modular design.", location: "Cameron Parish, Louisiana, USA", investment: "~$10B+", status: "Under Construction", steelDemand: "300K+ tons", descZh: "LNG 出口终端设 6 条生产线，年产能共 930 万吨，采用 SnapLNG 模块化设计。2026 年 5 月收到全面开工通知。", locationZh: "美国路易斯安那州卡梅伦堂区" },
+  { name: "Louisiana LNG (Driftwood LNG)", type: "lng", lat: 30.1, lng: -93.3, desc: "27.6MTPA export facility. FID approved Apr 2025. Bechtel turnkey EPC. First cargo 2029.", location: "Calcasieu Parish, Louisiana, USA", investment: "~$7.5B", status: "Foundation Phase", steelDemand: "280K+ tons", descZh: "LNG 出口设施年产能为 2,760 万吨。2025 年 4 月通过最终投资决策，由 Bechtel 承担 EPC 交钥匙工程，计划于 2029 年首次交付。", locationZh: "美国路易斯安那州卡尔克苏堂区" },
+  { name: "Port Arthur LNG Phase 2", type: "lng", lat: 29.7, lng: -94.0, desc: "Trains 3 & 4 expansion. FID approved Sep 2025. Bechtel turnkey EPC. Train 3 COD 2030, Train 4 COD 2031.", location: "Jefferson County, Texas, USA", investment: "$4B", status: "Under Construction", steelDemand: "180K+ tons", descZh: "扩建 3 号和 4 号生产线。2025 年 9 月通过最终投资决策，由 Bechtel 承担 EPC 交钥匙工程。两条生产线计划分别于 2030 年和 2031 年投入商业运营。", locationZh: "美国得克萨斯州杰斐逊县" },
+  { name: "ADNOC NGL5 (Ruwais Train 5)", type: "lng", lat: 24.1, lng: 52.7, desc: "Natural gas liquids fractionation Train 5. FEED-to-EPC awarded to Tecnimont Mar 2026. 4-5 year construction.", location: "Ruwais, Abu Dhabi, UAE", investment: "Multi-billion $", status: "Pre-FID", steelDemand: "150K+ tons", descZh: "新建第 5 套天然气凝液分馏装置。Tecnimont 于 2026 年 3 月获得从前端工程设计到 EPC 的合同，建设期为 4 至 5 年。", locationZh: "阿联酋阿布扎比鲁韦斯" },
+  { name: "LNG Canada Phase 2", type: "lng", lat: 54.8, lng: -128.7, desc: "Phase 1 commissioned Jun 2025. Phase 2 FID target end-2026. Shell-led consortium. Federal and BC govt investment partnership announced.", location: "Kitimat, BC, Canada", investment: "Multi-billion C$", status: "Pre-FID", steelDemand: "400K+ tons", descZh: "壳牌牵头的联合体于 2025 年 6 月投运一期项目，计划于 2026 年底完成二期最终投资决策。加拿大联邦政府和不列颠哥伦比亚省政府已宣布投资合作。", locationZh: "加拿大不列颠哥伦比亚省基蒂马特" },
+  { name: "Taziz Chemical Plants Complex", type: "petrochemical", lat: 24.0, lng: 52.8, desc: "Salt and specialty chemicals complex. EPC awarded to CC7 (China Chemical Eng 7th Construction) Nov 2025. Completion target Q4 2028.", location: "Ruwais, UAE", investment: "~$1.99B", status: "Under Construction", steelDemand: "120K+ tons", descZh: "盐及特种化学品生产基地。中国化学工程第七建设有限公司（CC7）于 2025 年 11 月获得 EPC 合同，项目计划于 2028 年第四季度完工。", locationZh: "阿联酋鲁韦斯" },
+  { name: "Spence Concentrator Upgrade (SCUR)", type: "mining", lat: -24.3, lng: -69.3, desc: "BHP copper concentrator expansion. EIA submitted Q1 2025. FID target CY27.", location: "Antofagasta Region, Chile", investment: "$0.4-0.6B", status: "Pre-FID / Study", steelDemand: "60K+ tons", descZh: "必和必拓铜矿选矿厂扩建工程。2025 年第一季度已提交环评报告，计划于 2027 年完成最终投资决策。", locationZh: "智利安托法加斯塔大区" },
+  { name: "Oklahoma Aluminum (Inola Smelter)", type: "smelting", lat: 36.1, lng: -95.5, desc: "Greenfield primary aluminum smelter. EGA (60%) / Century Aluminum (40%) JV. Bechtel preliminary engineering. DOE $500M grant.", location: "Inola, Oklahoma, USA", investment: "~$3B", status: "Pre-Construction", steelDemand: "80K+ tons", descZh: "EGA 与 Century Aluminum 按 60% 和 40% 的持股比例合资新建原铝冶炼厂。Bechtel 负责初步设计，美国能源部提供 5 亿美元补助。", locationZh: "美国俄克拉何马州伊诺拉" },
+  { name: "Weisweiler CCGT Power Plant (H2-Ready)", type: "industrial", lat: 50.9, lng: 6.4, desc: "Hydrogen-ready gas combined cycle. Tecnimont + Ansaldo Energia consortium. COD target 2029-2030.", location: "Weisweiler, Germany", investment: "~€1B+", status: "Permitting", steelDemand: "40K+ tons", descZh: "由 Tecnimont 与 Ansaldo Energia 组成联合体，建设具备燃氢条件的燃气联合循环电站，计划于 2029 至 2030 年投入商业运营。", locationZh: "德国魏斯韦勒" },
+  { name: "Greenlight Electricity Centre", type: "industrial", lat: 53.8, lng: -113.6, desc: "907MW gas CCGT for data center power. AESO allocation approved. Land acquired Q4 2025. FID target H1 2026.", location: "Sturgeon County, Alberta, Canada", investment: "~$5-6B", status: "Pre-Construction", steelDemand: "100K+ tons", descZh: "907 MW 燃气联合循环电站，为数据中心供电。已获 AESO 配额，2025 年第四季度取得土地，计划于 2026 年上半年完成最终投资决策。", locationZh: "加拿大艾伯塔省斯特金县" },
+  { name: "Louisiana LNG Phase 3 & 4", type: "lng", lat: 30.0, lng: -93.4, desc: "Third and fourth train expansion. FEED completed. Early development in progress. Woodside + Stonepeak JV.", location: "Calcasieu Parish, Louisiana, USA", investment: "TBD", status: "Early Development", steelDemand: "TBD", descZh: "Woodside 与 Stonepeak 合资扩建第 3 和第 4 条生产线。前端工程设计已完成，项目处于早期开发阶段。", locationZh: "美国路易斯安那州卡尔克苏堂区" },
+  { name: "SABIC Jafurah Methanol Plant", type: "petrochemical", lat: 25.0, lng: 49.5, desc: "World's largest methanol plant. 1.8M t/y capacity. Extensive steel structures.", location: "Saudi Arabia", investment: "$4.8B", status: "Under Construction", steelDemand: "200K+ tons", descZh: "全球最大的甲醇厂，年产能 180 万吨，大量采用钢结构。", locationZh: "沙特阿拉伯" },
+  { name: "Braskem Mexico Ethylene Complex", type: "petrochemical", lat: 22.2, lng: -97.8, desc: "1.05M t/y ethylene cracker. Naphtha-fed complex with derivative units.", location: "Altamira, Mexico", investment: "$5.2B", status: "Construction", steelDemand: "180K+ tons", descZh: "乙烯裂解装置年产能为 105 万吨，以石脑油为原料，配套建设下游衍生品生产装置。", locationZh: "墨西哥阿尔塔米拉" },
+  { name: "INEOS Project One", type: "petrochemical", lat: 51.2, lng: 4.3, desc: "Europe's largest ethane cracker in 20 years. 1.45M t/y ethylene.", location: "Antwerp, Belgium", investment: "$4.5B", status: "Under Construction", steelDemand: "160K+ tons", descZh: "欧洲近 20 年来规模最大的乙烷裂解装置，年产乙烯 145 万吨。", locationZh: "比利时安特卫普" },
+  { name: "Simandou Iron Ore", type: "mining", lat: 7.5, lng: -9.0, desc: "World's largest untapped iron ore deposit. 120M t/y capacity. Massive steel infrastructure.", location: "Guinea", investment: "$15B", status: "Under Construction", steelDemand: "400K+ tons", descZh: "全球最大的未开发铁矿床，年产能达 1.2 亿吨，需配套建设大规模钢结构基础设施。", locationZh: "几内亚" },
+  { name: "Belazkar Potash Mine", type: "mining", lat: 54.8, lng: 61.5, desc: "Russia's largest potash project. Deep shaft mining with processing plant.", location: "Urals, Russia", investment: "$2.5B", status: "Under Construction", steelDemand: "80K+ tons", descZh: "俄罗斯最大的钾盐矿项目，采用深竖井开采，配套建设加工厂。", locationZh: "俄罗斯乌拉尔地区" },
+  { name: "BHP Olympic Dam Expansion", type: "smelting", lat: -30.4, lng: 136.9, desc: "Copper-uranium-gold mine and smelter. One of world's largest ore bodies.", location: "South Australia", investment: "$15B", status: "Planning", steelDemand: "250K+ tons", descZh: "铜、铀、金多金属矿及配套冶炼厂，矿体规模居世界前列。", locationZh: "澳大利亚南澳州" },
+  { name: "NEOM The Line", type: "industrial", lat: 28.2, lng: 34.8, desc: "170km linear city. Mirror-clad vertical industrial zones. Unprecedented steel demand.", location: "Saudi Arabia", investment: "$500B", status: "Under Construction", steelDemand: "10M+ tons", descZh: "全长 170 公里的线性城市，垂直工业区采用镜面外立面，钢材需求量巨大。", locationZh: "沙特阿拉伯" },
+  { name: "Samsung Pyeongtaek Semiconductor", type: "industrial", lat: 36.9, lng: 126.8, desc: "World's largest chip fab complex. Multiple P3/P4 plants.", location: "Pyeongtaek, South Korea", investment: "$30B", status: "Under Construction", steelDemand: "150K+ tons", descZh: "全球最大的芯片制造基地，包括多座 P3、P4 厂房。", locationZh: "韩国平泽" },
+  { name: "TSMC Arizona Fab 21", type: "industrial", lat: 33.3, lng: -111.8, desc: "US most advanced semiconductor fab. Two phases, 5nm/3nm production.", location: "Phoenix, USA", investment: "$40B", status: "Under Construction", steelDemand: "120K+ tons", descZh: "美国先进的半导体制造厂，分两期建设，采用 5 纳米和 3 纳米制程。", locationZh: "美国菲尼克斯" },
+  { name: "CERN Future Circular Collider", type: "industrial", lat: 46.2, lng: 6.0, desc: "100km underground particle accelerator. 16T superconducting magnets.", location: "Geneva, Switzerland", investment: "$17B", status: "Design", steelDemand: "200K+ tons", descZh: "全长 100 公里的地下粒子加速器，采用 16 特斯拉超导磁体。", locationZh: "瑞士日内瓦" },
+  { name: "Jeddah Tower", type: "highrise", lat: 21.7, lng: 39.1, desc: "World's tallest building when complete. 1,008m height. Steel-concrete hybrid core.", location: "Jeddah, Saudi Arabia", investment: "$1.2B", status: "Construction Resumed", steelDemand: "80K+ tons", descZh: "设计高度 1,008 米，采用钢与混凝土混合结构核心筒，建成后预计将成为全球最高建筑。", locationZh: "沙特阿拉伯吉达" },
+  { name: "Greenland Wuhan Center", type: "highrise", lat: 30.6, lng: 114.3, desc: "475m super-tall skyscraper. Tapering steel diagrid facade.", location: "Wuhan, China", investment: "$1.5B", status: "Under Construction", steelDemand: "65K+ tons", descZh: "高 475 米的超高层建筑，外立面采用逐渐收分的钢斜交网格结构。", locationZh: "中国武汉" },
+  { name: "Sixth & Guadalupe", type: "highrise", lat: 30.3, lng: -97.7, desc: "Austin's tallest building. 317m. Steel-frame office tower.", location: "Austin, USA", investment: "$500M", status: "Under Construction", steelDemand: "25K+ tons", descZh: "高 317 米的钢框架办公塔楼，为奥斯汀最高建筑。", locationZh: "美国奥斯汀" },
+  { name: "Gordie Howe International Bridge", type: "bridge", lat: 42.3, lng: -83.1, desc: "2.5km cable-stayed bridge. US-Canada border crossing.", location: "Detroit-Windsor", investment: "$5.7B", status: "Under Construction", steelDemand: "60K+ tons", descZh: "全长 2.5 公里的跨境斜拉桥，连接美国与加拿大。", locationZh: "底特律至温莎" },
+  { name: "Dogger Bank Wind Farm", type: "offshore-wind", lat: 54.8, lng: 1.9, desc: "World's largest offshore wind farm. 3.6GW across three phases.", location: "North Sea, UK", investment: "$12B", status: "Under Construction", steelDemand: "450K+ tons", descZh: "全球最大的海上风电场，分三期建设，总装机容量为 3.6 GW。", locationZh: "英国北海海域" },
+  { name: "Hornsea 3", type: "offshore-wind", lat: 53.5, lng: 1.5, desc: "2.9GW offshore wind. 231 turbines, each 14MW.", location: "North Sea, UK", investment: "$8B", status: "Approved", steelDemand: "280K+ tons", descZh: "装机容量为 2.9 GW 的海上风电项目，配置 231 台单机容量 14 MW 的风机。", locationZh: "英国北海海域" },
+  { name: "Vineyard Wind 1", type: "offshore-wind", lat: 41.3, lng: -70.8, desc: "US first utility-scale offshore wind. 800MW.", location: "Massachusetts, USA", investment: "$2.8B", status: "Under Construction", steelDemand: "90K+ tons", descZh: "美国首个大型商业化海上风电项目，装机容量为 800 MW。", locationZh: "美国马萨诸塞州" },
+  { name: "Greater Changhua 2b & 4", type: "offshore-wind", lat: 24.0, lng: 120.2, desc: "Taiwan's largest offshore wind. 920MW.", location: "Taiwan Strait", investment: "$3.2B", status: "Under Construction", steelDemand: "110K+ tons", descZh: "台湾地区最大的海上风电项目，装机容量为 920 MW。", locationZh: "台湾海峡" },
+  { name: "Hollandse Kust West", type: "offshore-wind", lat: 52.3, lng: 4.2, desc: "1.4GW Dutch offshore wind. Monopile foundations.", location: "North Sea, Netherlands", investment: "$4.5B", status: "Under Construction", steelDemand: "140K+ tons", descZh: "荷兰海上风电项目，装机容量为 1.4 GW，采用单桩基础。", locationZh: "荷兰北海海域" },
+  { name: "California High-Speed Rail", type: "infrastructure", lat: 36.7, lng: -119.8, desc: "800km high-speed rail network. 350km/h design speed. Elevated viaducts.", location: "California, USA", investment: "$80B", status: "Under Construction", steelDemand: "1M+ tons", descZh: "全长 800 公里的高速铁路网，设计时速 350 公里，含高架桥工程。", locationZh: "美国加利福尼亚州" },
+  { name: "Chacao Channel Bridge", type: "infrastructure", lat: -41.8, lng: -73.5, desc: "2.8km cable-stayed bridge. Connects Chiloe Island to mainland.", location: "Chile", investment: "$750M", status: "Under Construction", steelDemand: "45K+ tons", descZh: "全长 2.8 公里的斜拉桥，连接奇洛埃岛和智利大陆。", locationZh: "智利" },
 
   // ====== HISTORICAL PROJECTS ======
-  { name: "Rongsheng Petrochemical Complex", type: "petrochemical", lat: 30.0, lng: 121.5, desc: "China's largest integrated refining-petrochemical complex.", location: "Zhoushan, China", investment: "$24B", status: "Operating", steelDemand: "600K+ tons", completed: "2019" },
-  { name: "ExxonMobil Baytown Olefins", type: "petrochemical", lat: 29.7, lng: -95.0, desc: "1.8M t/y ethane cracker. Largest chemical investment on US Gulf Coast.", location: "Baytown, USA", investment: "$10B", status: "Operating", steelDemand: "250K+ tons", completed: "2018" },
-  { name: "Oyu Tolgoi Underground", type: "mining", lat: 43.0, lng: 106.8, desc: "Rio Tinto's copper-gold mine. Block cave mining with massive shaft infrastructure.", location: "Gobi Desert, Mongolia", investment: "$6.9B", status: "Operating", steelDemand: "150K+ tons", completed: "2023" },
-  { name: "Kamoa-Kakula Copper", type: "mining", lat: -10.7, lng: 25.3, desc: "World's fastest-growing copper mine. Multiple phase expansions.", location: "DRC", investment: "$12B", status: "Operating/Expanding", steelDemand: "200K+ tons", completed: "2021" },
-  { name: "Tosyali Algeria Green Steel", type: "smelting", lat: 36.8, lng: 7.0, desc: "Africa's first green hydrogen-based DRI plant. 2.3M t/y capacity.", location: "Bethioua, Algeria", investment: "$2B", status: "Operating", steelDemand: "Self-consuming", completed: "2024" },
-  { name: "Alba Line 6 Expansion", type: "smelting", lat: 26.1, lng: 50.6, desc: "World's largest aluminum smelter expansion. 540K t/y additional capacity.", location: "Bahrain", investment: "$3.5B", status: "Operating", steelDemand: "120K+ tons", completed: "2019" },
-  { name: "Indonesia Morowali Nickel", type: "smelting", lat: -2.8, lng: 121.8, desc: "World's largest nickel processing hub. 30+ RKEF lines for EV batteries.", location: "Sulawesi, Indonesia", investment: "$14B", status: "Operating", steelDemand: "300K+ tons", completed: "2022" },
-  { name: "Tesla Gigafactory Texas", type: "industrial", lat: 30.2, lng: -97.6, desc: "World's largest battery factory. 10M sq ft under one roof.", location: "Austin, USA", investment: "$1.1B", status: "Operating", steelDemand: "80K+ tons", completed: "2022" },
-  { name: "Merdeka 118", type: "highrise", lat: 3.1, lng: 101.7, desc: "SE Asia's tallest building. 678.9m. Post-tensioned concrete and steel outrigger.", location: "Kuala Lumpur, Malaysia", investment: "$1.1B", status: "Topped Out", steelDemand: "55K+ tons", completed: "2024" },
-  { name: "Peljesac Bridge", type: "bridge", lat: 42.9, lng: 17.5, desc: "2.4km cable-stayed bridge connecting Croatian mainland. EU-funded.", location: "Croatia", investment: "$550M", status: "Completed", steelDemand: "35K+ tons", completed: "2022" },
-  { name: "Canakkale 1915 Bridge", type: "bridge", lat: 40.3, lng: 26.6, desc: "World's longest suspension bridge span. 2,023m main span.", location: "Turkey", investment: "$2.8B", status: "Completed", steelDemand: "120K+ tons", completed: "2022" },
-  { name: "Padma Multipurpose Bridge", type: "bridge", lat: 23.4, lng: 90.4, desc: "6.15km river crossing. Dual-level road-rail bridge.", location: "Bangladesh", investment: "$3.6B", status: "Completed", steelDemand: "85K+ tons", completed: "2022" },
-  { name: "Great Ethiopian Renaissance Dam", type: "infrastructure", lat: 11.2, lng: 35.0, desc: "Africa's largest hydroelectric dam. 6.45GW capacity.", location: "Ethiopia", investment: "$5B", status: "Filling", steelDemand: "200K+ tons", completed: "2023" },
+  { name: "Rongsheng Petrochemical Complex", type: "petrochemical", lat: 30.0, lng: 121.5, desc: "China's largest integrated refining-petrochemical complex.", location: "Zhoushan, China", investment: "$24B", status: "Operating", steelDemand: "600K+ tons", completed: "2019", descZh: "中国最大的炼化一体化生产基地。", locationZh: "中国舟山" },
+  { name: "ExxonMobil Baytown Olefins", type: "petrochemical", lat: 29.7, lng: -95.0, desc: "1.8M t/y ethane cracker. Largest chemical investment on US Gulf Coast.", location: "Baytown, USA", investment: "$10B", status: "Operating", steelDemand: "250K+ tons", completed: "2018", descZh: "年产能 180 万吨的乙烷裂解装置，是美国墨西哥湾沿岸投资规模最大的化工项目。", locationZh: "美国贝敦" },
+  { name: "Oyu Tolgoi Underground", type: "mining", lat: 43.0, lng: 106.8, desc: "Rio Tinto's copper-gold mine. Block cave mining with massive shaft infrastructure.", location: "Gobi Desert, Mongolia", investment: "$6.9B", status: "Operating", steelDemand: "150K+ tons", completed: "2023", descZh: "力拓旗下铜金矿，采用分块崩落法开采，配套大规模竖井设施。", locationZh: "蒙古国戈壁地区" },
+  { name: "Kamoa-Kakula Copper", type: "mining", lat: -10.7, lng: 25.3, desc: "World's fastest-growing copper mine. Multiple phase expansions.", location: "DRC", investment: "$12B", status: "Operating/Expanding", steelDemand: "200K+ tons", completed: "2021", descZh: "全球增长最快的铜矿，分多期扩建。", locationZh: "刚果（金）" },
+  { name: "Tosyali Algeria Green Steel", type: "smelting", lat: 36.8, lng: 7.0, desc: "Africa's first green hydrogen-based DRI plant. 2.3M t/y capacity.", location: "Bethioua, Algeria", investment: "$2B", status: "Operating", steelDemand: "Self-consuming", completed: "2024", descZh: "非洲首座采用绿氢的直接还原铁（DRI）工厂，年产能 230 万吨。", locationZh: "阿尔及利亚贝蒂瓦" },
+  { name: "Alba Line 6 Expansion", type: "smelting", lat: 26.1, lng: 50.6, desc: "World's largest aluminum smelter expansion. 540K t/y additional capacity.", location: "Bahrain", investment: "$3.5B", status: "Operating", steelDemand: "120K+ tons", completed: "2019", descZh: "全球规模最大的铝冶炼厂扩建工程，新增年产能 54 万吨。", locationZh: "巴林" },
+  { name: "Indonesia Morowali Nickel", type: "smelting", lat: -2.8, lng: 121.8, desc: "World's largest nickel processing hub. 30+ RKEF lines for EV batteries.", location: "Sulawesi, Indonesia", investment: "$14B", status: "Operating", steelDemand: "300K+ tons", completed: "2022", descZh: "全球最大的镍加工基地，拥有 30 多条为电动汽车电池供应原料的回转窑矿热炉（RKEF）生产线。", locationZh: "印度尼西亚苏拉威西岛" },
+  { name: "Tesla Gigafactory Texas", type: "industrial", lat: 30.2, lng: -97.6, desc: "World's largest battery factory. 10M sq ft under one roof.", location: "Austin, USA", investment: "$1.1B", status: "Operating", steelDemand: "80K+ tons", completed: "2022", descZh: "全球最大的电池工厂，单体厂房面积达 1,000 万平方英尺。", locationZh: "美国奥斯汀" },
+  { name: "Merdeka 118", type: "highrise", lat: 3.1, lng: 101.7, desc: "SE Asia's tallest building. 678.9m. Post-tensioned concrete and steel outrigger.", location: "Kuala Lumpur, Malaysia", investment: "$1.1B", status: "Topped Out", steelDemand: "55K+ tons", completed: "2024", descZh: "东南亚最高建筑，高 678.9 米，采用后张预应力混凝土和钢伸臂桁架。", locationZh: "马来西亚吉隆坡" },
+  { name: "Peljesac Bridge", type: "bridge", lat: 42.9, lng: 17.5, desc: "2.4km cable-stayed bridge connecting Croatian mainland. EU-funded.", location: "Croatia", investment: "$550M", status: "Completed", steelDemand: "35K+ tons", completed: "2022", descZh: "由欧盟资助建设的斜拉桥，全长 2.4 公里，连接克罗地亚大陆。", locationZh: "克罗地亚" },
+  { name: "Canakkale 1915 Bridge", type: "bridge", lat: 40.3, lng: 26.6, desc: "World's longest suspension bridge span. 2,023m main span.", location: "Turkey", investment: "$2.8B", status: "Completed", steelDemand: "120K+ tons", completed: "2022", descZh: "主跨 2,023 米，为全球跨度最大的悬索桥。", locationZh: "土耳其" },
+  { name: "Padma Multipurpose Bridge", type: "bridge", lat: 23.4, lng: 90.4, desc: "6.15km river crossing. Dual-level road-rail bridge.", location: "Bangladesh", investment: "$3.6B", status: "Completed", steelDemand: "85K+ tons", completed: "2022", descZh: "全长 6.15 公里的双层公铁两用跨河大桥。", locationZh: "孟加拉国" },
+  { name: "Great Ethiopian Renaissance Dam", type: "infrastructure", lat: 11.2, lng: 35.0, desc: "Africa's largest hydroelectric dam. 6.45GW capacity.", location: "Ethiopia", investment: "$5B", status: "Filling", steelDemand: "200K+ tons", completed: "2023", descZh: "非洲最大的水电站大坝，电站装机容量为 6.45 GW。", locationZh: "埃塞俄比亚" },
 ];
 
 const typeColors = {
@@ -634,17 +687,25 @@ const typeColors = {
   "infrastructure": "#eab308"
 };
 
-const typeLabels = {
-  "lng": "LNG / Gas",
-  "petrochemical": "Petrochemical",
-  "mining": "Mining",
-  "smelting": "Smelting",
-  "industrial": "Industrial Plant",
-  "highrise": "High-Rise Building",
-  "bridge": "Bridge",
-  "offshore-wind": "Offshore Wind",
-  "infrastructure": "Infrastructure"
+const statusZh = {
+  'Under Construction': '在建', 'Pre-Construction': '施工准备', 'Foundation Phase': '基础施工',
+  Tendering: '招标中', 'Pre-FID': '待最终投资决策', 'Early Development': '前期开发',
+  Permitting: '许可审批中', Approved: '已获批', 'Construction Resumed': '已复工',
+  'Pre-FID / Study': '最终投资决策前研究', Construction: '施工中', Design: '设计中',
+  Planning: '规划中', Completed: '已完工', Operating: '运营中', 'Topped Out': '已封顶',
+  Filling: '蓄水中', 'Operating/Expanding': '运营及扩建中'
 };
+
+const valueLabels = {
+  'Multi-billion $': '数十亿美元', 'Multi-billion C$': '数十亿加元',
+  'Self-consuming': '项目自用', TBD: '待确定'
+};
+
+function projectValue(value) {
+  return mapText(value, valueLabels[value] || value.replace(/^(\d+)([KM])\+ tons$/, (_, n, unit) =>
+    (unit === 'K' ? n / 10 : n * 100) + ' 万吨以上'
+  ));
+}
 
 // Status classification
 const currentStatuses = ["Under Construction", "Pre-Construction", "Foundation Phase", "Tendering", "Pre-FID", "Early Development", "Permitting", "Approved", "Construction Resumed", "Pre-FID / Study", "Construction", "Design", "Planning"];
@@ -653,141 +714,38 @@ const historicalStatuses = ["Completed", "Operating", "Topped Out", "Filling", "
 const currentProjects = allProjects.filter(p => currentStatuses.includes(p.status));
 const historicalProjects = allProjects.filter(p => historicalStatuses.includes(p.status));
 
-// ====== TAB SWITCHING ======
+const projectMap = createDirectoryMap({
+  records: currentProjects,
+  colors: typeColors,
+  center: [20, -30],
+  detail: project => project.update ? projectUpdates.detail(project) : mapDetail(project, [
+    '💰 ' + projectValue(project.investment),
+    '🏗️ ' + projectValue(project.steelDemand),
+    '📌 ' + mapText(project.status, statusZh[project.status])
+  ]),
+  countText: (shown, total) => mapText(
+    `Showing ${shown} of ${total} tracked projects`, `已显示 ${shown} / ${total} 个项目`
+  )
+});
+
 function switchSection(section) {
-  document.querySelectorAll('.sub-nav-tab').forEach(tab => tab.classList.remove('active'));
-  document.querySelectorAll('.section-panel').forEach(panel => panel.classList.remove('active'));
-
-  document.querySelector(`.sub-nav-tab[data-section="${section}"]`).classList.add('active');
-  document.getElementById(`section-${section}`).classList.add('active');
-
-  if (section === 'current' && map) {
-    setTimeout(() => map.invalidateSize(), 100);
+  for (const tab of document.querySelectorAll('.sub-nav-tab')) {
+    const active = tab.dataset.section === section;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-pressed', String(active));
+    document.getElementById('section-' + tab.dataset.section).classList.toggle('active', active);
   }
-
-  window.location.hash = section;
+  if (section === 'current') projectMap.resize();
 }
 
-// Handle URL hash on load
-if (window.location.hash === '#historical') {
-  switchSection('historical');
+function showSelectedSection() {
+  const section = location.hash.slice(1);
+  switchSection(['historical', 'updates'].includes(section) ? section : 'current');
+  if (section.startsWith('project-')) projectUpdates.locate(section.slice(8));
+  else if (section) window.scrollTo({ top: 0, behavior: 'instant' });
 }
-
-// ====== MAP SECTION ======
-const map = L.map('map').setView([20, -30], 2);
-const isDark = document.documentElement.classList.contains('dark');
-const tileUrl = isDark
-  ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-  : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
-L.tileLayer(tileUrl, {
-  attribution: '&copy; OpenStreetMap &copy; CARTO',
-  subdomains: 'abcd',
-  maxZoom: 19
-}).addTo(map);
-
-const markers = {};
-
-function getPopupHtml(r) {
-  let tags = '';
-  if (r.investment) tags += `<span class="popup-tag">💰 ${r.investment}</span>`;
-  if (r.steelDemand) tags += `<span class="popup-tag">🏗️ ${r.steelDemand}</span>`;
-  if (r.status) tags += `<span class="popup-tag">📌 ${r.status}</span>`;
-
-  return `
-    <div class="popup-content">
-      <span class="popup-type ${r.type}">${typeLabels[r.type]}</span>
-      <h3>${r.name}</h3>
-      <p>${r.desc}</p>
-      <div class="popup-tags">${tags}</div>
-      <div class="popup-meta">📍 ${r.location}</div>
-    </div>
-  `;
-}
-
-// Add current project markers only
-currentProjects.forEach((r, idx) => {
-  const color = typeColors[r.type];
-  const marker = L.circleMarker([r.lat, r.lng], {
-    radius: 8,
-    fillColor: color,
-    color: color,
-    weight: 2,
-    opacity: 0.9,
-    fillOpacity: 0.7
-  }).addTo(map);
-
-  marker.bindPopup(getPopupHtml(r));
-  markers[idx] = { marker, resource: r };
-});
-
-// Update category counts for current projects
-const typeCounts = {};
-currentProjects.forEach(p => {
-  typeCounts[p.type] = (typeCounts[p.type] || 0) + 1;
-});
-Object.keys(typeCounts).forEach(type => {
-  const el = document.getElementById(`count-${type}`);
-  if (el) el.textContent = typeCounts[type];
-});
-
-// Category toggle
-function toggleCategory(header) {
-  const section = header.closest('.category-section');
-  section.classList.toggle('open');
-}
-
-// Filter logic
-function applyFilters() {
-  const enabledTypes = new Set();
-  document.querySelectorAll('.category-section.open').forEach(sec => {
-    enabledTypes.add(sec.dataset.type);
-  });
-
-  let shown = 0;
-
-  Object.values(markers).forEach(({ marker, resource }) => {
-    const type = resource.type;
-
-    if (enabledTypes.has(type)) {
-      marker.addTo(map);
-      shown++;
-    } else {
-      map.removeLayer(marker);
-    }
-  });
-
-  document.getElementById('result-count').textContent = `Showing ${shown} of ${currentProjects.length} current projects`;
-}
-
-function resetFilters() {
-  document.querySelectorAll('.category-section').forEach(sec => {
-    sec.classList.add('open');
-  });
-
-  Object.values(markers).forEach(({ marker }) => {
-    marker.addTo(map);
-  });
-
-  document.getElementById('result-count').textContent = `Showing ${currentProjects.length} current projects`;
-}
-
-// Initial count
-resetFilters();
-
-// Watch for dark mode changes
-const observer = new MutationObserver(() => {
-  const dark = document.documentElement.classList.contains('dark');
-  const newUrl = dark
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-  map.eachLayer(layer => {
-    if (layer instanceof L.TileLayer) {
-      layer.setUrl(newUrl);
-    }
-  });
-});
-observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+window.addEventListener('hashchange', showSelectedSection);
+showSelectedSection();
 
 // ====== HISTORICAL PROJECTS SECTION ======
 function getStatusClass(status) {
@@ -802,26 +760,28 @@ function renderHistoricalProjects() {
   const grid = document.getElementById('historical-grid');
   if (!grid) return;
 
-  grid.innerHTML = historicalProjects.map(p => `
+  grid.innerHTML = historicalProjects.map(p => p.update ? `<div class="project-card">${projectUpdates.detail(p)}</div>` : `
     <div class="project-card">
       <div class="project-card-header">
         <div class="project-card-dot" style="background:${typeColors[p.type]}"></div>
-        <span class="project-card-type">${typeLabels[p.type]}</span>
-        <span class="status-badge ${getStatusClass(p.status)}">${p.status}</span>
+        <span class="project-card-type">${t('map_type_' + p.type)}</span>
+        <span class="status-badge ${getStatusClass(p.status)}">${mapText(p.status, statusZh[p.status])}</span>
       </div>
       <h3>${p.name}</h3>
-      <p class="project-card-desc">${p.desc}</p>
+      <p class="project-card-desc">${mapText(p.desc, p.descZh)}</p>
       <div class="project-card-meta">
-        <span class="project-card-tag">💰 ${p.investment}</span>
-        <span class="project-card-tag">🏗️ ${p.steelDemand}</span>
+        <span class="project-card-tag">💰 ${projectValue(p.investment)}</span>
+        <span class="project-card-tag">🏗️ ${projectValue(p.steelDemand)}</span>
         ${p.completed ? `<span class="project-card-tag">📅 ${p.completed}</span>` : ''}
       </div>
-      <div class="project-card-location">📍 ${p.location}</div>
+      <div class="project-card-location">📍 ${mapText(p.location, p.locationZh)}</div>
     </div>
   `).join('');
 }
 
+window.addEventListener('site-language-change', renderHistoricalProjects);
 renderHistoricalProjects();
+projectUpdates.connect({ projectMap, currentProjects, historicalProjects, typeColors, renderHistoricalProjects });
 </script>
 </body>
 </html>

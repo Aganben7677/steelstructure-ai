@@ -32,7 +32,9 @@
     const sector = sectors[current];
     root.dataset.sector = sector.id;
     root.setAttribute('aria-label', words('Steel structure sectors', '钢结构项目领域'));
-    root.querySelector('.sector-kicker').textContent = `${String(current + 1).padStart(2, '0')} / 07`;
+    root.setAttribute('aria-roledescription', words('carousel', '轮播'));
+    root.querySelector('#sector-number').textContent = String(current + 1).padStart(2, '0');
+    root.style.setProperty('--sector-position', (current + 1) / sectors.length);
     root.querySelector('#sector-title').textContent = isZh() ? sector.zh : sector.en;
     cache.forEach((picture, i) => {
       picture.alt = isZh() ? sectors[i].altZh : sectors[i].alt;

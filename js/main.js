@@ -1,132 +1,188 @@
+// The homepage, project list and global search share a single request per issue.
+const projectBriefs = (() => {
+  const cache = new Map();
+  function load(file = 'latest') {
+    if (!cache.has(file)) {
+      const request = fetch('data/briefs/' + file + '.json', { cache: 'no-cache' })
+        .then(response => {
+          if (!response.ok) throw new Error('Brief unavailable');
+          return response.json();
+        })
+        .catch(error => { cache.delete(file); throw error; });
+      cache.set(file, request);
+    }
+    return cache.get(file);
+  }
+  function records(issue) {
+    return issue.sections.flatMap(section => section.items || []).filter(item => item.signalId && item.stage).map(item => {
+      const names = ['owners', 'epcs'].flatMap(key =>
+        (item.entityRefs?.[key] || []).map(id => issue.entities?.[key]?.[id]?.name));
+      const fields = ['project', 'headline', 'country', 'region', 'location', 'sector', 'company', 'stage', 'impact'];
+      const terms = [item, item.translations?.zh].flatMap(copy => fields.map(key => copy?.[key]));
+      const keywords = [...terms, ...names, ...item.sources.map(source => source.name)].join(' ').toLowerCase();
+      return { item, keywords };
+    });
+  }
+  return { load, records };
+})();
 
-// Page search uses the same local destinations as navigation.
+// Header controls are shared by every non-redirect page.
 document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('nav');
+  const menu = header.querySelector('.nav-links');
+  const hamburger = document.getElementById('hamburger');
+  const theme = document.getElementById('theme-toggle');
+  const openSearch = document.getElementById('search-btn');
+  const dialog = document.getElementById('search-overlay');
   const input = document.getElementById('search-input');
-  const trigger = document.getElementById('search-btn');
-  if (!input || !trigger) return;
-  const results = document.createElement('div');
-  results.className = 'site-search-results';
-  results.id = 'search-results';
-  results.setAttribute('aria-live', 'polite');
-  input.insertAdjacentElement('afterend', results);
+  const results = document.getElementById('search-results');
+  const desktop = matchMedia('(min-width: 1101px)');
+  const saved = readPreference('theme');
+  const html = document.documentElement;
+  html.classList.toggle('dark', saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches));
+
+  function labelControls() {
+    theme.title = t(html.classList.contains('dark') ? 'theme_light' : 'theme_dark');
+    theme.setAttribute('aria-label', theme.title);
+    hamburger.title = t(menu.classList.contains('active') ? 'menu_close' : 'menu_open');
+    hamburger.setAttribute('aria-label', hamburger.title);
+  }
+
+  function setMenu(open) {
+    menu.classList.toggle('active', open);
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    labelControls();
+  }
+
+  hamburger.addEventListener('click', () => {
+    setMenu(!menu.classList.contains('active'));
+    if (menu.classList.contains('active')) menu.querySelector('a').focus();
+  });
+  menu.addEventListener('click', () => setMenu(false));
+  desktop.addEventListener('change', () => setMenu(false));
+  function dismissMenu(event) {
+    if (menu.classList.contains('active') && !header.contains(event.target)) setMenu(false);
+  }
+  document.addEventListener('pointerdown', dismissMenu);
+  document.addEventListener('focusin', dismissMenu);
+  document.getElementById('lang-toggle').addEventListener('click', toggleLanguage);
+  theme.addEventListener('click', () => {
+    const dark = html.classList.toggle('dark');
+    savePreference('theme', dark ? 'dark' : 'light');
+    labelControls();
+  });
+
+  // Match either language, but display only the selected one.
   const pages = [
-    ['nav_projects', 'hot-projects-map.html', 'project map 项目 地图'],
-    ['nav_daily', 'daily.html', 'daily brief 简报 新闻'],
-    ['nav_epc', 'epc.html', 'epc contractor 承包商'],
-    ['nav_supply', 'supply-map.html', 'supply mill port 供应链 钢厂 港口'],
-    ['knowledge_title', 'knowledge.html', 'knowledge tender review material weld coating 投标 审查 材料 焊接 防腐 知识'],
-    ['resource_templates', 'resources.html#templates', 'resource template csv download checklist clarification 资源 模板 下载 清单 澄清'],
+    ['nav_home', 'index.html', 'steelstructure.ai'],
+    ['nav_daily', 'daily.html', 'industry brief news 行业 简报 新闻'],
+    ['nav_epc', 'epc.html', 'contractors 总包商 承包商'],
+    ['nav_projects', 'hot-projects-map.html', 'projects opportunity 项目 地图'],
+    ['nav_supply', 'supply-map.html', 'supplier steel mill fabricator port 供应商 钢厂 加工厂 港口'],
+    ['nav_community', 'community.html', 'marketplace community forum question answer services request 交流 提问 技术问答 发布需求 服务 找资源 论坛 社区 合作'],
+    ['knowledge_title', 'knowledge.html', 'technical tender review 技术 投标 审查'],
+    ['resource_templates', 'resources.html#templates', 'resources templates csv download checklist clarification 资源 模板 下载 清单 澄清'],
     ['nav_about', 'about.html', 'about 关于'],
-    ['footer_contact', 'contact.html', 'contact 联系']
+    ['footer_contact', 'contact.html', 'email 邮箱 联系'],
+    ['resource_standards', 'resources.html#standards', 'standards aisc aws astm iso 标准 规范'],
+    ['search_daily_archive', 'daily-archive.html', 'daily history 历史简报'],
+    ['search_epc_archive', 'epc-archive.html', 'historical contractors 历史项目'],
+    ['search_project_history', 'hot-projects-map.html#historical', 'map landmarks 地图 地标']
   ];
-  function render() {
-    const query = input.value.trim().toLowerCase();
+  const topics = [
+    ['scope', 'Scope & documents', '范围与文件管理', 'inquiry 询价'],
+    ['materials', 'Materials & quantities', '材料与工程量', 'steel grade 牌号'],
+    ['bolting', 'Bolting & connections', '螺栓与连接', 'bolt 螺母'],
+    ['welding', 'Welding & examination', '焊接与检测', 'weld 焊缝'],
+    ['coating', 'Coating & fireproofing', '防腐与防火', 'galvanizing 镀锌 涂装'],
+    ['fabrication', 'Fabrication & assembly', '制作与预拼装', 'trial fit'],
+    ['inspection', 'Inspection & traceability', '检验与可追溯性', 'test itp 试验'],
+    ['logistics', 'Packing & delivery', '包装与交付', 'shipment transport 运输 物流']
+  ];
+  const destinations = pages.map(([key, url, words]) => [url, i18n.en[key], i18n.zh[key], words]);
+  for (const [id, en, zh, keywords] of topics) destinations.push(['knowledge.html#' + id, en, zh, keywords]);
+  destinations.push(
+    ['epc.html#commonwealth-lng', 'Commonwealth LNG', 'Commonwealth LNG', 'Technip Energies'],
+    ['epc.html#port-arthur-lng', 'Port Arthur LNG', '亚瑟港 LNG', 'Bechtel'],
+    ['epc.html#lng-canada', 'LNG Canada', '加拿大 LNG', 'Shell']
+  );
+
+  function renderSearch() {
     results.replaceChildren();
-    pages.filter(([key, , words]) => `${t(key)} ${words}`.toLowerCase().includes(query)).forEach(([key, href]) => {
+    const query = input.value.trim().toLowerCase();
+    const matches = query ? destinations.filter(([, en, zh, words]) => {
+      const terms = (en + ' ' + zh + ' ' + words).toLowerCase();
+      return query.split(/\s+/).every(word => terms.includes(word));
+    }) : destinations.slice(0, 9);
+    for (const [href, en, zh] of matches) {
       const link = document.createElement('a');
       link.href = href;
-      link.textContent = t(key);
+      link.textContent = currentLang === 'zh' ? zh : en;
       results.append(link);
-    });
-    if (!results.children.length) results.textContent = currentLang === 'zh' ? '没有匹配的页面' : 'No matching pages';
-  }
-  input.addEventListener('input', render);
-  trigger.addEventListener('click', render);
-  window.addEventListener('site-language-change', render);
-  render();
-});
-
-// Dark mode
-document.addEventListener('DOMContentLoaded', () => {
-  const themeToggle = document.getElementById('theme-toggle');
-  const html = document.documentElement;
-
-  // Check saved preference
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    html.classList.add('dark');
+    }
+    if (!matches.length) {
+      const empty = document.createElement('p');
+      empty.textContent = t('search_empty');
+      results.append(empty);
+    }
+    results.scrollTop = 0;
   }
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      html.classList.toggle('dark');
-      localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-    });
-  }
-
-  // Search overlay
-  const searchBtn = document.getElementById('search-btn');
-  const searchOverlay = document.getElementById('search-overlay');
-  const searchInput = document.getElementById('search-input');
-
-  if (searchBtn && searchOverlay) {
-    searchBtn.addEventListener('click', () => {
-      searchOverlay.classList.add('active');
-      if (searchInput) searchInput.focus();
-    });
-
-    searchOverlay.addEventListener('click', (e) => {
-      if (e.target === searchOverlay) {
-        searchOverlay.classList.remove('active');
+  let loadingProjects = false;
+  function showSearch() {
+    setMenu(false);
+    input.value = '';
+    renderSearch();
+    dialog.showModal();
+    input.focus();
+    if (loadingProjects) return;
+    loadingProjects = true;
+    projectBriefs.load().then(issue => {
+      for (const { item, keywords } of projectBriefs.records(issue)) {
+        destinations.push(['epc.html#' + encodeURIComponent(item.signalId), item.project,
+          item.translations?.zh?.project || item.project, keywords]);
       }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        searchOverlay.classList.remove('active');
-      }
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        searchOverlay.classList.add('active');
-        if (searchInput) searchInput.focus();
-      }
-    });
+      if (dialog.open && input.value && document.activeElement === input) renderSearch();
+    }).catch(() => { loadingProjects = false; });
   }
-});
-
-// Language toggle
-document.addEventListener('DOMContentLoaded', () => {
-  const langToggle = document.getElementById('lang-toggle');
-  if (langToggle) {
-    langToggle.addEventListener('click', () => {
-      toggleLanguage();
-    });
-  }
-});
-
-// Mobile hamburger menu toggle
-document.addEventListener('DOMContentLoaded', () => {
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.querySelector('.nav-links');
-
-  if (hamburger && navLinks) {
-    navLinks.id = 'primary-navigation';
-    hamburger.setAttribute('aria-controls', navLinks.id);
-    hamburger.setAttribute('aria-expanded', 'false');
-    navLinks.querySelector('a.active')?.setAttribute('aria-current', 'page');
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navLinks.classList.toggle('active');
-      hamburger.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
-    });
-
-    // Close menu when clicking a link
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && navLinks.classList.contains('active')) {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.focus();
-      }
-    });
-  }
+  openSearch.addEventListener('click', showSearch);
+  document.getElementById('search-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || event.target.closest('a')) dialog.close();
+  });
+  input.addEventListener('input', renderSearch);
+  dialog.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+    }
+    if (event.key === 'Enter' && event.target === input) results.querySelector('a')?.click();
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const links = [input, ...results.querySelectorAll('a')];
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      links[(links.indexOf(event.target) + step + links.length) % links.length].focus();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (dialog.open) dialog.close();
+      else showSearch();
+    }
+    if (event.key === 'Escape' && menu.classList.contains('active')) {
+      setMenu(false);
+      hamburger.focus();
+    }
+  });
+  window.addEventListener('site-language-change', () => {
+    labelControls();
+    if (dialog.open) renderSearch();
+  });
+  labelControls();
 });
 
 // Clerk authentication

@@ -6,71 +6,219 @@
 <title>Projects Archive - steelstructure.ai</title>
 <meta name="description" content="Historical global steel structure project tracking archive"/>
 <link rel="canonical" href="https://steelstructure.ai/projects-archive.html"/>
-<link rel="stylesheet" href="css/style.css"/>
-<link rel="stylesheet" href="css/brand-refresh.css?v=2"/>
-<link rel="stylesheet" href="css/logo-update.css?v=20260907"/>
+<link rel="stylesheet" href="css/style.css?v=20261216"/>
+<link rel="stylesheet" href="css/brand-refresh.css?v=20261216"/>
+<link rel="stylesheet" href="css/logo-update.css?v=20261216"/>
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=3"/>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main navigation" data-label="nav_main">
   <div class="nav-inner">
-    <a href="index.html" class="logo">steelstructure<span>.ai</span></a>
-<ul class="nav-links">
+    <a href="index.html" class="logo" aria-label="Steelstructure.ai"></a>
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="index.html" data-i18n="nav_home">Home</a></li>
       <li><a href="daily.html" data-i18n="nav_daily">Daily Brief</a></li>
       <li><a href="epc.html" data-i18n="nav_epc">EPC News</a></li>
-      <li><a href="hot-projects-map.html" class="active" data-i18n="nav_projects">Project Map</a></li>
+      <li><a href="hot-projects-map.html" class="active" aria-current="location" data-i18n="nav_projects">Project Map</a></li>
       <li><a href="supply-map.html" data-i18n="nav_supply">Supply Map</a></li>
       <li><a href="knowledge.html" data-i18n="nav_knowledge">Knowledge</a></li>
       <li><a href="resources.html" data-i18n="nav_resources">Resources</a></li>
+      <li><a href="community.html" data-i18n="nav_community">Community</a></li>
       <li><a href="about.html" data-i18n="nav_about">About</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="btn-icon" id="search-btn" aria-label="Search">🔍</button>
-      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
-      <button class="btn-icon" id="lang-toggle" aria-label="Switch language">中文</button>
-      <a href="sign-in.html" class="btn-icon" aria-label="Sign in">👤</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <button type="button" class="btn-icon" id="search-btn" data-label="search_open" aria-label="Search" aria-haspopup="dialog" aria-controls="search-overlay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="theme-toggle" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13a9.3 9.3 0 0 1-10-10A9.1 9.1 0 1 0 21 13Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <button type="button" class="btn-icon" id="lang-toggle" aria-label="Switch to Chinese">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+        <span lang="zh-CN">中文</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
 
-<div class="search-overlay" id="search-overlay">
-  <div class="search-box"><input type="text" placeholder="Search..."/></div>
-</div>
+<dialog id="search-overlay" aria-label="Search" data-label="search_open">
+  <div class="search-field">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input type="search" id="search-input" data-i18n="search_placeholder" data-label="search_open" placeholder="Search pages and topics" autocomplete="off" autofocus/>
+    <button type="button" class="btn-icon" id="search-close" data-label="search_close" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="site-search-results" id="search-results" aria-live="polite"></div>
+</dialog>
 
-<div class="page-content" style="padding:100px 20px 40px;min-height:60vh;">
+<div class="page-content" style="padding:calc(var(--nav-height, 76px) + 24px) 0 40px;min-height:60vh;">
   <div class="container">
-    <h1 class="page-title">Projects Archive</h1>
-    <p class="page-desc">Historical global steel structure project tracking data. Updated May 2026 — 47 projects.</p>
-    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:32px;">For current data, visit the <a href="hot-projects-map.html" style="color:var(--accent);">Projects Map</a> page.</p>
-
+    <h1 class="page-title" data-zh="项目档案">Project archive</h1>
+    <p class="page-desc" data-zh="2026 年 5 月项目选录。项目阶段、金额与预测均为当时记录。">Selected projects from May 2026. Project stages, costs and forecasts reflect the information recorded at the time.</p>
+    <p style="margin-bottom:24px"><a href="hot-projects-map.html" style="color:var(--accent);text-underline-offset:4px" data-zh="浏览项目地图">Explore the project map</a></p>
     <div class="card-grid">
-      <div class="card"><div class="card-header"><div class="card-company">Qa</div><div class="card-meta"><h3>QatarEnergy</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">QatarEnergy Blue Ammonia & Urea Facility</div><div class="card-desc">World-scale ammonia and urea expansion. EPC tendering in progress with multiple global consortia bidding.</div><div class="card-footer"><span>📍 Mesaieed, Qatar</span><span>💰 ~$10B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Qa</div><div class="card-meta"><h3>QatarEnergy</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">North Field West (NFW) LNG</div><div class="card-desc">Two 8MTPA mega-trains. EPC contract signed Feb 2026 with Technip Energies/CCC/GAC JV.</div><div class="card-footer"><span>📍 Ras Laffan, Qatar</span><span>💰 ~$8B+</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">CM</div><div class="card-meta"><h3>Commonwealth LNG</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">Commonwealth LNG</div><div class="card-desc">6-train 9.3MTPA export terminal. Full Notice to Proceed received May 2026.</div><div class="card-footer"><span>📍 Louisiana, USA</span><span>💰 ~$10B+</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Wo</div><div class="card-meta"><h3>Woodside</h3><span class="status-badge status-building">Foundation Phase</span></div></div><div class="card-title">Louisiana LNG (Driftwood)</div><div class="card-desc">27.6MTPA export facility. FID approved Apr 2025. Bechtel turnkey.</div><div class="card-footer"><span>📍 Louisiana, USA</span><span>💰 ~$7.5B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">PA</div><div class="card-meta"><h3>Sempra</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">Port Arthur LNG Phase 2</div><div class="card-desc">Trains 3 & 4 expansion. FID approved Sep 2025. Bechtel turnkey.</div><div class="card-footer"><span>📍 Texas, USA</span><span>💰 $4B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">AD</div><div class="card-meta"><h3>Adnoc Gas</h3><span class="status-badge status-design">Pre-FID</span></div></div><div class="card-title">ADNOC NGL5 (Ruwais Train 5)</div><div class="card-desc">Natural gas liquids fractionation Train 5. FEED-to-EPC awarded to Tecnimont Mar 2026.</div><div class="card-footer"><span>📍 Ruwais, UAE</span><span>💰 Multi-billion $</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Sh</div><div class="card-meta"><h3>Shell-led</h3><span class="status-badge status-design">Pre-FID</span></div></div><div class="card-title">LNG Canada Phase 2</div><div class="card-desc">Phase 1 commissioned Jun 2025. Phase 2 FID target end-2026.</div><div class="card-footer"><span>📍 Kitimat, BC, Canada</span><span>💰 Multi-billion C$</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">Ta</div><div class="card-meta"><h3>TAZIZ</h3><span class="status-badge status-building">Under Construction</span></div></div><div class="card-title">Taziz Chemical Plants Complex</div><div class="card-desc">Salt and specialty chemicals complex. EPC awarded to CC7 Nov 2025.</div><div class="card-footer"><span>📍 Ruwais, UAE</span><span>💰 ~$1.99B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">BHP</div><div class="card-meta"><h3>BHP</h3><span class="status-badge status-design">Pre-FID / Study</span></div></div><div class="card-title">Spence Concentrator Upgrade (SCUR)</div><div class="card-desc">BHP copper concentrator expansion. EIA submitted Q1 2025. FID target CY27.</div><div class="card-footer"><span>📍 Antofagasta, Chile</span><span>💰 $0.4-0.6B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">OK</div><div class="card-meta"><h3>EGA/Century</h3><span class="status-badge status-design">Pre-Construction</span></div></div><div class="card-title">Oklahoma Aluminum (Inola Smelter)</div><div class="card-desc">Greenfield primary aluminum smelter. EGA (60%) / Century Aluminum (40%) JV.</div><div class="card-footer"><span>📍 Inola, Oklahoma, USA</span><span>💰 ~$3B</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">We</div><div class="card-meta"><h3>RWE</h3><span class="status-badge status-design">Permitting</span></div></div><div class="card-title">Weisweiler CCGT Power Plant</div><div class="card-desc">Hydrogen-ready gas combined cycle. Tecnimont + Ansaldo Energia consortium.</div><div class="card-footer"><span>📍 Weisweiler, Germany</span><span>💰 ~€1B+</span></div></div>
-      <div class="card"><div class="card-header"><div class="card-company">GL</div><div class="card-meta"><h3>Kineticor</h3><span class="status-badge status-design">Pre-Construction</span></div></div><div class="card-title">Greenlight Electricity Centre</div><div class="card-desc">907MW gas CCGT for data center power. AESO allocation approved. FID target H1 2026.</div><div class="card-footer"><span>📍 Alberta, Canada</span><span>💰 ~$5-6B</span></div></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Qa</div>
+          <div class="card-meta">
+            <h3>QatarEnergy</h3>
+            <span class="status-badge status-building" data-zh="2026 年 5 月 · 施工中">May 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="QatarEnergy 蓝氨与尿素生产设施">QatarEnergy Blue Ammonia &amp; Urea Facility</div>
+        <div class="card-desc" data-zh="该大型合成氨及尿素扩建项目当时正进行 EPC 招标，多家国际联合体参与竞标。">Several international consortia were bidding for the EPC contract on this large ammonia and urea expansion.</div>
+        <div class="card-footer"><span data-zh="卡塔尔梅赛伊德">Mesaieed, Qatar</span><span data-zh="约 100 亿美元">~$10B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Qa</div>
+          <div class="card-meta">
+            <h3>QatarEnergy</h3>
+            <span class="status-badge status-building" data-zh="2026 年 5 月 · 施工中">May 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title">North Field West (NFW) LNG</div>
+        <div class="card-desc" data-zh="Technip Energies、CCC 和 GAC 组成的联合体于 2026 年 2 月签署 EPC 合同，建设两条年产能各为 800 万吨的 LNG 生产线。">Technip Energies, CCC and GAC signed the EPC contract in February 2026 for two LNG trains, each with a planned capacity of 8 million tonnes per year.</div>
+        <div class="card-footer"><span data-zh="卡塔尔拉斯拉凡">Ras Laffan, Qatar</span><span data-zh="约 80 亿美元以上">~$8B+</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">CM</div>
+          <div class="card-meta">
+            <h3>Commonwealth LNG</h3>
+            <span class="status-badge status-building" data-zh="2026 年 5 月 · 施工中">May 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title">Commonwealth LNG</div>
+        <div class="card-desc" data-zh="项目于 2026 年 5 月收到全面开工通知。终端设计包括 6 条生产线，合计年产能为 930 万吨。">The project received full notice to proceed in May 2026. The terminal design included six trains with a total capacity of 9.3 million tonnes per year.</div>
+        <div class="card-footer"><span data-zh="美国路易斯安那州">Louisiana, USA</span><span data-zh="约 100 亿美元以上">~$10B+</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Wo</div>
+          <div class="card-meta">
+            <h3>Woodside</h3>
+            <span class="status-badge status-building" data-zh="2026 年 5 月 · 基础施工">May 2026 · Foundation Phase</span>
+          </div>
+        </div>
+        <div class="card-title">Louisiana LNG (Driftwood)</div>
+        <div class="card-desc" data-zh="该出口终端年产能为 2,760 万吨，2025 年 4 月作出最终投资决定，交钥匙工程由 Bechtel 承担。">The 27.6 million tonne per year terminal reached a final investment decision in April 2025. Bechtel was the turnkey contractor.</div>
+        <div class="card-footer"><span data-zh="美国路易斯安那州">Louisiana, USA</span><span data-zh="约 75 亿美元">~$7.5B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">PA</div>
+          <div class="card-meta">
+            <h3>Sempra</h3>
+            <span class="status-badge status-building" data-zh="2026 年 5 月 · 施工中">May 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="Port Arthur LNG 二期">Port Arthur LNG Phase 2</div>
+        <div class="card-desc" data-zh="3 号和 4 号生产线扩建项目于 2025 年 9 月作出最终投资决定，交钥匙工程由 Bechtel 承担。">The expansion of trains 3 and 4 reached a final investment decision in September 2025. Bechtel was the turnkey contractor.</div>
+        <div class="card-footer"><span data-zh="美国得克萨斯州">Texas, USA</span><span data-zh="40 亿美元">$4B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">AD</div>
+          <div class="card-meta">
+            <h3>Adnoc Gas</h3>
+            <span class="status-badge status-design" data-zh="2026 年 5 月 · 最终投资决定前">May 2026 · Pre-FID</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="ADNOC NGL5（鲁韦斯 5 号生产线）">ADNOC NGL5 (Ruwais Train 5)</div>
+        <div class="card-desc" data-zh="Tecnimont 于 2026 年 3 月获得 5 号天然气凝液分馏生产线从前端工程设计到 EPC 总承包的合同。">Tecnimont won the FEED-to-EPC contract for the fifth natural gas liquids fractionation train in March 2026.</div>
+        <div class="card-footer"><span data-zh="阿联酋鲁韦斯">Ruwais, UAE</span><span data-zh="数十亿美元">Multi-billion $</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Sh</div>
+          <div class="card-meta">
+            <h3 data-zh="Shell 牵头">Shell-led</h3>
+            <span class="status-badge status-design" data-zh="2026 年 5 月 · 最终投资决定前">May 2026 · Pre-FID</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="LNG Canada 二期">LNG Canada Phase 2</div>
+        <div class="card-desc" data-zh="一期于 2025 年 6 月投运。二期当时计划于 2026 年底作出最终投资决定。">Phase 1 entered service in June 2025. The target date for a final investment decision on Phase 2 was the end of 2026.</div>
+        <div class="card-footer"><span data-zh="加拿大不列颠哥伦比亚省基蒂马特">Kitimat, BC, Canada</span><span data-zh="数十亿加元">Multi-billion C$</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">Ta</div>
+          <div class="card-meta">
+            <h3>TAZIZ</h3>
+            <span class="status-badge status-building" data-zh="2026 年 5 月 · 施工中">May 2026 · Under Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="Taziz 化工联合装置">Taziz Chemical Plants Complex</div>
+        <div class="card-desc" data-zh="CC7 于 2025 年 11 月获得盐及特种化学品联合装置的 EPC 合同。">CC7 won the EPC contract for the salt and specialty chemicals complex in November 2025.</div>
+        <div class="card-footer"><span data-zh="阿联酋鲁韦斯">Ruwais, UAE</span><span data-zh="约 19.9 亿美元">~$1.99B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">BHP</div>
+          <div class="card-meta">
+            <h3>BHP</h3>
+            <span class="status-badge status-design" data-zh="2026 年 5 月 · 前期研究">May 2026 · Pre-FID / Study</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="Spence 选矿厂升级项目（SCUR）">Spence Concentrator Upgrade (SCUR)</div>
+        <div class="card-desc" data-zh="BHP 于 2025 年第一季度提交铜矿选矿厂扩建项目的环境影响评价报告，计划于 2027 年作出最终投资决定。">BHP submitted an environmental impact assessment for the copper concentrator expansion in the first quarter of 2025. The target year for a final investment decision was 2027.</div>
+        <div class="card-footer"><span data-zh="智利安托法加斯塔">Antofagasta, Chile</span><span data-zh="4 亿至 6 亿美元">$0.4-0.6B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">OK</div>
+          <div class="card-meta">
+            <h3>EGA/Century</h3>
+            <span class="status-badge status-design" data-zh="2026 年 5 月 · 施工准备">May 2026 · Pre-Construction</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="Oklahoma Aluminum（伊诺拉铝冶炼厂）">Oklahoma Aluminum (Inola Smelter)</div>
+        <div class="card-desc" data-zh="新建原铝冶炼厂项目由 EGA 与 Century Aluminum 合资，双方分别持股 60% 和 40%。">The proposed primary aluminum smelter was a joint venture between EGA (60%) and Century Aluminum (40%).</div>
+        <div class="card-footer"><span data-zh="美国俄克拉何马州伊诺拉">Inola, Oklahoma, USA</span><span data-zh="约 30 亿美元">~$3B</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">We</div>
+          <div class="card-meta">
+            <h3>RWE</h3>
+            <span class="status-badge status-design" data-zh="2026 年 5 月 · 许可审批中">May 2026 · Permitting</span>
+          </div>
+        </div>
+        <div class="card-title" data-zh="韦斯韦勒燃气联合循环电站">Weisweiler CCGT Power Plant</div>
+        <div class="card-desc" data-zh="该燃气联合循环电站预留氢能应用条件，Tecnimont 与 Ansaldo Energia 组成联合体参与项目。">The project involved a hydrogen-ready combined-cycle gas plant and a consortium of Tecnimont and Ansaldo Energia.</div>
+        <div class="card-footer"><span data-zh="德国韦斯韦勒">Weisweiler, Germany</span><span data-zh="约 10 亿欧元以上">~€1B+</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-company">GL</div>
+          <div class="card-meta">
+            <h3>Kineticor</h3>
+            <span class="status-badge status-design" data-zh="2026 年 5 月 · 施工准备">May 2026 · Pre-Construction</span>
+          </div>
+        </div>
+        <div class="card-title">Greenlight Electricity Centre</div>
+        <div class="card-desc" data-zh="这座 907 兆瓦燃气联合循环电站计划为数据中心供电。AESO 已批准配额，项目当时计划于 2026 年上半年作出最终投资决定。">The 907 MW combined-cycle gas plant was planned to serve data centers. AESO approved the allocation and the project targeted a final investment decision in the first half of 2026.</div>
+        <div class="card-footer"><span data-zh="加拿大艾伯塔省">Alberta, Canada</span><span>~$5–6B</span></div>
+      </div>
     </div>
   </div>
 </div>
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-left">© 2026 steelstructure.ai · Steel Structure Industry Intelligence Platform</div>
-    <div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div class="footer-left" data-i18n="footer_copyright">© 2026 steelstructure.ai · Steel Structure Industry Platform</div>
+    <div class="footer-links">
+      <a href="community.html" data-i18n="nav_community">Community</a>
+      <a href="about.html" data-i18n="footer_about">About</a>
+      <a href="contact.html" data-i18n="footer_contact">Contact</a>
+    </div>
   </div>
 </footer>
 
-<script src="js/i18n.js?v=20260907"></script>
-<script src="js/main.js?v=20260907"></script>
+<script src="js/i18n.js?v=20261216b"></script>
+<script src="js/main.js?v=20261216b"></script>
 </body>
 </html>

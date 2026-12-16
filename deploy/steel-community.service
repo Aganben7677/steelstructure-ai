@@ -1,0 +1,33 @@
+[Unit]
+Description=Steelstructure.ai moderated project discussions
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=steel-community
+StateDirectoryMode=0700
+Environment=STEEL_COMMUNITY_DIR=/var/lib/steel-community
+Environment=STEEL_COMMUNITY_PORT=18491
+Environment=STEEL_COMMUNITY_ORIGINS=https://steelstructure.ai,https://www.steelstructure.ai
+WorkingDirectory=/opt/steelstructure/current/community
+ExecStart=/usr/bin/python3 -B /opt/steelstructure/current/community/server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+UMask=0077
+MemoryMax=150M
+TasksMax=48
+CPUQuota=40%
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Steelstructure.ai local recovery copies
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/steelstructure/current/deploy/backup.sh
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups/steelstructure
+NoNewPrivileges=true
+UMask=0077
