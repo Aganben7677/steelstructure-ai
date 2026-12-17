@@ -9,7 +9,16 @@ const archive = require('../data/briefs/index.json');
 const preview = kind => latest.sections.filter(section => section.kind === kind)
   .flatMap(section => section.items).slice(0, 3);
 const steel = preview('steel');
-const epc = preview('epc');
+// Synthetic news only lives in the intercepted response. No public files are generated.
+const checkedAt = '2026-04-13T09:05:00+08:00';
+const news = ['award', 'strategy', 'partnership', 'capacity', 'operations', 'results'].map((category, i) => ({
+  id: 'test-' + i, date: '2026-04-0' + (7 - i), category,
+  company: i % 2 ? 'Example Contractor' : 'Example Engineering and Construction Group',
+  headline: 'Company update ' + i, summary: 'English announcement summary item-' + i,
+  translations: { zh: { headline: '企业动态 ' + i, summary: '双语动态内容' + i } },
+  url: 'https://example.org/updates/' + i
+}));
+const newsLink = item => 'epc.html#news-' + item.id;
 const items = latest.sections.flatMap(section => section.items);
 const older = archive.find(entry => entry.date < latest.date);
 const widths = [320, 390, 1024, 1440];
@@ -43,7 +52,7 @@ async function checkAnchor(page, item) {
     const { top, height } = target.getBoundingClientRect();
     const header = document.querySelector('nav').getBoundingClientRect();
     return height > 0 && top >= header.bottom - 2 && top < innerHeight;
-  }, item.signalId);
+  }, item.signalId || 'news-' + item.id);
 }
 
 async function checkHome(page, lang) {
@@ -54,24 +63,27 @@ async function checkHome(page, lang) {
   await cards.first().waitFor();
   await links.first().waitFor();
   assert.equal(await cards.count(), steel.length);
-  assert.equal(await links.count(), epc.length);
-  for (const selector of ['#home-brief-date', '#home-epc-date']) {
-    assert.equal(await page.locator(selector + ' time').getAttribute('datetime'), latest.date);
-  }
+  assert.equal(await links.count(), 3);
+  assert.equal(await page.locator('#home-brief-date time').getAttribute('datetime'), latest.date);
+  assert.equal(await page.locator('#home-epc-date time').getAttribute('datetime'), checkedAt);
   for (const item of steel) {
     const card = cards.filter({ has: page.locator(`a[href="${href('daily', item)}"]`) });
     assert.equal(await card.count(), 1, item.signalId);
     assert.ok(normalize(await card.innerText()).includes(normalize(localize(item, lang).headline)), item.signalId);
     assert.equal(await card.locator('time').getAttribute('datetime'), item.sources[0].date);
   }
-  for (const item of epc) {
-    assert.ok(await page.locator(`#home-epc-list a[href="${href('epc', item)}"]`).isVisible(), item.signalId);
+  for (const [i, item] of news.slice(0, 3).entries()) {
+    const link = links.nth(i);
+    assert.equal(await link.getAttribute('href'), newsLink(item));
+    assert.equal(await link.locator('time').getAttribute('datetime'), item.date);
+    assert.equal(await link.locator('strong').textContent(), localize(item, lang).headline);
   }
   await checkLayout(page);
 }
 
-async function checkRecords(page, lang, daily) {
-  const rows = page.locator(daily ? '.brief-item' : '#epc-feed .epc-record');
+async function checkRecords(page, lang) {
+  const rows = page.locator('.brief-item');
+  assert.equal(await page.locator('.brief-item a[href^="epc.html#"]').count(), 0);
   await rows.first().waitFor();
   const records = await rows.evaluateAll(elements => elements.map(el => ({
     id: el.id,
@@ -87,22 +99,16 @@ async function checkRecords(page, lang, daily) {
     const copy = localize(item, lang);
     const sources = item.sources.filter(source => record.urls.includes(new URL(source.url).href));
     assert.ok(sources.length, 'Missing original source for ' + item.signalId);
-    if (daily) {
-      for (const field of ['headline', 'progress', 'impact', 'followUp']) {
-        assert.ok(text.includes(normalize(copy[field])), item.signalId + ' missing ' + field);
-      }
-      assert.equal(sources.length, item.sources.length, 'Missing source for ' + item.signalId);
-      for (const { date } of sources) {
-        const formatted = new Date(date + 'T00:00:00').toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en', {
-          year: 'numeric', month: 'short', day: 'numeric'
-        });
-        assert.ok(record.dates.includes(date) || text.includes(date) || text.includes(normalize(formatted)),
-          item.signalId + ' missing source date ' + date);
-      }
-    } else {
-      assert.ok(record.urls.includes(new URL(href('daily', item), page.url()).href), item.signalId + ' missing details link');
-      assert.ok([copy.stage, copy.headline, copy.progress, copy.impact].some(value => value && text.includes(normalize(value))),
-        item.signalId + ' missing localized content');
+    for (const field of ['headline', 'progress', 'impact', 'followUp']) {
+      assert.ok(text.includes(normalize(copy[field])), item.signalId + ' missing ' + field);
+    }
+    assert.equal(sources.length, item.sources.length, 'Missing source for ' + item.signalId);
+    for (const { date } of sources) {
+      const formatted = new Date(date + 'T00:00:00').toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en', {
+        year: 'numeric', month: 'short', day: 'numeric'
+      });
+      assert.ok(record.dates.includes(date) || text.includes(date) || text.includes(normalize(formatted)),
+        item.signalId + ' missing source date ' + date);
     }
   }
   await checkLayout(page);
@@ -120,25 +126,58 @@ async function checkArchive(page, lang) {
   }
 }
 
-async function checkSearch(page, lang, item) {
+async function checkNews(page, lang, item) {
+  const rows = page.locator('#epc-feed .epc-record');
+  assert.equal(await rows.count(), news.length);
+  assert.equal(await page.locator('#public-announcements, #epc-history, .brief-item, #epc-feed a[href^="daily.html"]').count(), 0);
+  assert.equal(await page.locator('#epc-checked time').getAttribute('datetime'), checkedAt);
+  assert.ok(await page.locator('main a[href="epc-archive.html"]').isVisible());
+  for (const [i, record] of news.entries()) {
+    const row = rows.nth(i);
+    const copy = localize(record, lang);
+    assert.equal(await row.getAttribute('id'), 'news-' + record.id);
+    assert.equal(await row.locator('h2').textContent(), copy.headline);
+    assert.equal(await row.locator('p').textContent(), copy.summary);
+    assert.equal(await row.locator('time').getAttribute('datetime'), record.date);
+    assert.equal(await row.locator('a').getAttribute('href'), record.url);
+    assert.ok((await row.innerText()).includes(record.company));
+  }
+  await checkLayout(page);
   const search = page.locator('#epc-search');
-  const query = localize(item, lang === 'en' ? 'zh' : 'en').project;
+  const company = page.locator('#epc-company');
+  await company.selectOption(item.company);
+  assert.equal(await rows.count(), news.filter(record => record.company === item.company).length);
+  const query = localize(item, lang === 'en' ? 'zh' : 'en').summary;
   await search.fill(query);
-  await page.waitForFunction(({ id, total }) => {
-    const visible = [...document.querySelectorAll('#epc-feed .epc-record')].filter(el => el.getClientRects().length);
-    return visible.length < total && visible.some(el => el.id === id);
-  }, { id: item.signalId, total: items.length });
   await switchTo(page, lang === 'en' ? 'zh' : 'en');
+  assert.equal(await company.inputValue(), item.company);
   assert.equal(await search.inputValue(), query);
-  const visible = page.locator('#epc-feed .epc-record:visible');
-  assert.ok(await visible.count() < items.length);
-  assert.ok(await page.locator(`#epc-feed [id="${item.signalId}"]`).isVisible());
-  await search.fill('no-such-project-xyz');
-  assert.equal(await visible.count(), 0);
+  assert.equal(await rows.count(), 1);
+  assert.equal(await rows.first().getAttribute('id'), 'news-' + item.id);
+  await checkLayout(page);
+  await search.fill('no-such-contractor-xyz');
+  assert.equal(await rows.count(), 0);
   assert.ok(await page.locator('#epc-feed .library-notice').isVisible());
   await page.locator('#epc-clear').click();
   assert.equal(await search.inputValue(), '');
-  await visible.nth(items.length - 1).waitFor();
+  assert.equal(await company.inputValue(), '');
+  assert.equal(await rows.count(), news.length);
+}
+
+async function checkNewsFallback(page) {
+  for (const offline of [false, true]) {
+    const handler = route => offline ? route.abort() : route.fulfill({ json: { checkedAt, items: [] } });
+    await page.route('**/data/epc-news.json', handler);
+    for (const view of ['epc', 'index']) {
+      await page.goto('/' + view + '.html');
+      const feed = page.locator(view === 'epc' ? '#epc-feed' : '#home-epc-list');
+      await feed.getByText(offline ? /unavailable/i : /no contractor announcements/i).waitFor();
+      assert.equal(await feed.locator('a').count(), 0);
+      if (view === 'index') await page.locator('.home-daily-card').first().waitFor();
+      else assert.ok(await page.locator('.epc-toolbar').isHidden());
+    }
+    await page.unroute('**/data/epc-news.json', handler);
+  }
 }
 
 // Simulate the next release in this tab only, without writing a new issue to disk.
@@ -160,18 +199,11 @@ async function checkPermalinks(page) {
   await checkAnchor(page, item);
   await page.goto('/' + href('epc', item));
   await checkAnchor(page, item);
-  const picker = page.locator('#epc-issue');
-  assert.equal(await picker.inputValue(), latest.date);
-  await picker.selectOption(next.date);
-  await page.locator(`.epc-record[id^="${next.date}-"]`).first().waitFor();
-  assert.equal(new URL(page.url()).hash, '');
-  await page.goto('/' + href('epc', item));
-  await checkAnchor(page, item);
-  assert.equal(await picker.inputValue(), latest.date);
+  assert.equal(new URL(page.url()).pathname, '/daily.html');
 }
 
 (async () => {
-  assert.ok(steel.length && epc.length, 'Expected steel and EPC sections in the homepage issue');
+  assert.ok(steel.length, 'Expected a steel section in the homepage issue');
   assert.deepEqual(require('../data/briefs/' + latest.date + '.json'), latest);
   assert.equal(new Set(items.map(item => item.signalId)).size, items.length);
   assert.ok(older, 'The archive must contain an earlier issue');
@@ -182,26 +214,37 @@ async function checkPermalinks(page) {
     await once(server, 'listening');
     const baseURL = 'http://127.0.0.1:' + server.address().port;
     browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
-    const page = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ baseURL, locale: 'en-US', reducedMotion: 'reduce' });
     page.setDefaultTimeout(8000);
     const errors = [];
+    const unexpected = [];
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== baseURL) return route.abort();
+      if (url.pathname === '/data/epc-news.json') {
+        const unsafe = { ...news[0], id: 'unsafe', url: 'javascript:void(0)' };
+        return route.fulfill({ json: { checkedAt, items: [unsafe, ...news.slice().reverse()] } });
+      }
+      if (url.pathname.startsWith('/data/') && new URL(page.url()).pathname === '/epc.html' &&
+          !new URL(page.url()).hash.startsWith('#20')) unexpected.push(url.pathname);
+      return route.continue();
+    });
     page.on('pageerror', error => errors.push(error.message));
     for (const width of widths) {
       await page.setViewportSize({ width, height: width < 600 ? 760 : 900 });
       for (const lang of ['en', 'zh']) {
         console.log('Checking', latest.date, width, lang);
         await checkHome(page, lang);
-        const project = epc.at(-1);
-        await page.locator(`#home-epc-list a[href="${href('epc', project)}"]`).click();
+        const project = news[2];
+        await page.locator(`#home-epc-list a[href="${newsLink(project)}"]`).click();
         await checkAnchor(page, project);
-        await checkRecords(page, lang, false);
-        await checkSearch(page, lang, project);
+        await checkNews(page, lang, project);
         await page.goto('/index.html');
         await switchTo(page, lang);
         const signal = steel.at(-1);
         await page.locator(`.home-daily-card a[href="${href('daily', signal)}"]`).click();
         await checkAnchor(page, signal);
-        await checkRecords(page, lang, true);
+        await checkRecords(page, lang);
         await checkArchive(page, lang);
       }
     }
@@ -211,17 +254,19 @@ async function checkPermalinks(page) {
     const first = steel[0];
     await page.click('#search-btn');
     await page.fill('#search-input', first.translations.zh.project);
-    const result = page.locator(`#search-results a[href="${href('epc', first)}"]`);
+    const result = page.locator(`#search-results a[href="${href('daily', first)}"]`);
     assert.equal(await result.textContent(), first.project);
     await result.click();
     await checkAnchor(page, first);
-    await page.locator(`[id="${first.signalId}"] a[href="${href('daily', first)}"]`).click();
-    await checkAnchor(page, first);
-    await page.locator(`[id="${first.signalId}"] a[href="${href('epc', first)}"]`).click();
-    await checkAnchor(page, first);
+    await page.click('#search-btn');
+    await page.fill('#search-input', news[0].translations.zh.headline);
+    await page.locator('#search-results a[href="' + newsLink(news[0]) + '"]').click();
+    await checkAnchor(page, news[0]);
     await page.goto('/epc.html#commonwealth-lng');
-    await checkAnchor(page, { signalId: 'commonwealth-lng' });
+    await page.waitForURL('**/epc-archive.html');
+    await checkNewsFallback(page);
     await checkPermalinks(page);
+    assert.deepEqual(unexpected, []);
     assert.deepEqual(errors, []);
     console.log('PASS: bilingual home, EPC and brief views, original sources, anchors, search and archive.');
   } finally {

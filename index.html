@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="css/style.css?v=20261216"/>
 <link rel="stylesheet" href="css/brand-refresh.css?v=20261216"/>
 <link rel="stylesheet" href="css/logo-update.css?v=20261216"/>
-<link rel="stylesheet" href="css/sector-carousel.css?v=20261216"/>
+<link rel="stylesheet" href="css/sector-carousel.css?v=20261217a"/>
 </head>
 <body class="content-home">
 
@@ -99,7 +99,7 @@
   <div class="container">
       <a href="epc.html">
         <svg class="workflow-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 33h30M6 33V13l12-7v27m0-18 12-5v23M10 16h3m-3 5h3m-3 5h3m10-8h3m-3 5h3m-3 5h3M3 12l15-9 3 2"/></svg>
-        <div><h2 data-i18n="workflow_track">EPC projects</h2><p data-i18n="workflow_track_desc">Browse projects by contractor.</p></div>
+        <div><h2 data-i18n="workflow_track">EPC news</h2><p data-i18n="workflow_track_desc">Follow major contractors.</p></div>
         <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5m-13 0h13v13"/></svg>
       </a>
       <a href="supply-map.html">
@@ -151,24 +151,11 @@
 <section class="home-section home-epc" aria-labelledby="epc-heading">
   <div class="container">
     <div class="home-heading">
-      <h2 id="epc-heading" data-i18n="home_section_epc">EPC project updates</h2>
-      <a href="epc.html"><span data-i18n="home_view_all">All projects</span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <h2 id="epc-heading" data-i18n="home_section_epc">EPC contractor news</h2>
+      <a href="epc.html"><span data-i18n="home_view_all">All news</span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
-    <p class="home-brief-date" id="home-epc-date"><span data-i18n="home_epc_notice">July 2026 records</span></p>
-    <div class="epc-links" id="home-epc-list">
-        <a href="epc.html#commonwealth-lng">
-          <strong>Commonwealth LNG</strong><span>Technip Energies</span>
-          <span data-i18n="epc_louisiana">Louisiana, US</span><span data-i18n="epc_modules">Modular LNG trains</span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="epc.html#port-arthur-lng">
-          <strong>Port Arthur LNG</strong><span>Bechtel</span>
-          <span data-i18n="epc_texas">Texas, US</span><span data-i18n="epc_steel">Structural steel</span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-        <a href="epc.html#lng-canada">
-          <strong>LNG Canada</strong><span>Shell</span>
-          <span data-i18n="epc_bc">British Columbia, Canada</span><span data-i18n="epc_fabrication">Module fabrication</span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </a>
-    </div>
+    <p class="home-brief-date" id="home-epc-date"></p>
+    <div class="epc-links" id="home-epc-list" aria-live="polite"></div>
   </div>
 </section>
 </main>
@@ -184,9 +171,10 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=20261216b"></script>
-<script src="js/main.js?v=20261216b"></script>
-<script src="js/home-brief-preview.js?v=20261216b"></script>
+<script src="js/i18n.js?v=20261217a"></script>
+<script src="js/main.js?v=20261217a"></script>
+<script src="js/home-brief-preview.js?v=20261217a"></script>
+<script src="js/epc-briefs.js?v=20261217a"></script>
 <script src="js/sector-data.js?v=2"></script>
 <script src="js/sector-carousel.js?v=20261216"></script>
 </body>

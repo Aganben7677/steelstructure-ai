@@ -147,8 +147,9 @@
   .community-actions a { padding: 11px 4px; font-size: .87rem; }
 }
 .epc-links { margin-top: 24px; }
-.epc-links a { display: grid; grid-template-columns: 1.15fr .9fr 1.1fr 1fr auto; align-items: center; gap: 16px; color: inherit; text-decoration: none; padding-block: 21px; border-top: 1px solid var(--border); }
-.epc-links span { font-size: .94rem; color: var(--text-secondary); }
+.epc-links a { display: grid; grid-template-columns: 2.4fr 1fr .85fr auto auto; align-items: center; gap: 16px; color: inherit; text-decoration: none; padding-block: 21px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.epc-links :is(span, time, .library-notice) { font-size: .94rem; color: var(--text-secondary); }
+.epc-links time { font-variant-numeric: tabular-nums; }
 .epc-links svg { color: var(--accent); }
 .content-home footer { margin-top: 0; }
 
@@ -166,8 +167,9 @@
   .sector-brand { max-width: 83%; }
   .sector-caption { flex-direction: column; align-items: start; }
   .home-daily-grid { grid-template-columns: 1fr; }
-  .epc-links a { grid-template-columns: 1fr 1fr auto; gap: 4px 10px; }
-  .epc-links svg { grid-column: 3; grid-row: 1 / 3; }
+  .epc-links a { grid-template-columns: 1.2fr 1fr auto auto; gap: 6px 12px; }
+  .epc-links strong { grid-column: 1 / 4; }
+  .epc-links svg { grid-column: 4; grid-row: 1 / 3; }
 }
 @media (max-width: 768px) {
   .sector-stage { min-height: clamp(410px, 58svh, 504px); padding-block: 48px 123px; }
@@ -197,6 +199,7 @@
   .home-workflows p { font-size: .82rem; margin-top: 4px; }
   .home-section { padding-block: 32px; }
   .epc-links a { grid-template-columns: 1fr auto; }
+  .epc-links strong { grid-column: 1; }
   .epc-links svg { grid-column: 2; grid-row: 1 / 5; }
 }
 @media (max-width: 380px) {

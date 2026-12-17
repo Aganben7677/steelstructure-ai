@@ -45,7 +45,7 @@ def write(file, data):
     file.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf8')
     file.chmod(0o644)
 
-def announcements(db, config, result, links, ids):
+def announcements(db, config, result, links, ids, epc):
     origins = {s['name']: (urlsplit(s['url']).netloc, s.get('prefix', '/')) for s in config['sources']}
     for r in read(STATE/'inbox.json'):
         title = ' '.join(r['title'].split())
@@ -70,15 +70,22 @@ def announcements(db, config, result, links, ids):
                    (item['url'], item['date'], json.dumps(item, ensure_ascii=False)))
     items, seen = [], set()
     first = (TODAY - dt.timedelta(days=config['days']-1)).isoformat()
+    corporate = {r['url'].split('?')[0].rstrip('/') for r in epc}
     for (raw,) in db.execute('SELECT item FROM announcements WHERE day BETWEEN ? AND ? ORDER BY day DESC,url', (first, TODAY.isoformat())):
         item = json.loads(raw)
         if item['name'] not in origins: continue
+        if item['url'].split('?')[0].rstrip('/') in corporate: continue
+        # Company and contract updates belong to the separate EPC desk.
+        # Keep linked follow-ups and specific structural milestones in the daily feed.
+        if not item.get('projectId') and not re.search(
+                r'\b(steel|fabricat\w*|monopiles?|jackets?|modules?|erection|topping out|girders?|beams?)\b',item['title'],re.I):
+            continue
         label = re.sub(r'\W+', ' ', item['title']).casefold()
         if label in seen: continue
         seen.add(label)
         items.append(item)
         if len(items) == 30: break
-    return dict(checkedAt=NOW.isoformat(timespec='seconds'), totalSources=len(origins),
+    return dict(checkedAt=result.get('checkedAt', NOW.isoformat(timespec='seconds')), totalSources=len(origins),
                 sourcesChecked=result['sourcesChecked'], items=items)
 
 def export(result):
@@ -126,7 +133,9 @@ def export(result):
         write(build/'intelligence/projects-index.json',dict(projects=public_projects))
         write(build/'intelligence/daily-signal-log.json',dict(signals=public_signals))
         write(build/'map-locations.json',read(data/'map-locations.json'))
-        feed = announcements(db, config, result, links, ids)
+        epc = read(data/'epc-news.json') if (data/'epc-news.json').exists() else dict(checkedAt=None,items=[])
+        write(build/'epc-news.json', epc)
+        feed = announcements(db, config, result, links, ids, epc['items'])
         if feed['sourcesChecked'] < 1: raise ValueError('All sources unavailable')
         write(build/'announcements.json',feed)
         db.execute('INSERT INTO runs VALUES(?,?,?,?)',(TAG, result['mode'],feed['sourcesChecked'],len(feed['items'])))
@@ -147,12 +156,20 @@ def export(result):
 
 if __name__ == '__main__':
     with (STATE/'refresh.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        cmd = [os.environ.get('STEEL_NODE','/opt/steelstructure/node/node'), str(ROOT/'automation/run.cjs'), *sys.argv[1:]]
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        # The two website timers collect only. An isolated editor owns both writing and verification.
+        if sys.argv[1:] not in (['--mode','brief'],['--mode','collect']):
+            raise SystemExit('Expected a collection timer')
+        cmd = [os.environ.get('STEEL_NODE','/opt/steelstructure/node/node'), str(ROOT/'automation/run.cjs'), '--mode','collect']
         reply = subprocess.run(cmd, capture_output=True,text=True,timeout=780)
         if reply.returncode:
             print(reply.stderr[:500], file=sys.stderr)
             raise SystemExit(reply.returncode)
         report = json.loads(reply.stdout)
         if not report.get('ok'): raise RuntimeError('Collector failed')
+        report['mode'] = sys.argv[-1]
+        report['checkedAt'] = NOW.isoformat(timespec='seconds')
+        pending = STATE/'collection.tmp'
+        pending.write_text(json.dumps(report),encoding='utf8')
+        pending.replace(STATE/'collection.json')
         export(report)

@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "id": "bechtel-intel-fab-62",
+      "date": "2026-12-16",
+      "company": "Bechtel",
+      "category": "award",
+      "headline": "Bechtel takes on completion of Intel’s Fab 62 in Arizona",
+      "summary": "Intel chose Bechtel as EPC partner for Fab 62 in Chandler, extending their collaboration beyond Ohio One. The building shell is complete, and Bechtel’s scope includes mechanical, electrical and piping work.",
+      "url": "https://www.bechtel.com/press-releases/bechtel-to-complete-intels-arizona-chipmaking-facility/",
+      "translations": {
+        "zh": {
+          "headline": "英特尔选定 Bechtel 承担亚利桑那州 Fab 62 后续工程",
+          "summary": "继俄亥俄州 Ohio One 项目后，英特尔再次选择 Bechtel 作为 EPC 合作方，负责钱德勒市 Fab 62 晶圆厂的后续工程。厂房外壳已建成，Bechtel 将承担机械、电气和管道等工程。"
+        }
+      }
+    },
+    {
+      "id": "maire-nextchem-edison-biomethanol",
+      "date": "2026-12-16",
+      "company": "MAIRE",
+      "category": "partnership",
+      "headline": "MAIRE’s Nextchem to integrate processes at Edison’s Italian biomethanol plant",
+      "summary": "Nextchem has started preliminary engineering for a plant that Edison is developing with MAIRE and SGH2x Europa in northeastern Italy. Nextchem will supply its methanol synthesis technology and integrate processes across the plant, including syngas treatment.",
+      "url": "https://www.groupmaire.com/en/newsroom/press-releases/detail/nextchem-maire-announces-that-italys-first-biomethanol-plant-will-be-based-on-its-proprietary-nx-biomethanol-technology/",
+      "translations": {
+        "zh": {
+          "headline": "MAIRE 旗下 Nextchem 将负责意大利生物甲醇厂工艺集成",
+          "summary": "Edison 联合 MAIRE 和 SGH2x Europa 在意大利东北部开发生物甲醇项目，Nextchem 已启动前期工程设计。该公司将提供自有甲醇合成技术，并负责包括合成气处理在内的全厂工艺集成。"
+        }
+      }
+    },
+    {
+      "id": "kbr-trinzic-board-approval",
+      "date": "2026-12-16",
+      "company": "KBR",
+      "category": "strategy",
+      "headline": "KBR board approves plan to spin off Trinzic",
+      "summary": "KBR plans to separate its Mission Technology Solutions business into an independently listed company called Trinzic. Subject to the remaining conditions, KBR expects to distribute 80.1% of Trinzic shares to its shareholders on January 4, 2027.",
+      "url": "https://www.kbr.com/en/insights-news/press-release/kbr-board-directors-approves-spin-trinzic",
+      "translations": {
+        "zh": {
+          "headline": "KBR 董事会批准 Trinzic 分拆方案",
+          "summary": "KBR 计划将旗下 Mission Technology Solutions 业务分拆为独立上市公司 Trinzic。若相关条件满足，KBR 预计于 2027 年 1 月 4 日向股东分派 Trinzic 的 80.1% 股份。"
+        }
+      }
+    },
+    {
+      "headline": "Hyundai E&C signs additional engineering contract for Kozloduy nuclear units",
+      "summary": "Hyundai E&C signed an additional engineering services contract for Bulgaria’s Kozloduy Units 7 and 8. Its consortium with Westinghouse plans to develop the execution plan and support negotiations for the main EPC contract, which has yet to be signed.",
+      "translations": {
+        "zh": {
+          "headline": "现代建设签署保加利亚科兹洛杜伊核电站追加工程服务合同",
+          "summary": "现代建设（Hyundai E&C）与西屋电气组成的联合体将为 7 号和 8 号机组完善项目执行方案，并协助开展 EPC 主合同谈判。此次签署的是追加工程服务合同，EPC 主合同尚未签署。"
+        }
+      },
+      "id": "hyundai-ec-kozloduy-esc-plus",
+      "company": "Hyundai E&C",
+      "category": "award",
+      "date": "2026-12-14",
+      "url": "https://newsroom.hdec.kr/EN/newsroom/news_view.aspx?NewsListType=news_list&NewsSeq=1635&NewsType=LATEST"
+    },
+    {
+      "headline": "Skanska secures £96 million for continued Lower Thames Crossing work",
+      "summary": "Skanska secured £96 million in additional revenue for the Kent Roads section of the Lower Thames Crossing. The award covers continued design and enabling work and the start of main works packages.",
+      "translations": {
+        "zh": {
+          "headline": "Skanska 获英国下泰晤士河通道项目 9,600 万英镑追加订单",
+          "summary": "新增工作涉及肯特郡道路段的后续设计、前期准备及主体工程启动。Skanska 表示，这笔订单将计入其欧洲业务 2026 年第四季度新签订单额。"
+        }
+      },
+      "id": "skanska-lower-thames-crossing-kent-roads-revenue",
+      "company": "Skanska",
+      "category": "award",
+      "date": "2026-12-14",
+      "url": "https://edit.skanska.com/en/group/media/press-releases/2026/skanska-secures-gbp-96m-about-sek-1.2-billion-to-continue-work-on-major-new-highway-in-south-east-england-uk/contentassets/press-release-20261214-uk-ltc-award.pdf"
+    },
+    {
+      "id": "vinci-construction-ohla-zs-agreement",
+      "date": "2026-12-10",
+      "company": "VINCI",
+      "category": "strategy",
+      "headline": "VINCI Construction agrees to buy Czech contractor OHLA ŽS",
+      "summary": "The proposed acquisition would expand VINCI Construction’s railway, civil engineering and water infrastructure business in Czechia and Slovakia. VINCI expects the deal to close in 2027, subject to regulatory approval.",
+      "url": "https://www.vinci.com/en/newsroom/press-releases/vinci-strengthens-its-position-leading-infrastructure-player-czech-republic",
+      "translations": {
+        "zh": {
+          "headline": "VINCI Construction 签约拟收购捷克承包商 OHLA ŽS",
+          "summary": "此次收购有望扩大 VINCI Construction 在捷克和斯洛伐克的铁路、土木和水利工程业务。交易尚待监管机构批准，VINCI 预计于 2027 年完成交割。"
+        }
+      }
+    },
+    {
+      "id": "hochtief-acs-rwth-aachen-partnership",
+      "date": "2026-12-10",
+      "company": "HOCHTIEF",
+      "category": "partnership",
+      "headline": "HOCHTIEF and ACS partner with RWTH Aachen on engineering training and research",
+      "summary": "HOCHTIEF and ACS will work with university researchers on problems from infrastructure projects, with the aim of testing solutions in the field. RWTH Aachen faculty will also train staff at the two companies through ACS University.",
+      "url": "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-acs-and-rwth-aachen-launch-education-and-innovation-partnership",
+      "translations": {
+        "zh": {
+          "headline": "HOCHTIEF 和 ACS 携手亚琛工业大学开展工程培训与应用研究",
+          "summary": "HOCHTIEF 和 ACS 将与科研团队共同研究基础设施工程难题，计划在实际项目中验证解决方案。亚琛工业大学教师还将通过 ACS University 参与两家公司的员工培训。"
+        }
+      }
+    }
+  ],
+  "checkedAt": "2026-12-17T10:16:17+08:00"
+}

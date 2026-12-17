@@ -2,7 +2,7 @@
 Description=Steelstructure.ai collect at 18:00 Asia/Shanghai
 [Timer]
 OnCalendar=*-*-* 18:00:00 Asia/Shanghai
-Unit=steelstructure@collect.service
+Unit=steel-editor@evening.service
 Persistent=true
 AccuracySec=30s
 [Install]

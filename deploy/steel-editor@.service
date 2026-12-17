@@ -1,0 +1,47 @@
+[Unit]
+Description=Steelstructure.ai private Codex research and independent review (%i)
+Wants=network-online.target
+After=network-online.target steelstructure@brief.service steelstructure@collect.service
+OnSuccess=steel-publish@%i.service
+StartLimitIntervalSec=3600
+StartLimitBurst=2
+
+[Service]
+Type=oneshot
+User=steelmail
+Group=steelbrief
+RuntimeDirectory=steel-editor
+RuntimeDirectoryMode=0700
+StateDirectory=steel-editor
+StateDirectoryMode=0750
+LoadCredential=registry:/etc/steelstructure/epc-watch.json
+LoadCredential=leads:/var/lib/steelstructure/state/inbox.json
+Environment=HOME=/run/steel-editor
+Environment=CODEX_HOME=/run/steel-editor/auth
+Environment=TZ=Asia/Shanghai
+WorkingDirectory=/run/steel-editor
+TemporaryFileSystem=/opt:ro
+BindReadOnlyPaths=/opt/steelstructure/codex:/run/steel-editor/client
+BindReadOnlyPaths=/opt/steelstructure/current/automation:/run/steel-editor/work
+BindPaths=/opt/steel-mail/codex-home:/run/steel-editor/auth
+InaccessiblePaths=-/var/lib/steel-community -/var/lib/steelstructure -/var/lib/steel-mail -/var/lib/steel-expense
+ExecStart=/usr/bin/python3 -B /run/steel-editor/work/editor.py %i
+UMask=0027
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+MemoryHigh=400M
+MemoryMax=512M
+CPUQuota=65%
+Nice=12
+TimeoutStartSec=32min
+Restart=on-failure
+RestartSec=5min

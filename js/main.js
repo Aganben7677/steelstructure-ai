@@ -1,11 +1,11 @@
-// The homepage, project list and global search share a single request per issue.
+// The homepage, map, EPC news and global search share one request per feed.
 const projectBriefs = (() => {
   const cache = new Map();
-  function load(file = 'latest') {
+  function loadJson(file) {
     if (!cache.has(file)) {
-      const request = fetch('data/briefs/' + file + '.json', { cache: 'no-cache' })
+      const request = fetch(file, { cache: 'no-cache' })
         .then(response => {
-          if (!response.ok) throw new Error('Brief unavailable');
+          if (!response.ok) throw new Error('Feed unavailable');
           return response.json();
         })
         .catch(error => { cache.delete(file); throw error; });
@@ -13,6 +13,8 @@ const projectBriefs = (() => {
     }
     return cache.get(file);
   }
+  const load = (file = 'latest') => loadJson('data/briefs/' + file + '.json');
+  const loadNews = () => loadJson('data/epc-news.json');
   function records(issue) {
     return issue.sections.flatMap(section => section.items || []).filter(item => item.signalId && item.stage).map(item => {
       const names = ['owners', 'epcs'].flatMap(key =>
@@ -23,7 +25,7 @@ const projectBriefs = (() => {
       return { item, keywords };
     });
   }
-  return { load, records };
+  return { load, loadNews, records };
 })();
 
 // Header controls are shared by every non-redirect page.
@@ -77,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pages = [
     ['nav_home', 'index.html', 'steelstructure.ai'],
     ['nav_daily', 'daily.html', 'industry brief news 行业 简报 新闻'],
-    ['nav_epc', 'epc.html', 'contractors 总包商 承包商'],
+    ['nav_epc', 'epc.html', 'epc contractors company news 总包商 承包商 企业动态'],
     ['nav_projects', 'hot-projects-map.html', 'projects opportunity 项目 地图'],
     ['nav_supply', 'supply-map.html', 'supplier steel mill fabricator port 供应商 钢厂 加工厂 港口'],
     ['nav_community', 'community.html', 'marketplace community forum question answer services request 交流 提问 技术问答 发布需求 服务 找资源 论坛 社区 合作'],
@@ -102,11 +104,6 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   const destinations = pages.map(([key, url, words]) => [url, i18n.en[key], i18n.zh[key], words]);
   for (const [id, en, zh, keywords] of topics) destinations.push(['knowledge.html#' + id, en, zh, keywords]);
-  destinations.push(
-    ['epc.html#commonwealth-lng', 'Commonwealth LNG', 'Commonwealth LNG', 'Technip Energies'],
-    ['epc.html#port-arthur-lng', 'Port Arthur LNG', '亚瑟港 LNG', 'Bechtel'],
-    ['epc.html#lng-canada', 'LNG Canada', '加拿大 LNG', 'Shell']
-  );
 
   function renderSearch() {
     results.replaceChildren();
@@ -129,22 +126,35 @@ document.addEventListener('DOMContentLoaded', () => {
     results.scrollTop = 0;
   }
 
-  let loadingProjects = false;
+  // Load each feed independently so one outage does not hide the other results.
+  const searchFeeds = [
+    async () => projectBriefs.records(await projectBriefs.load()).map(({ item, keywords }) => [
+      'daily.html#' + encodeURIComponent(item.signalId), item.project,
+      item.translations?.zh?.project || item.project, keywords
+    ]),
+    async () => (await projectBriefs.loadNews()).items
+      .filter(item => item?.id && item.headline && /^https:\/\//i.test(item.url) && /^[a-z0-9_-]+$/i.test(item.id))
+      .map(item => [
+        'epc.html#news-' + encodeURIComponent(item.id), item.headline,
+        item.translations?.zh?.headline || item.headline,
+        [item.company, item.summary, item.translations?.zh?.summary, item.date, item.category].join(' ')
+      ])
+  ];
+  const requested = new Set();
   function showSearch() {
     setMenu(false);
     input.value = '';
     renderSearch();
     dialog.showModal();
     input.focus();
-    if (loadingProjects) return;
-    loadingProjects = true;
-    projectBriefs.load().then(issue => {
-      for (const { item, keywords } of projectBriefs.records(issue)) {
-        destinations.push(['epc.html#' + encodeURIComponent(item.signalId), item.project,
-          item.translations?.zh?.project || item.project, keywords]);
-      }
-      if (dialog.open && input.value && document.activeElement === input) renderSearch();
-    }).catch(() => { loadingProjects = false; });
+    for (const load of searchFeeds) {
+      if (requested.has(load)) continue;
+      requested.add(load);
+      load().then(entries => {
+        destinations.push(...entries);
+        if (dialog.open && input.value && document.activeElement === input) renderSearch();
+      }).catch(() => requested.delete(load));
+    }
   }
   openSearch.addEventListener('click', showSearch);
   document.getElementById('search-close').addEventListener('click', () => dialog.close());

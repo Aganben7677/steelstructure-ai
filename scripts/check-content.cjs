@@ -49,7 +49,7 @@ const server = http.createServer((req, res) => {
           for (const link of links) {
             if (/^(https?:|data:|mailto:|#|javascript:)/.test(link)) continue;
             const target = link.split(/[?#]/)[0];
-            assert.ok(fs.existsSync(path.resolve(root, target)), `${file}: missing ${link}`);
+            assert.ok(fs.existsSync(path.resolve(root, target.replace(/^\//, ''))), `${file}: missing ${link}`);
           }
         }
         if (width === 390 || width === 1440) await page.screenshot({ path: path.join(screenshots, `${file}-${width}.png`), fullPage: file !== 'daily.html', animations: 'disabled' });
@@ -96,9 +96,11 @@ const server = http.createServer((req, res) => {
     await page.locator('#lang-toggle').click();
     assert.ok((await page.locator('.brief-hero h2').innerText()).includes('2026-06-03'));
     await page.route('**/data/briefs/latest.json', route => route.abort());
+    await page.route('**/data/epc-news.json', route => route.fulfill({ json: { checkedAt: '2026-01-14T10:30:00Z', items: [] } }));
     await page.goto(`${base}/index.html`);
     assert.equal(await page.locator('#home-brief-date time').count(), 0);
-    assert.match(await page.locator('#home-epc-date').innerText(), /2026/);
+    assert.equal(await page.locator('#home-epc-date time').getAttribute('datetime'), '2026-01-14T10:30:00Z');
+    assert.equal(await page.locator('#home-epc-list a').count(), 0);
     assert.equal(await page.locator('#home-brief-preview a').getAttribute('href'), 'daily.html');
     assert.deepEqual(errors, []);
     console.log('PASS: 32 bilingual viewport checks; links, topic search, deep links, language/menu/search/theme, 3 CSV downloads, brief archive selection and offline fallback.');

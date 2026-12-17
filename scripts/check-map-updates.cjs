@@ -37,7 +37,7 @@ async function checkViews(page) {
         assert.equal(await card.locator('h4').textContent(), copy.project);
         assert.ok((await card.innerText()).includes(copy.stage));
         assert.equal(await card.locator('a[href="daily.html#' + item.signalId + '"]').count(), 1);
-        assert.equal(await card.locator('a[href="epc.html#' + item.signalId + '"]').count(), 1);
+        assert.equal(await card.locator('a[href="epc.html#' + item.signalId + '"]').count(), 0);
         assert.deepEqual(await card.locator('.update-sources > a').evaluateAll(links => links.map(a => [a.href, a.querySelector('time').dateTime])),
           item.sources.map(source => [new URL(source.url).href, source.date]));
         const point = locations[id];

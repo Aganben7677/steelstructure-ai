@@ -1,8 +1,6 @@
 (function () {
   const grid = document.getElementById('home-brief-preview');
   const date = document.getElementById('home-brief-date');
-  const projects = document.getElementById('home-epc-list');
-  const projectDate = document.getElementById('home-epc-date');
   if (!grid || !date) return;
   let brief;
   function showDate(container) {
@@ -13,24 +11,6 @@
     if (Date.now() - Date.parse(brief.date + 'T00:00:00Z') > 7 * 86400000) {
       container.append(' · ' + t('home_stale_note'));
     }
-  }
-  function showProjects(items) {
-    if (!projects || !projectDate || !items.length) return;
-    const arrow = document.querySelector('.home-epc .home-heading svg');
-    const links = items.slice(0, 3).map(item => {
-      const copy = { ...item, ...item.translations?.[currentLang] };
-      const link = document.createElement('a');
-      link.href = 'epc.html#' + encodeURIComponent(item.signalId);
-      for (const key of ['project', 'company', 'country', 'stage']) {
-        const field = document.createElement(key === 'project' ? 'strong' : 'span');
-        field.textContent = copy[key];
-        link.append(field);
-      }
-      if (arrow) link.append(arrow.cloneNode(true));
-      return link;
-    });
-    projects.replaceChildren(...links);
-    showDate(projectDate);
   }
   function render() {
     if (!brief) return;
@@ -72,7 +52,6 @@
     });
     grid.replaceChildren(fragment);
     showDate(date);
-    showProjects(brief.sections.filter(section => section.kind === 'epc').flatMap(section => section.items || []));
   }
   window.addEventListener('site-language-change', render);
   projectBriefs.load()

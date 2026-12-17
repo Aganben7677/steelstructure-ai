@@ -1,0 +1,31 @@
+[Unit]
+Description=Validate and export Steelstructure.ai editorial results (%i)
+After=steel-editor@%i.service
+StartLimitIntervalSec=1800
+StartLimitBurst=2
+
+[Service]
+Type=oneshot
+User=steelbrief
+Group=steelbrief
+WorkingDirectory=/opt/steelstructure/current
+Environment=STEEL_STATE_DIR=/var/lib/steelstructure/state
+Environment=STEEL_SITE_DIR=/var/lib/steelstructure/site
+Environment=STEEL_EXPORT_DIR=/srv/steelstructure/feeds
+Environment=TZ=Asia/Shanghai
+LoadCredential=registry:/etc/steelstructure/epc-watch.json
+ExecStart=/usr/bin/python3 -B /opt/steelstructure/current/deploy/publish.py %i
+TimeoutStartSec=6min
+Restart=on-failure
+RestartSec=2min
+UMask=0077
+PrivateNetwork=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/steelstructure /srv/steelstructure/feeds
+CapabilityBoundingSet=
+CPUQuota=55%
+MemoryMax=270M

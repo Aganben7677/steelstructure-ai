@@ -7,7 +7,7 @@
 .brief-hero > span, .brief-date, .brief-meta { color: var(--text-secondary); font-size: .85rem; }
 .brief-section { display: grid; grid-template-columns: 20% minmax(0, 1fr); gap: 36px; margin-top: 36px; border-top: 2px solid var(--text-primary); }
 .brief-section > h2 { position: sticky; top: calc(var(--nav-height) + 12px); padding-top: 24px; line-height: 1.4; align-self: start; }
-.brief-item, .epc-record, #epc-history .card { scroll-margin-top: calc(var(--nav-height) + 12px); overflow-wrap: anywhere; }
+.brief-item, .epc-record { scroll-margin-top: calc(var(--nav-height) + 12px); overflow-wrap: anywhere; }
 .brief-item { padding: 24px 0 30px; }
 .brief-item + .brief-item { border-top: 1px solid var(--border); }
 .brief-item h3 { font-size: clamp(1.1rem, 1.55vw, 1.32rem); margin: 5px 0 6px; line-height: 1.45; }
@@ -96,6 +96,7 @@
 .resource-links p { color: var(--text-secondary); }
 .library-notice { padding: 20px 0; color: var(--text-secondary); font-size: 0.9rem; max-width: 920px; }
 .record-stage, .brief-date { color: var(--accent); font-weight: 600; font-size: .9rem; }
+.epc-checked:not(:empty) { margin: -10px 0 20px; font-size: .89rem; color: var(--text-secondary); }
 .epc-toolbar[hidden] { display: none; }
 .epc-toolbar { gap: 12px; }
 .epc-toolbar label { font-size: .95rem; }
@@ -104,25 +105,21 @@
   padding: 8px 12px; background: var(--bg-primary); color: inherit; cursor: pointer; font: inherit;
 }
 .epc-toolbar button { color: var(--accent); font-weight: 600; }
-.epc-toolbar select:disabled { appearance: none; opacity: 1; padding: 0; border: 0; min-height: 0; cursor: default; -webkit-text-fill-color: currentColor; }
+.epc-toolbar select { min-width: 0; max-width: min(100%, 17rem); text-overflow: ellipsis; }
 .epc-toolbar button:hover { border-color: var(--accent); }
 .epc-filter { display: flex; align-items: center; flex: 1 1 370px; gap: 12px; margin-left: 12px; }
 .epc-filter input { flex: 1; font-size: 1rem; font-weight: 400; min-height: 44px; }
 .epc-filter input::placeholder { color: var(--text-light); opacity: 1; }
 .epc-toolbar output { margin-left: auto; font-variant-numeric: tabular-nums; }
 .epc-record { display: grid; grid-template-columns: 18% minmax(0, 1fr) 20%; gap: 32px; padding-block: 30px; border-bottom: 1px solid var(--border); }
-.epc-context, .epc-sources, .epc-sources a { display: flex; flex-direction: column; align-items: start; gap: 8px; font-size: .92rem; color: var(--text-secondary); }
+.epc-context, .epc-sources { display: flex; flex-direction: column; align-items: start; gap: 8px; font-size: .92rem; color: var(--text-secondary); }
 .epc-summary h2 { line-height: 1.35; margin-bottom: 4px; }
-.epc-company { color: var(--text-secondary); font-weight: 600; font-size: .95rem; }
-.epc-summary p { margin-block: 10px 16px; line-height: 1.75; }
-.epc-summary a { font-size: .94rem; font-weight: 600; }
-.epc-sources a { gap: 2px; text-decoration: none; }
+.epc-company { color: var(--text-primary); font-weight: 650; font-size: 1.03rem; }
+.epc-summary p { margin-top: 10px; line-height: 1.75; }
+.epc-sources a { font-weight: 600; }
 .epc-sources time { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-.epc-sources a:hover span { text-decoration: underline; }
 .epc-record:target h2, .brief-item:target h3 { color: var(--accent); }
-#epc-history { margin-top: 44px; }
-#epc-history h2 { font-size: 1.5rem; margin-bottom: 8px; }
-#epc-history .page-desc { margin-bottom: 10px; font-size: 1rem; }
+.epc-archive { margin-top: 32px; }
 .earlier-issues { margin-bottom: 24px; }
 @media (max-width: 970px) {
   .epc-filter { order: 1; margin: 0; flex-basis: 72%; }
@@ -136,9 +133,10 @@
   .brief-facts dd { margin-top: 2px; }
   .epc-record { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 24px; }
   .epc-context, .epc-sources { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
-  .epc-sources a { flex-direction: row; gap: 6px; flex-wrap: wrap; align-items: baseline; }
   .epc-summary p { margin-bottom: 10px; }
   .epc-toolbar { gap: 10px; }
+  .epc-toolbar select { flex: 1 1 48%; max-width: none; }
+  .epc-toolbar output { order: 3; flex-basis: 100%; font-size: .85rem; }
   .epc-filter { display: block; flex-basis: 68%; }
   .epc-filter input { display: block; margin-top: 6px; width: 100%; padding-inline: 9px; }
   .epc-toolbar button { align-self: end; }

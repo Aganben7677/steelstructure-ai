@@ -53,7 +53,6 @@ const projectUpdates = (() => {
       ${showMarker && record.point && !record.completed
         ? `<a href="#project-${record.projectId}">${mapText('Show on map', '地图定位')}</a>` : ''}
       <a href="daily.html#${id}">${mapText('Read brief', '阅读简报')}</a>
-      <a href="epc.html#${id}">${mapText('EPC details', '项目档案')}</a>
     </div>`;
   }
 

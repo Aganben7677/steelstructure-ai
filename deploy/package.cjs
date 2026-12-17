@@ -48,9 +48,12 @@ for (const e of index) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || e.path!=='data/briefs/'+e.date+'.json') throw Error('Invalid date');
   copy(e.path,'seed/'+e.path);
 }
-for (const f of ['map-locations','briefs/index','briefs/latest','intelligence/projects-index','intelligence/owners-index','intelligence/daily-signal-log','intelligence/epc-index']) {
+for (const f of ['epc-news','map-locations','briefs/index','briefs/latest','intelligence/projects-index','intelligence/owners-index','intelligence/daily-signal-log','intelligence/epc-index']) {
   copy('data/'+f+'.json','seed/data/'+f+'.json');
 }
+for (const f of ['automation/editor.py','automation/editor_rules.py','deploy/publish.py',
+  'deploy/steel-editor@.service','deploy/steel-publish@.service','deploy/steel-editor.timer',
+  'deploy/editor-evening.conf']) copy(f,f,x=>x);
 for (const f of ['automation/run.cjs','automation/sources.cjs','automation/draft.cjs','scripts/publish-brief.js','deploy/refresh.py','deploy/install.sh','deploy/activate.sh','deploy/preview.caddy','deploy/website.caddy','deploy/steelstructure@.service','deploy/steelstructure-collect.timer','deploy/steelstructure-brief.timer']) copy(f,f,x=>x);
 copy('deploy/website.caddy','deploy/static.caddy',txt=>txt.split('\nsteelstructure.ai {')[0]+'\n');
 execFileSync('tar',['-czf',archive,'-C',stage,'public','automation','community','scripts','seed','deploy']);

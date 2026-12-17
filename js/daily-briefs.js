@@ -27,7 +27,6 @@
       defaultTitle: "Daily Steel Structure Brief",
       source: "Source",
       progress: "Announcement",
-      project: "Project record",
       impact: "Steelwork scope",
       whyItMatters: "Why it matters",
       followUp: "Supplier follow-up",
@@ -47,7 +46,6 @@
       defaultTitle: "每日钢结构简报",
       source: "来源",
       progress: "公告内容",
-      project: "项目档案",
       impact: "钢结构范围",
       whyItMatters: "为什么重要",
       followUp: "建议跟进",
@@ -152,10 +150,7 @@
         ${facts.length ? `<dl class="brief-facts">${facts.map(key =>
           `<dt>${label(key)}</dt><dd>${escapeHtml(item[key])}</dd>`).join("")}</dl>` : ""}
         ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
-        <div class="brief-links">
-          ${renderSources(item.sources)}
-          ${structured ? `<a href="epc.html#${encodeURIComponent(item.signalId)}">${label("project")} →</a>` : ""}
-        </div>
+        <div class="brief-links">${renderSources(item.sources)}</div>
       </article>
     `;
   }

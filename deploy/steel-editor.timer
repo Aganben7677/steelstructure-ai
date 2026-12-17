@@ -1,0 +1,9 @@
+[Unit]
+Description=Morning bilingual steel and EPC review at 07:05 Asia/Shanghai
+[Timer]
+OnCalendar=*-*-* 07:05:00 Asia/Shanghai
+Unit=steel-editor@morning.service
+AccuracySec=15s
+Persistent=true
+[Install]
+WantedBy=timers.target
