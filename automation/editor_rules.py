@@ -3,6 +3,7 @@
 from datetime import UTC, date, datetime
 from html import unescape
 import re
+from unicodedata import normalize
 from urllib.parse import parse_qsl, unquote, urlsplit
 
 
@@ -109,15 +110,97 @@ def epc_item(row, registry, host):
             'category': row['category'], 'date': row['date'], 'url': row['url']}
 
 
-def issue(today, items, entities):
+TOPICS = ('fabrication', 'market', 'standards', 'coatings', 'customers',
+          'infrastructure', 'logistics', 'trends')
+MAX_ITEMS = 8
+TARGET_ITEMS = 6
+
+
+def age_limit(topic):
+    # Only effective standards and specialist technical features get a longer window.
+    return {'standards': 30, 'coatings': 21, 'fabrication': 14, 'market': 10}.get(topic, 7)
+
+
+def metric_numbers(value):
+    value = normalize('NFKC', value).replace(',', '').replace('−', '-')
+    return re.findall(r'[-+]?\d+(?:\.\d+)?', value)
+
+
+def industry_item(row, today):
+    topic = row['topic']
+    require(topic in TOPICS)
+    fields = ['headline', 'progress']
+    fields += [k for k in ('impact', 'followUp') if row['en'].get(k) or row['zh'].get(k)]
+    require(len(fields) > 2)
+    if row['en'].get('period') or row['zh'].get('period'):
+        fields.append('period')
+    en, zh = bilingual(row['en'], row['zh'], fields)
+    require(len(en['headline']) <= 180 and len(zh['headline']) <= 100)
+    require(len(en['progress']) <= 720 and len(zh['progress']) <= 420)
+    item = {'signalId': today + '-' + slug(row['id']), 'topic': topic, 'confidence': 'high',
+            'sources': [dict(name=text(row['sourceName'], 160), url=row['url'], date=row['date'])]}
+    if row.get('nextDate'):
+        when = date.fromisoformat(row['nextDate'])
+        require(str(when) == row['nextDate'] and str(when) >= today)
+        item['nextDate'] = str(when)
+        en['nextLabel'] = text(row['en']['nextLabel'], 180)
+        zh['nextLabel'] = text(row['zh']['nextLabel'], 100)
+        require(not HAN.search(en['nextLabel']) and HAN.search(zh['nextLabel']))
+    if row['en'].get('metrics') or row['zh'].get('metrics'):
+        for lang, copy in [('en', en), ('zh', zh)]:
+            metrics = row[lang]['metrics']
+            require(isinstance(metrics, list) and 1 <= len(metrics) <= 3)
+            copy['metrics'] = []
+            for m in metrics:
+                entry = {'label': text(m['label'], 80), 'value': text(m['value'], 50)}
+                if m.get('change'):
+                    entry['change'] = text(m['change'], 35)
+                if lang == 'en':
+                    require(not HAN.search(' '.join(entry.values())))
+                copy['metrics'].append(entry)
+        require(len(en['metrics']) == len(zh['metrics']))
+        for a,b in zip(en['metrics'],zh['metrics']):
+            require(a.keys() == b.keys())
+            for key in ('value','change'):
+                require(metric_numbers(a.get(key,'')) == metric_numbers(b.get(key,'')))
+        if topic == 'market':
+            require('period' in fields)
+    return {**item, **en, 'translations': {'zh': zh}}
+
+
+def select_industry(rows, limit):
+    """Prioritize variety. Use a third item only if still short of the daily target."""
+    rows = sorted(rows, key=lambda item: item['sources'][0]['date'], reverse=True)
+    groups = {topic:[i for i in rows if i['topic']==topic] for topic in TOPICS}
+    chosen = [group[rank] for rank in (0, 1) for group in groups.values() if len(group) > rank][:limit]
+    shortfall = max(0, limit - (MAX_ITEMS - TARGET_ITEMS) - len(chosen))
+    chosen += [group[2] for group in groups.values() if len(group) > 2][:shortfall]
+    # The first non-market story leads the issue. Charts are a bonus, not a prerequisite.
+    return sorted(chosen, key=lambda i:(TOPICS.index(i['topic']), not bool(i.get('metrics'))))
+
+
+def issue(today, steel, industry, entities):
+    stories = select_industry(industry, MAX_ITEMS-len(steel))
+    sections = []
+    for kind, title, title_zh, rows in [
+            ('industry', 'Industry in brief', '产业链要闻', stories),
+            ('steel', 'Project milestones', '项目进展', steel)]:
+        if rows:
+            sections.append({'kind':kind, 'title':title, 'items':rows,
+                             'translations':{'zh':{'title':title_zh}}})
+    all_items = stories + steel
+    lead = next((s for s in all_items if s.get('topic') != 'market'), all_items[0])
+    other = next((s for s in all_items if s is not lead), None)
+    def edition_copy(zh):
+        obj = lambda row: row['translations']['zh'] if zh else row
+        headline = obj(lead)['headline']
+        summary = (('本期还关注' if zh else 'Also in this issue · ') + obj(other)['headline']
+                   if other else obj(lead).get('impact') or obj(lead)['followUp'])
+        return {'title': headline, 'summary':summary}
     return {
-        'date': today, 'generatedAt': datetime.now(UTC).isoformat(timespec='seconds'), 'language': 'en',
-        'title': 'Steelwork brief · ' + today, 'summary': items[0]['progress'],
-        'translations': {'zh': {'title': '钢结构简报 · ' + today,
-                                'summary': items[0]['translations']['zh']['progress']}},
-        'sections': [{'kind': 'steel', 'title': 'Project milestones',
-                      'translations': {'zh': {'title': '项目进展'}}, 'items': items}],
-        'entities': entities,
+        'date': today, 'generatedAt': datetime.now(UTC).isoformat(timespec='seconds'), 'language':'en',
+        'format': 'industry-v1', **edition_copy(False), 'translations': {'zh':edition_copy(True)},
+        'sections': sections, 'entities': entities,
     }
 
 
@@ -125,53 +208,80 @@ def title_key(value):
     return ' '.join(value.casefold().split())
 
 
+def source_key(url, day):
+    key = link_key(url)
+    # AISI publishes new weekly observations on one canonical URL.
+    if key[0] in ('steel.org','www.steel.org') and key[1] == '/industry-data':
+        return ('steel.org', '/industry-data', day)
+    return key
+
+
 def vetted(payload, today, registry, prior, approved):
-    """Prefer steel for cross-section duplicates. Only accepted entries reserve keys."""
+    """Reserve keys only after validation. No industry record enters the project index."""
     day = date.fromisoformat(today)
     require(day.isoformat() == today)
-    ids, links, titles = set(), set(), set()
+    ids, links, titles, same_issue = set(), set(), set(), set()
     for old in prior:
         ids.add(old['id'])
         titles.add(title_key(old['headline']))
+        if old.get('zh'):
+            titles.add(title_key(old['zh']))
         try:
-            links.add(link_key(old['url'].split('#', 1)[0]))
+            links.add(source_key(old['url'].split('#', 1)[0], old['date']))
         except ValueError:
-            pass  # Earlier sources may use obsolete URL formats.
+            pass
 
     entities = {'owners': {}, 'epcs': {}}
-    steel, news = [], []
-    for kind in ('steel', 'epc'):
+    steel, industry, news = [], [], []
+    for kind in ('steel', 'industry', 'epc'):
         rows = payload.get(kind) if isinstance(payload, dict) else None
         if not isinstance(rows, list):
             continue
         for row in rows:
             try:
-                require(row['confidence'] == 'high' and row['url'] in approved)
+                require(isinstance(row,dict) and row['confidence'] == 'high' and row['url'] in approved)
+                require(row['url'].startswith('https://'))
                 published = date.fromisoformat(row['date'])
-                require(published.isoformat() == row['date'] and 0 <= (day - published).days <= 7)
+                window = age_limit(row['topic']) if kind == 'industry' else 7
+                require(published.isoformat() == row['date'] and 0 <= (day - published).days <= window)
                 evidence = text(row['evidence'])
-                require(len(evidence) >= 25 and re.search('[a-zA-Z]', evidence) and not HAN.search(evidence))
-                link = link_key(row['url'])
-                require(link not in links)
+                # Official Chinese standards entries often use short, dense titles.
+                # Accept a concise Han excerpt only for independently approved industry items.
+                compact_zh = kind == 'industry' and len(HAN.findall(evidence)) >= 15
+                require(len(evidence) >= (20 if compact_zh else 25) and re.search('[a-zA-Z\u3400-\u9fff]', evidence))
+                require(kind != 'epc' or not HAN.search(evidence))
+                require(not re.fullmatch(r'(.)\1{5,}', evidence))
+                if HAN.search(evidence):
+                    require(len(set(evidence)) >= 10)
+                link = source_key(row['url'], row['date'])
+                require(link not in links and link_key(row['url']) not in same_issue)
                 if kind == 'steel':
+                    require(len(steel) < 3)
                     item, additions = steel_item(row, today, entities)
                     identifier = item['signalId']
+                elif kind == 'industry':
+                    item = industry_item(row, today)
+                    identifier = item['signalId']
                 else:
+                    require(len(news) < 5)
                     item = epc_item(row, registry, link[0])
                     identifier = item['id']
-                require(all(evidence not in value for value in item.values() if isinstance(value, str)))
-                title = title_key(item['headline'])
-                require(identifier not in ids and title not in titles)
-            except (KeyError, TypeError, ValueError):
+                for copy in (item, item['translations']['zh']):
+                    require(all(evidence not in value for value in copy.values() if isinstance(value, str)))
+                heads = {title_key(copy['headline']) for copy in (item,item['translations']['zh'])}
+                require(identifier not in ids and not heads.intersection(titles))
+            except (KeyError, TypeError, ValueError, AttributeError):
                 continue
-
             ids.add(identifier)
-            titles.add(title)
+            titles.update(heads)
             links.add(link)
+            same_issue.add(link_key(row['url']))
             if kind == 'steel':
                 for role, orgs in additions.items():
                     entities[role].update(orgs)
                 steel.append(item)
+            elif kind == 'industry':
+                industry.append(item)
             else:
                 news.append(item)
-    return (issue(today, steel, entities) if steel else None), news
+    return (issue(today, steel, industry, entities) if steel or industry else None), news

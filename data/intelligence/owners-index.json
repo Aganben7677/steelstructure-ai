@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1",
   "description": "Owner and client records referenced by Daily Steel Structure Brief signals.",
-  "lastUpdated": "2026-12-16T17:23:51+08:00",
+  "lastUpdated": "2026-12-18T17:20:04+08:00",
   "owners": [
     {
       "ownerId": "micron",
@@ -283,6 +283,74 @@
       ],
       "epcRefs": [
         "fluor"
+      ]
+    },
+    {
+      "ownerId": "hs2-ltd",
+      "name": "High Speed Two (HS2) Limited",
+      "type": "Rail project delivery company",
+      "steelStructureInterest": "Installation is underway, but the update gives no beam count or tonnage and does not name the steel supplier.",
+      "sectors": [
+        "Rail infrastructure"
+      ],
+      "projectRefs": [
+        "hs2-birmingham-curzon-street"
+      ],
+      "signals": [
+        "2026-12-17-hs2-curzon-street-u-beams"
+      ],
+      "epcRefs": []
+    },
+    {
+      "ownerId": "iu-health",
+      "name": "Indiana University Health",
+      "type": "Healthcare project owner",
+      "steelStructureInterest": "The milestone covers the primary steel frame. The announcement does not identify the fabricator or disclose steel tonnage.",
+      "sectors": [
+        "Healthcare buildings"
+      ],
+      "projectRefs": [
+        "iu-health-cancer-center-lafayette"
+      ],
+      "signals": [
+        "2026-12-17-iu-health-lafayette-topping-out"
+      ],
+      "epcRefs": []
+    },
+    {
+      "ownerId": "santos",
+      "name": "Santos",
+      "type": "Offshore decommissioning client",
+      "steelStructureInterest": "The reported weights describe existing structures removed from service. McDermott’s completed scope also included fabricating specialized equipment for the work.",
+      "sectors": [
+        "Offshore oil and gas"
+      ],
+      "projectRefs": [
+        "harriet-alpha-decommissioning"
+      ],
+      "signals": [
+        "2026-12-17-harriet-alpha-decommissioning"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ]
+    },
+    {
+      "ownerId": "network-rail",
+      "name": "Network Rail",
+      "type": "rail infrastructure owner",
+      "steelStructureInterest": "The £9.3 million budget covers the entire renewal of the 51 m deck. Steel tonnage was not disclosed.",
+      "sectors": [
+        "Rail infrastructure"
+      ],
+      "projectRefs": [
+        "northampton-river-nene-railway-bridge"
+      ],
+      "signals": [
+        "2026-12-18-northampton-river-nene-railway-bridge"
+      ],
+      "epcRefs": [
+        "murphy"
       ]
     }
   ]

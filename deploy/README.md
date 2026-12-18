@@ -30,12 +30,14 @@ sudo -u steel-community python3 -B /opt/steelstructure/current/community/server.
 | 时间 | 云端操作 |
 | --- | --- |
 | 07:00 | 采集公开公告，更新私有候选队列、公开公告和项目后续消息。 |
-| 07:05 | Codex 检索一手资料，分别起草钢构项目进展与 EPC 公司动态。另一轮检索打开原文复核。 |
+| 07:05 | 开始检索、起草与复核双语产业链简报及 EPC 公司动态。通过校验后发布。 |
 | 18:00 | 先采集公告，再复核并发布符合条件的 EPC 公司动态。晚间不会重发简报。 |
 
 采集始终使用 `run.cjs --mode collect`。编审服务独立运行，使用服务器已有的 Codex 登录。检索只传入公开资料与公司名称、官网域名。原始候选和复核结果保存在 `/var/lib/steel-editor`。复核完成后，独立的离线发布服务检查日期、来源、双语字段、公司域名及跨栏目重复，拒绝覆盖已刊简报。晨报先经 Node 预检再写入。项目清单跟随简报，未核实坐标的项目进入待定位列表。无新增时保留上次刊期。编审或发布失败后各可重试一次，采集器可独立运行。
 
-排障时先查服务退出状态与日志中的 `issue` 和 `epcAdded`。需要重新检索时，运行 `sudo systemctl start steel-editor@morning.service` 或 `sudo systemctl start steel-editor@evening.service`，随后检查相应的 `steel-publish@` 日志和线上数据。若需验证编审与发布预检且不写入网站，使用 `steel-editor@trial.service`，避开正常调度时段。
+每日简报目标为 6 至 8 条。分别检索加工制造、钢材市场、标准与涂装、业主与基建、项目和 EPC 动态。符合条件的简报少于 6 条时，补查海外行业动态、技术资料、公共采购和钢厂供货信息，仍有缺口时可在剩余时间内重试最多两个失败的方向。优先保证题材多样，通常每个行业主题最多两条，仍有缺口时可选第三条。每期合计最多 8 条，少于目标时只发已核实的内容。EPC 公司动态单独计数。只有具备项目、业主等信息的钢结构进展才进入项目索引。
+
+排障时先查编审日志的 `desk`、`candidates`、`opened`、`approved` 和 `failedDesks`，再查发布日志的 `dry`、`issue`、`sectionCounts` 和 `epcAdded`。需要重新检索时，运行 `sudo systemctl start steel-editor@morning.service` 或 `sudo systemctl start steel-editor@evening.service`，随后检查相应的 `steel-publish@` 日志和线上数据。若需验证编审与发布预检且不写入网站，使用 `sudo systemctl start steel-editor@trial.service`，避开正常调度时段。试编也排除已经刊发的消息，确认 `steel-publish@trial.service` 日志中 `dry` 为 `true`。
 
 服务器的工作副本位于 `/var/lib/steelstructure/site`，私有审核目录为 `/var/lib/steelstructure/state`。编辑稿在工作副本用 `scripts/publish-brief.js --dry-run` 校验，审核通过再运行同一命令去掉 `--dry-run`，随后触发 `steelstructure@collect.service`。公开数据以原子切换的快照提供，采集全部失败时保留旧版。站点不会把服务器上的私人数据同步回 GitHub。
 

@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Adaptive welding, steel prices and a new standard for hot-rolled sections",
+    "path": "data/briefs/2026-12-18.json",
+    "translations": {
+      "zh": {
+        "title": "厚板自动焊、钢材行情与热轧型钢标准换版"
+      }
+    },
+    "hasProjects": true
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Steel brief · Birmingham station beams, Lafayette topping out and Harriet Alpha removal",
+    "path": "data/briefs/2026-12-17.json",
+    "translations": {
+      "zh": {
+        "title": "钢结构简报 · 伯明翰车站钢梁安装、拉斐特癌症中心封顶与西澳平台拆除"
+      }
+    },
+    "hasProjects": true
+  },
+  {
     "date": "2026-12-16",
     "title": "Steel structure brief · Procurement, fabrication and EPC",
     "path": "data/briefs/2026-12-16.json",

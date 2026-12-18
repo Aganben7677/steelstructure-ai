@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-17",
+  "title": "Steel brief · Birmingham station beams, Lafayette topping out and Harriet Alpha removal",
+  "summary": "Crews are installing steel U-beams at Birmingham Curzon Street station. IU Health has marked completion of the primary frame at its Lafayette cancer center. Off Western Australia, McDermott has finished removing the Harriet Alpha platform for Santos. None of these updates invites bids for steelwork.",
+  "language": "en",
+  "translations": {
+    "zh": {
+      "title": "钢结构简报 · 伯明翰车站钢梁安装、拉斐特癌症中心封顶与西澳平台拆除",
+      "summary": "英国伯明翰 Curzon Street 车站正安装 U 形钢梁，美国 IU Health 拉斐特癌症中心主体钢结构已封顶。西澳大利亚州外海，McDermott 已为 Santos 完成 Harriet Alpha 平台拆除工作。三份公告均未发布钢结构招标邀请。"
+    }
+  },
+  "sections": [
+    {
+      "kind": "steel",
+      "title": "Structural steel on site",
+      "translations": {
+        "zh": {
+          "title": "钢结构现场进展"
+        }
+      },
+      "items": [
+        {
+          "signalId": "2026-12-17-hs2-curzon-street-u-beams",
+          "signalType": "steel_erection",
+          "headline": "Crews install steel U-beams at Birmingham’s Curzon Street station",
+          "project": "HS2 Birmingham Curzon Street station",
+          "company": "High Speed Two (HS2) Limited",
+          "country": "United Kingdom",
+          "region": "Europe",
+          "location": "Birmingham, England",
+          "sector": "Rail infrastructure",
+          "stage": "Steel beam installation underway",
+          "progress": "The UK Department for Transport and HS2 reported that crews are installing steel U-beams at the station while work continues on pile caps and columns. The report gives no completion date for beam installation.",
+          "impact": "Installation is underway, but the update gives no beam count or tonnage and does not name the steel supplier.",
+          "followUp": "For a supply reference, check the station contractor’s package records for the beam fabricator and the division of work between fabrication and erection.",
+          "potentialPackages": [],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "hs2-birmingham-curzon-street"
+            ],
+            "owners": [
+              "hs2-ltd"
+            ],
+            "epcs": []
+          },
+          "translations": {
+            "zh": {
+              "headline": "英国伯明翰 Curzon Street 车站正在安装 U 形钢梁",
+              "project": "英国 HS2 伯明翰 Curzon Street 车站",
+              "company": "High Speed Two (HS2) Limited",
+              "country": "英国",
+              "region": "欧洲",
+              "location": "英格兰伯明翰",
+              "sector": "铁路基础设施",
+              "stage": "钢梁安装中",
+              "progress": "英国交通部与 HS2 在提交议会的报告中确认，车站正在安装 U 形钢梁，桩承台和柱也在同步施工。报告未给出钢梁安装的完工日期。",
+              "impact": "钢梁已进入安装阶段。此次更新未披露钢梁数量、吨位或供应商。",
+              "followUp": "如需核实供货业绩，可查阅车站承包商的合同包记录，确认钢梁制造商及制作与安装的分工。"
+            }
+          },
+          "sources": [
+            {
+              "name": "UK Department for Transport and HS2 Ltd",
+              "url": "https://www.gov.uk/government/speeches/hs2-6-monthly-report-to-parliament-december-2026",
+              "date": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-17-iu-health-lafayette-topping-out",
+          "signalType": "steel_topping_out",
+          "headline": "IU Health tops out its Lafayette cancer center",
+          "project": "IU Health Cancer Center – Lafayette",
+          "company": "Indiana University Health",
+          "country": "United States",
+          "region": "North America",
+          "location": "Arnett Hospital campus, Lafayette, Indiana",
+          "sector": "Healthcare buildings",
+          "stage": "Primary steel frame complete",
+          "progress": "IU Health confirmed that the final steel beam was lifted and secured on the Arnett Hospital campus. The center is expected to open in mid-2028.",
+          "impact": "The milestone covers the primary steel frame. The announcement does not identify the fabricator or disclose steel tonnage.",
+          "followUp": "Check the construction team’s published credits for the fabricator and erector before citing this project as a reference.",
+          "potentialPackages": [],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "iu-health-cancer-center-lafayette"
+            ],
+            "owners": [
+              "iu-health"
+            ],
+            "epcs": []
+          },
+          "translations": {
+            "zh": {
+              "headline": "美国 IU Health 拉斐特癌症中心主体钢结构封顶",
+              "project": "IU Health 拉斐特癌症中心",
+              "company": "Indiana University Health（IU Health）",
+              "country": "美国",
+              "region": "北美洲",
+              "location": "印第安纳州拉斐特市 Arnett 医院院区",
+              "sector": "医疗建筑",
+              "stage": "主体钢结构封顶",
+              "progress": "IU Health 确认，Arnett 医院院区新癌症中心的最后一根钢梁已吊装并固定。中心预计于 2028 年中启用。",
+              "impact": "本次封顶对应主体钢结构。公告未披露钢结构制造商或用钢量。",
+              "followUp": "引用该项目作为业绩前，可从施工团队公布的参建单位名单中核实制造商和安装单位。"
+            }
+          },
+          "sources": [
+            {
+              "name": "IU Health",
+              "url": "https://iuhealth.org/for-media/press-releases/nr-iu-health-reaches-construction-milestone-on-new-cancer-center-on-arnett-hospital-campus",
+              "date": "2026-12-14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "epc",
+      "title": "Offshore project delivery",
+      "translations": {
+        "zh": {
+          "title": "海洋工程履约进展"
+        }
+      },
+      "items": [
+        {
+          "signalId": "2026-12-17-harriet-alpha-decommissioning",
+          "signalType": "decommissioning_complete",
+          "headline": "McDermott completes Harriet Alpha platform removal for Santos",
+          "project": "Harriet Alpha decommissioning",
+          "company": "McDermott",
+          "country": "Australia",
+          "region": "Oceania",
+          "location": "Offshore Western Australia",
+          "sector": "Offshore oil and gas",
+          "stage": "Decommissioning complete",
+          "progress": "McDermott removed the topsides and jacket, weighing about 1,600 and 1,450 metric tons respectively, and transported both to shore for dismantling and disposal. The largest recovery lift was 1,450 metric tons.",
+          "impact": "The reported weights describe existing structures removed from service. McDermott’s completed scope also included fabricating specialized equipment for the work.",
+          "followUp": "When comparing removal projects, record structure weights separately from individual lift weights. The announcement gives no tonnage for newly fabricated equipment.",
+          "potentialPackages": [],
+          "confidence": "high",
+          "entityRefs": {
+            "projects": [
+              "harriet-alpha-decommissioning"
+            ],
+            "owners": [
+              "santos"
+            ],
+            "epcs": [
+              "mcdermott"
+            ]
+          },
+          "translations": {
+            "zh": {
+              "headline": "McDermott 为 Santos 完成 Harriet Alpha 海上平台拆除",
+              "project": "Harriet Alpha 平台退役工程",
+              "company": "McDermott",
+              "country": "澳大利亚",
+              "region": "大洋洲",
+              "location": "西澳大利亚州外海",
+              "sector": "海上油气",
+              "stage": "退役工程完成",
+              "progress": "McDermott 已拆除约 1,600 吨的上部组块和约 1,450 吨的导管架，并将两者运至岸上拆解处置。回收作业最大单次吊重为 1,450 吨。",
+              "impact": "上述重量指拆除的既有结构。McDermott 已完成的工作还包括为本次作业制造专用设备。",
+              "followUp": "对比退役工程业绩时，应分开记录结构自重和单次吊重。公告未披露新制专用设备的吨位。"
+            }
+          },
+          "sources": [
+            {
+              "name": "McDermott",
+              "url": "https://www.mcdermott.com/press-release-detail/123083/mcdermott-completes-harriet-alpha-decommissioning-project",
+              "date": "2026-12-16"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entities": {
+    "owners": {
+      "hs2-ltd": {
+        "name": "High Speed Two (HS2) Limited",
+        "type": "Rail project delivery company"
+      },
+      "iu-health": {
+        "name": "Indiana University Health",
+        "type": "Healthcare project owner"
+      },
+      "santos": {
+        "name": "Santos",
+        "type": "Offshore decommissioning client"
+      }
+    },
+    "epcs": {
+      "mcdermott": {
+        "name": "McDermott",
+        "type": "Engineering and construction contractor"
+      }
+    }
+  },
+  "generatedAt": "2026-12-17T07:06:30+08:00"
+}

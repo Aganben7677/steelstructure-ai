@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1",
   "description": "EPC and contractor records referenced by Daily Steel Structure Brief signals.",
-  "lastUpdated": "2026-12-16T17:23:51+08:00",
+  "lastUpdated": "2026-12-18T17:20:04+08:00",
   "epcs": [
     {
       "epcId": "bechtel",
@@ -79,18 +79,21 @@
       ],
       "projectRefs": [
         "qatarenergy-north-field-east-offshore",
-        "argentina-lng-ngl"
+        "argentina-lng-ngl",
+        "harriet-alpha-decommissioning"
       ],
       "ownerRefs": [
         "qatarenergy",
         "eni",
         "ypf",
-        "xrg"
+        "xrg",
+        "santos"
       ],
       "signals": [
         "2026-06-18-mcdermott-qatarenergy-nfe-execution-risk",
         "2026-06-18-gulf-logistics-lng-delivery-buffer-risk",
-        "2026-12-16-argentina-lng-ngl-early-works"
+        "2026-12-16-argentina-lng-ngl-early-works",
+        "2026-12-17-harriet-alpha-decommissioning"
       ],
       "steelStructureRelevance": "Relevant to offshore platform steel, subsea support structures, pipe racks, marine logistics, offshore installation windows, and Qatar LNG expansion execution risk.",
       "followUpFocus": [
@@ -249,6 +252,27 @@
       ],
       "ownerRefs": [
         "federated-co-operatives"
+      ]
+    },
+    {
+      "epcId": "murphy",
+      "name": "Murphy",
+      "type": "construction contractor",
+      "steelStructureRelevance": "The £9.3 million budget covers the entire renewal of the 51 m deck. Steel tonnage was not disclosed.",
+      "activeSectors": [
+        "Rail infrastructure"
+      ],
+      "followUpFocus": [
+        "For comparable work, confirm who covers trial fitting, dismantling, marking and cross-border transport."
+      ],
+      "projectRefs": [
+        "northampton-river-nene-railway-bridge"
+      ],
+      "signals": [
+        "2026-12-18-northampton-river-nene-railway-bridge"
+      ],
+      "ownerRefs": [
+        "network-rail"
       ]
     }
   ]

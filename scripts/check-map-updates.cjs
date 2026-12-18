@@ -4,6 +4,8 @@ const { once } = require('node:events');
 const { chromium } = require('playwright');
 const { createPreview } = require('./preview.cjs');
 const locations = require('../data/map-locations.json');
+const latest = require('../data/briefs/latest.json');
+const archive = require('../data/briefs/index.json');
 const issue = require('../data/briefs/2026-12-16.json');
 const signals = require('../data/intelligence/daily-signal-log.json').signals;
 const projects = require('../data/intelligence/projects-index.json').projects;
@@ -11,6 +13,31 @@ const pagePath = '/hot-projects-map.html';
 const projectId = 'karowe-underground';
 const row = id => '.map-update[data-project-id="' + id + '"]';
 const pin = id => '#map [data-project-id="' + id + '"]';
+
+// First check the real structured archive with the same filtered index the public site sees.
+// Industry items have permanent URLs but must never become map records.
+async function checkPublished(page, fixtures) {
+  const indexed = archive.filter(entry => entry.hasProjects);
+  const known = new Set(indexed.map(entry => entry.date));
+  const published = signals.filter(s => known.has(s.briefDate));
+  const projectSignals = new Set(published.map(s => s.signalId));
+  const rows = projects.filter(project => project.signals.some(id => projectSignals.has(id)));
+  fixtures['daily-signal-log'] = { signals: published };
+  fixtures['projects-index'] = { projects: rows };
+  const stories = latest.sections.filter(s => s.kind === 'industry').flatMap(s => s.items);
+  const mapped = latest.sections.filter(s => s.kind !== 'industry').flatMap(s => s.items);
+  for (const item of stories) assert.ok(!projectSignals.has(item.signalId));
+  for (const item of mapped) assert.ok(projectSignals.has(item.signalId));
+  await page.setViewportSize({ width: 390, height: 790 });
+  await page.goto(pagePath + '?published#updates');
+  await page.locator('.map-update').first().waitFor();
+  const ids = await page.locator('.map-update').evaluateAll(els => els.map(el => el.dataset.projectId));
+  assert.deepEqual(ids.sort(), rows.map(p => p.projectId).sort());
+  for (const item of stories) assert.equal(await page.locator('a[href="daily.html#' + item.signalId + '"]').count(), 0);
+  assert.deepEqual(await page.evaluate(issue => projectBriefs.records(issue).map(entry => entry.item.signalId), latest),
+    mapped.map(item => item.signalId));
+  await checkLayout(page);
+}
 
 async function checkLayout(page) {
   const sizes = await page.evaluate(() => {
@@ -146,7 +173,8 @@ async function simulateUpdate(page, fixtures) {
     const known = signals.filter(s => s.briefDate === issue.date);
     const ids = new Set(known.map(s => s.signalId));
     // Pin the sample release so later production issues do not change these scenarios.
-    const fixtures = {
+    const fixtures = { announcements: null };
+    const fixed = {
       announcements: null,
       'projects-index': { projects: projects.filter(p => p.signals.some(id => ids.has(id))) },
       'daily-signal-log': { signals: known },
@@ -160,6 +188,8 @@ async function simulateUpdate(page, fixtures) {
       if (!Object.hasOwn(fixtures, file)) return route.continue();
       return fixtures[file] ? route.fulfill({ json: fixtures[file] }) : route.abort();
     });
+    await checkPublished(page, fixtures);
+    Object.assign(fixtures, fixed);
     await checkViews(page);
     await checkAnnouncements(page, fixtures);
     await simulateUpdate(page, fixtures);

@@ -55,8 +55,9 @@ class EditorialRules(unittest.TestCase):
         self.assertEqual(item['entityRefs'], {'projects': ['sample-bridge'], 'owners': ['owner'], 'epcs': []})
         self.assertEqual(item['sources'][0]['date'], STEEL['date'])
         self.assertEqual(item['potentialPackages'], [])
-        self.assertEqual(brief['summary'], STEEL['en']['progress'])
-        self.assertEqual(brief['translations']['zh']['summary'], STEEL['zh']['progress'])
+        self.assertEqual(brief['format'], 'industry-v1')
+        self.assertNotEqual(brief['summary'], STEEL['en']['progress'])
+        self.assertNotEqual(brief['translations']['zh']['summary'], STEEL['zh']['progress'])
         self.assertEqual(set(news[0]), {'id', 'url', 'date', 'company', 'category', 'headline', 'summary', 'translations'})
         public = json.dumps([brief, news])
         for private in ('internal note', 'evidence', BASE['evidence']):
@@ -113,6 +114,82 @@ class EditorialRules(unittest.TestCase):
         for duplicate in [EPC | {'url': STEEL['url']}, EPC | {'headline': STEEL['en']['headline']}]:
             self.assertEqual(check([STEEL], [duplicate])[1], [])
         self.assertEqual(len(check(epc=[EPC, EPC])[1]), 1)
+
+
+
+def feature(topic, serial):
+    return {
+        **BASE, 'sourceName':'Example', 'topic':topic, 'id':f'update-{serial}',
+        'url':f'https://news.example.org/item/{serial}',
+        'en':{'headline':f'Fabrication news {serial}', 'progress':'Plate processing entered the pilot phase.',
+              'followUp':'Check the test report.', 'internal':'internal note'},
+        'zh':{'headline':f'钢结构新闻 {serial}', 'progress':'中板加工进入试验阶段。', 'followUp':'核对试验报告。'}
+    }
+
+
+class IndustryRules(unittest.TestCase):
+    def run_items(self, items, prior=(), steel=(), epc=()):
+        inputs = {'steel':list(steel), 'industry':items, 'epc':list(epc)}
+        return vetted(inputs, TODAY, REGISTRY, prior, {r['url'] for r in [*items,*steel,*epc]})
+
+    def test_selection(self):
+        topics=['fabrication']*4+['market','standards','coatings','infrastructure','customers','trends','logistics']
+        rows=[feature(topic,i) for i,topic in enumerate(topics)]
+        brief,news=self.run_items(rows,epc=[EPC|{'url':rows[1]['url']}])
+        self.assertEqual(news,[])
+        self.assertEqual(brief['entities'],{'epcs':{},'owners':{}})
+        self.assertNotIn('internal note',json.dumps(brief))
+        self.assertNotIn('evidence',json.dumps(brief))
+        self.assertEqual(len(brief['sections']),1)
+        items=brief['sections'][0]['items']
+        self.assertEqual(len(items),8)
+        self.assertEqual(len({r['topic'] for r in items}),8)
+        self.assertEqual(items[0]['topic'],'fabrication')
+        combined,_=self.run_items(rows,steel=[STEEL])
+        self.assertEqual([len(s['items']) for s in combined['sections']],[7,1])
+        self.assertEqual(combined['sections'][1]['items'][0]['entityRefs']['projects'],['sample-bridge'])
+
+    def test_dated_sources(self):
+        record=feature('standards',1)|{'date':'2026-12-01','evidence':'本标准于今年五月正式发布，自十二月一日起正式实施，替代以前的版本。'}
+        self.assertIsNotNone(self.run_items([record])[0])
+        for change in [{'topic':'customers'},{'topic':'unknown'},{'date':'2026-12-18'},
+                       {'date':'2026-11-01'},{'confidence':'low'},{'url':'https://example.org/token?key=123'}]:
+            self.assertEqual(self.run_items([record|change]),(None,[]))
+        stock=feature('market',2)|{'url':'https://www.steel.org/industry-data/'}
+        old=dict(id='old',headline='Previous week',url=stock['url'],date=stock['date'])
+        self.assertEqual(self.run_items([stock],[old]),(None,[]))
+        self.assertIsNotNone(self.run_items([stock],[old|{'date':'2026-12-03'}])[0])
+        self.assertEqual(self.run_items([stock],[old|{'date':'2026-12-03','zh':stock['zh']['headline']}]),(None,[]))
+
+    def test_metrics_and_dates(self):
+        market=feature('market',8)
+        for language,label in [('en','Plate'),('zh','中板')]:
+            market[language].update(period='2026-12',metrics=[dict(label=label,value='3300',change='+5')])
+        brief,_=self.run_items([market])
+        self.assertEqual(brief['sections'][0]['items'][0]['metrics'][0]['value'],'3300')
+        mismatch=deepcopy(market)
+        mismatch['zh']['metrics'][0]['change']='-5'
+        self.assertEqual(self.run_items([mismatch]),(None,[]))
+        mismatch['zh']['metrics'][0]['change']='＋５'
+        self.assertIsNotNone(self.run_items([mismatch])[0])
+        mismatch['en']['metrics'][0]['change']='5'
+        mismatch['zh']['metrics'][0]['change']='－5'
+        self.assertEqual(self.run_items([mismatch]),(None,[]))
+        market.update(nextDate='2026-12-20')
+        self.assertEqual(self.run_items([market]),(None,[]))
+        market['en']['nextLabel']='Results'
+        market['zh']['nextLabel']='结果'
+        self.assertIsNotNone(self.run_items([market])[0])
+        market['nextDate']='2026-12-16'
+        self.assertEqual(self.run_items([market]),(None,[]))
+
+    def test_compact_chinese_evidence(self):
+        note = '结构用钢管焊接工艺规程及相关产品制造技术要求'
+        record = feature('standards',1) | {'evidence':note}
+        self.assertIsNotNone(self.run_items([record])[0])
+        for inadequate in [note[:19], '钢结构'*8, '短句abc1234567890123456789']:
+            self.assertIsNone(self.run_items([record|{'evidence':inadequate}])[0])
+        self.assertEqual(vetted({'industry':[record]},TODAY,REGISTRY,[],set()),(None,[]))
 
 
 if __name__ == '__main__':

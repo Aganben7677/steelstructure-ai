@@ -33,12 +33,12 @@ function sourceUrl(value, base) {
 }
 
 async function request(url, options = {}, time = 18000) {
-  // Use the host's IPv4 HTTPS client for two news indexes with unreliable
+  // Use the host's IPv4 HTTPS client for news indexes with unreliable
   // connectivity through Node on the Singapore instance. Never pass model credentials.
   if (process.platform === 'linux' && !Object.keys(options).length &&
-      defaults.some(s => ['Aker Solutions', 'McDermott'].includes(s.name) && url === s.url)) {
+      defaults.some(s => ['Aker Solutions', 'McDermott', 'Seaway7'].includes(s.name) && url === s.url)) {
     const { stdout } = await execFile('/usr/bin/curl', ['-q', '-4', '--proto', '=https',
-      '--connect-timeout','8','--max-time','22','--retry','1','--retry-delay','3',
+      '--connect-timeout','8','--max-time','22','--retry','1','--retry-delay','3','--retry-all-errors',
       '--max-filesize', '3000000', '-fsS', '--', url],
     { timeout: 50000, maxBuffer: 3000000, encoding: 'utf8' });
     return stdout;

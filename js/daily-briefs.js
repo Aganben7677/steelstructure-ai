@@ -1,6 +1,8 @@
 (function () {
   const latestEl = document.getElementById("latest-brief");
   const archiveEl = document.getElementById("brief-archive-list");
+  const issueDate = document.getElementById("edition-date");
+  const browse = document.getElementById("browse-editions");
   const countEl = document.getElementById("brief-count");
   const archiveTitleEl = document.querySelector("[data-brief-archive-title]");
   const latestJsonLink = document.querySelector("[data-brief-json-link]");
@@ -118,18 +120,29 @@
     return mergeLocalized(entry, entry.translations && entry.translations[lang]);
   }
 
-  function renderSources(sources) {
+  function renderSources(sources, firstDateShown = false) {
     if (!Array.isArray(sources) || !sources.length) return "";
 
     return `
       <div class="brief-sources">
-        ${sources.map((source) => {
-          const name = escapeHtml(source.name || source.url || label("source"));
-          const url = /^https?:\/\//i.test(source.url) ? escapeHtml(source.url) : "";
-          const date = source.date ? ` · <time datetime="${escapeHtml(source.date)}">${escapeHtml(source.date)}</time>` : "";
+        ${sources.map((source, index) => {
+          const original = source.name || source.url || label("source");
+          let name = original, url = "";
+          try {
+            const address = new URL(source.url);
+            if (["https:", "http:"].includes(address.protocol) && !address.username && !address.password) {
+              url = escapeHtml(source.url);
+              if (currentLang === "en" && /[\u3400-\u9fff]/.test(original) && !/[a-z]/i.test(original)) {
+                name = address.hostname.replace(/^www\./, "");
+              }
+            }
+          } catch { /* Keep the source attribution as text if the URL is missing or invalid. */ }
+          const title = name !== original ? ` title="${escapeHtml(original)}"` : "";
+          const date = source.date && !(firstDateShown && index === 0)
+            ? ` · <time datetime="${escapeHtml(source.date)}">${escapeHtml(source.date)}</time>` : "";
           return url
-            ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}${date} ↗</a>`
-            : `<span>${name}${date}</span>`;
+            ? `<a href="${url}"${title} target="_blank" rel="noopener noreferrer">${escapeHtml(name)}${date} ↗</a>`
+            : `<span>${escapeHtml(name)}${date}</span>`;
         }).join("")}
       </div>
     `;
@@ -158,6 +171,21 @@
   function renderBrief(brief) {
     const localized = localizeBrief(brief);
     const sections = Array.isArray(localized.sections) ? localized.sections : [];
+    const edition = brief.format === "industry-v1" && typeof renderIndustryEdition === "function"
+      ? renderIndustryEdition(localized, escapeHtml, renderSources) : "";
+    if (issueDate) {
+      const day = new Date(`${brief.date}T00:00:00Z`);
+      issueDate.hidden = !edition || !Number.isFinite(day.getTime());
+      if (!issueDate.hidden) {
+        issueDate.dateTime = brief.date;
+        issueDate.textContent = day.toLocaleDateString(currentLang === "zh" ? "zh-CN" : "en-GB",
+          { dateStyle: "full", timeZone: "UTC" }).replace("星期", "　星期");
+      }
+    }
+    if (edition) {
+      latestEl.innerHTML = edition;
+      return;
+    }
 
     latestEl.innerHTML = `
       <header class="brief-hero">
@@ -185,6 +213,7 @@
       return;
     }
     const list = entries;
+    if (browse) browse.hidden = list.length < 2;
     if (countEl) countEl.textContent = String(list.length);
     if (archiveTitleEl) archiveTitleEl.textContent = label("archive");
     if (latestJsonLink) latestJsonLink.textContent = label("latestJson");
@@ -215,6 +244,7 @@
     activePath = path;
     activeBrief = null;
     briefFailed = false;
+    if (issueDate) issueDate.hidden = true;
     latestEl.textContent = label("loadingLatest");
     try {
       const brief = await getJson(path);
@@ -228,17 +258,28 @@
     scrollToSignal();
   }
 
-  archiveEl.addEventListener("click", event => {
+  browse?.addEventListener("click", () => {
+    const archive = archiveEl.closest("details");
+    archive.open = true;
+    archive.querySelector("summary").focus({ preventScroll: true });
+    archive.scrollIntoView({ block: "start" });
+  });
+
+  archiveEl.addEventListener("click", async event => {
     const button = event.target.closest("[data-brief-path]");
     if (!button) return;
     const path = button.dataset.briefPath;
-    if (!path || (path === activePath && !briefFailed)) return;
+    if (!path) return;
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-    loadBrief(path);
+    if (path !== activePath || briefFailed) await loadBrief(path);
+    if (path === activePath) {
+      latestEl.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   });
 
   function linkedSignal() {
-    return location.hash && [...latestEl.querySelectorAll(".brief-item[id]")].find(el => "#" + encodeURIComponent(el.id) === location.hash);
+    return location.hash && [...latestEl.querySelectorAll("[id]")].find(el => "#" + encodeURIComponent(el.id) === location.hash);
   }
 
   function scrollToSignal() {

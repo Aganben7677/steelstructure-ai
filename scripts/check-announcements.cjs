@@ -3,7 +3,12 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const latest = require('../data/briefs/latest.json');
-const anchor = latest.sections[0].items[0].signalId;
+const archive = require('../data/briefs/index.json');
+const anchor = latest.sections.flatMap(s => s.items)[0].signalId;
+const previous = archive.find(entry => entry.date < latest.date && entry.hasProjects);
+const previousIssue = require('../' + previous.path);
+const oldProject = previousIssue.sections.find(section => section.kind === 'steel')?.items[0] ||
+  previousIssue.sections[0].items[0];
 const item = {
   title: 'New engineering contract <img src=x> & fabrication',
   name: 'Example Contractor', topic: 'contract', url: 'https://example.org/public',
@@ -54,6 +59,9 @@ const sample = {
       send();
       await panel.waitFor();
       assert.ok(Math.abs(await anchorTop() - before) < 2, 'Late feed displaced the deep link');
+      assert.ok(await panel.evaluate(el => el.getBoundingClientRect().top >=
+        document.getElementById('latest-brief').getBoundingClientRect().bottom - 1),
+      'Announcements must follow the edited issue');
       assert.equal(await panel.locator('.announcement-row:visible').count(), 1);
       assert.equal(await rows.count(), 30);
       const first = rows.first().locator('.announcement-source');
@@ -77,15 +85,19 @@ const sample = {
       await page.locator('#lang-toggle').click();
       assert.equal(await panel.locator('.announcement-row:visible').count(), 1);
     }
-    feed = route => route.fulfill({ json: { ...sample, sourcesChecked: 3, items: [item] } });
+    feed = route => route.fulfill({ json: { ...sample, sourcesChecked: 3,
+      items: [{ ...item, signalId: oldProject.signalId }] } });
     await page.goto('/daily.html');
     await panel.waitFor();
     assert.ok(await button.isHidden());
     assert.doesNotMatch(await panel.innerText(), /Some unavailable/);
     await panel.locator('.announcement-brief').click();
-    await page.waitForURL('**/daily.html#' + anchor);
-    await target.waitFor();
-    assert.ok(await anchorTop() >= 64 && await anchorTop() < 760);
+    await page.waitForURL('**/daily.html#' + oldProject.signalId);
+    await page.waitForFunction(id => {
+      const top = document.getElementById(id)?.getBoundingClientRect().top;
+      return top >= document.querySelector('nav').getBoundingClientRect().bottom - 1 && top < innerHeight;
+    }, oldProject.signalId);
+    assert.ok((await page.locator('[id="' + oldProject.signalId + '"]').innerText()).includes(oldProject.headline));
     for (const unavailable of [
       route => route.abort(),
       route => route.fulfill({ status: 404 }),

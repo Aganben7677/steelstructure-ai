@@ -124,6 +124,17 @@
 .home-daily-card h3 { font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.43; margin: 10px 0 12px; }
 .home-daily-card h3 a { color: inherit; }
 .home-daily-card p { color: var(--text-secondary); font-size: .95rem; line-height: 1.75; margin-bottom: 20px; }
+.home-daily-card small { color: var(--text-secondary); line-height: 1.5; }
+.home-steel-prices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  width: 100%;
+  margin: 9px 0 20px;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.home-steel-prices dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .home-daily-card .brief-source { font-size: .9rem; margin-top: auto; }
 .brief-source::after { content: " ↗"; }
 .home-epc { background: var(--bg-secondary); }

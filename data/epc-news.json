@@ -1,4 +1,5 @@
 {
+  "checkedAt": "2026-12-18T07:06:38+08:00",
   "items": [
     {
       "id": "bechtel-intel-fab-62",
@@ -46,6 +47,21 @@
       }
     },
     {
+      "headline": "KBR ammonia-cracking technology advances to commercial deployment",
+      "summary": "ISU Chemical's Suso hydrogen project in South Korea has reached a final investment decision, with EPC execution underway. KBR will license its H2ACT technology and provide engineering, proprietary equipment and digital monitoring for the 10-tonne-per-day unit.",
+      "translations": {
+        "zh": {
+          "headline": "KBR 氨裂解技术进入商业化部署阶段",
+          "summary": "韩国 ISU Chemical 的 Suso 制氢项目已作出最终投资决定，工程、采购和施工工作正在开展。KBR 将为日产氢 10 吨的装置授权其 H2ACT 技术，并提供工程服务、专有设备和数字监测。"
+        }
+      },
+      "id": "kbr-h2act-suso-final-investment-decision",
+      "company": "KBR",
+      "category": "strategy",
+      "date": "2026-12-14",
+      "url": "https://investors.kbr.com/news-and-events/news/news-details/2026/ISU-Chemical-Reaches-FID-on-Commercial-Scale-Project-Deploying-KBRs-H2ACT-Ammonia-Cracking-Technology/default.aspx"
+    },
+    {
       "headline": "Hyundai E&C signs additional engineering contract for Kozloduy nuclear units",
       "summary": "Hyundai E&C signed an additional engineering services contract for Bulgaria’s Kozloduy Units 7 and 8. Its consortium with Westinghouse plans to develop the execution plan and support negotiations for the main EPC contract, which has yet to be signed.",
       "translations": {
@@ -74,6 +90,21 @@
       "category": "award",
       "date": "2026-12-14",
       "url": "https://edit.skanska.com/en/group/media/press-releases/2026/skanska-secures-gbp-96m-about-sek-1.2-billion-to-continue-work-on-major-new-highway-in-south-east-england-uk/contentassets/press-release-20261214-uk-ltc-award.pdf"
+    },
+    {
+      "headline": "Técnicas Reunidas receives notice to proceed on Voerde power plant",
+      "summary": "Técnicas Reunidas received notice to proceed on the hydrogen-ready Voerde combined-cycle power station in Germany, the second of three such projects awarded to it by RWE. The company added the associated investment for Voerde and Weisweiler to its backlog; this is not reported as recognized revenue.",
+      "translations": {
+        "zh": {
+          "headline": "Técnicas Reunidas 收到福尔德电站开工通知",
+          "summary": "Técnicas Reunidas 收到德国福尔德氢能就绪型燃气联合循环电站的开工通知，这是 RWE 授予该公司的三个同类项目中第二个收到此类通知的项目。公司已将福尔德和魏斯魏勒电站的相关投资计入在手订单，并未将其报告为已确认收入。"
+        }
+      },
+      "id": "tecnicas-reunidas-voerde-notice-to-proceed",
+      "company": "Técnicas Reunidas",
+      "category": "award",
+      "date": "2026-12-10",
+      "url": "https://www.tecnicasreunidas.es/tecnicas-reunidas-begins-development-of-the-voerde-hydrogen-ready-combined-cycle-gas-power-station-for-rwe-in-germany/"
     },
     {
       "id": "vinci-construction-ohla-zs-agreement",
@@ -105,6 +136,5 @@
         }
       }
     }
-  ],
-  "checkedAt": "2026-12-17T10:16:17+08:00"
+  ]
 }

@@ -15,17 +15,28 @@ const projectBriefs = (() => {
   }
   const load = (file = 'latest') => loadJson('data/briefs/' + file + '.json');
   const loadNews = () => loadJson('data/epc-news.json');
+  // Only project records belong on the map. Earlier editions also used EPC sections for projects.
   function records(issue) {
-    return issue.sections.flatMap(section => section.items || []).filter(item => item.signalId && item.stage).map(item => {
+    const items = issue.sections.filter(section => section.kind !== 'industry')
+      .flatMap(section => section.items || []);
+    return items.filter(item => item.signalId && item.stage).map(item => {
       const names = ['owners', 'epcs'].flatMap(key =>
         (item.entityRefs?.[key] || []).map(id => issue.entities?.[key]?.[id]?.name));
       const fields = ['project', 'headline', 'country', 'region', 'location', 'sector', 'company', 'stage', 'impact'];
       const terms = [item, item.translations?.zh].flatMap(copy => fields.map(key => copy?.[key]));
-      const keywords = [...terms, ...names, ...item.sources.map(source => source.name)].join(' ').toLowerCase();
+      const keywords = [...terms, ...names, ...(item.sources || []).map(source => source.name)].join(' ').toLowerCase();
       return { item, keywords };
     });
   }
-  return { load, loadNews, records };
+
+  function industry(issue) {
+    if (issue.format !== 'industry-v1') return [];
+    return issue.sections.filter(section => section.kind === 'industry')
+      .flatMap(section => section.items || []).filter(item => item?.headline &&
+        typeof item.signalId === 'string' && item.signalId.startsWith(issue.date + '-') &&
+        /^[\w-]+$/.test(item.signalId) && Object.hasOwn(i18n.en, 'brief_topic_' + item.topic));
+  }
+  return { load, loadNews, records, industry };
 })();
 
 // Header controls are shared by every non-redirect page.
@@ -78,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Match either language, but display only the selected one.
   const pages = [
     ['nav_home', 'index.html', 'steelstructure.ai'],
-    ['nav_daily', 'daily.html', 'industry brief news 行业 简报 新闻'],
+    ['nav_daily', 'daily.html', 'structural steel industry brief news 钢结构 产业链 行业 简报 新闻 要闻'],
     ['nav_epc', 'epc.html', 'epc contractors company news 总包商 承包商 企业动态'],
     ['nav_projects', 'hot-projects-map.html', 'projects opportunity 项目 地图'],
     ['nav_supply', 'supply-map.html', 'supplier steel mill fabricator port 供应商 钢厂 加工厂 港口'],
@@ -128,10 +139,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load each feed independently so one outage does not hide the other results.
   const searchFeeds = [
-    async () => projectBriefs.records(await projectBriefs.load()).map(({ item, keywords }) => [
-      'daily.html#' + encodeURIComponent(item.signalId), item.project,
-      item.translations?.zh?.project || item.project, keywords
-    ]),
+    async () => {
+      const issue = await projectBriefs.load();
+      const articles = projectBriefs.industry(issue).map(item => {
+        const topic = 'brief_topic_' + item.topic;
+        const zh = item.translations?.zh;
+        const terms = [item.topic, i18n.en[topic], i18n.zh[topic], issue.date,
+          ...[item, zh].flatMap(copy => [copy?.progress, copy?.impact, copy?.followUp, copy?.period,
+            ...(copy?.metrics || []).flatMap(metric => [metric.label, metric.value, metric.change])]),
+          ...(item.sources || []).flatMap(source => [source.name, source.date])];
+        return ['daily.html#' + encodeURIComponent(item.signalId), item.headline,
+          zh?.headline || item.headline, terms.join(' ')];
+      });
+      const projects = projectBriefs.records(issue).map(({ item, keywords }) => [
+        'daily.html#' + encodeURIComponent(item.signalId), item.project,
+        item.translations?.zh?.project || item.project, keywords
+      ]);
+      return [...articles, ...projects];
+    },
     async () => (await projectBriefs.loadNews()).items
       .filter(item => item?.id && item.headline && /^https:\/\//i.test(item.url) && /^[a-z0-9_-]+$/i.test(item.id))
       .map(item => [

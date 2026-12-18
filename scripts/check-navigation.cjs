@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const { createPreview } = require('./preview.cjs');
+const latest = require('../data/briefs/latest.json');
 
 const root = path.resolve(__dirname, '..');
 const files = fs.readdirSync(root).filter(name => name.endsWith('.html') && fs.readFileSync(path.join(root, name), 'utf8').includes('<nav'));
@@ -21,8 +22,16 @@ const server = createPreview();
     // Exercise the fallback while keeping this check independent of external map services.
     await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
     await page.goto(origin + 'daily.html');
-    await page.waitForSelector('.brief-hero');
-    assert.match(await page.locator('.brief-hero h2').innerText(), /简报/);
+    if (latest.format === 'industry-v1') {
+      await page.waitForSelector('#latest-brief .industry-edition');
+      assert.equal(await page.locator('#edition-date').getAttribute('datetime'), latest.date);
+      const first = page.locator('.industry-edition .brief-item').first();
+      const id = await first.getAttribute('id');
+      const item = latest.sections.flatMap(section => section.items).find(item => item.signalId === id);
+      assert.equal(await first.locator('h2').innerText(), item.translations.zh.headline);
+    } else {
+      assert.equal(await page.locator('.brief-hero h2').innerText(), latest.translations.zh.title);
+    }
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
     await page.click('#lang-toggle');
     await page.click('#theme-toggle');
@@ -89,15 +98,17 @@ const server = createPreview();
     await page.keyboard.press('Enter');
     await page.waitForSelector('#welding[open]');
     await page.goto(origin);
-    const target = page.locator('.home-daily-card h3 a').nth(1);
+    const target = page.locator('.home-daily-card h3 a').first();
     const headline = await target.innerText();
     await target.click();
     await page.waitForURL(origin + 'daily.html#*');
     const id = new URL(page.url()).hash.slice(1);
     const article = page.locator('.brief-item[id="' + id + '"]');
-    assert.equal(await article.locator('h3').innerText(), headline);
+    assert.equal(await article.locator('h2, h3').innerText(), headline);
     const { y } = await article.boundingBox();
-    assert.ok(y >= 64 && y < 105, 'Selected headline should be just below navigation');
+    const nav = await page.locator('nav').boundingBox();
+    assert.ok(y >= nav.y + nav.height - 1 && y < nav.y + nav.height + 55,
+      'Selected headline should be just below navigation at ' + y);
     assert.deepEqual(errors, []);
     console.log('PASS: ' + files.length + ' pages, language and theme persistence, mobile menus, keyboard search, offline maps and direct brief links.');
   } finally {

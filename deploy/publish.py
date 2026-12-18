@@ -9,7 +9,7 @@ import tempfile
 
 from refresh import ROOT, SITE, STATE, PUBLIC, TODAY, NOW, read, export
 sys.path.insert(0, str(ROOT/'automation'))
-from editor import context
+from editor import MAX_APPROVALS, context
 from editor_rules import vetted
 
 def prepare(site, mode, batch, registry):
@@ -20,12 +20,12 @@ def prepare(site, mode, batch, registry):
     prior,_=context(data)
     latest=read(data/'briefs/latest.json')['date']
     payload=batch['payload']
-    if mode=='evening' or latest>=today:
-        payload={**payload,'steel':[]}
-    if not isinstance(batch['approved'],list) or len(batch['approved'])>9:
+    if mode=='evening' or (latest>=today and mode!='trial'):
+        payload={**payload,'steel':[],'industry':[]}
+    if not isinstance(batch['approved'],list) or len(batch['approved'])>MAX_APPROVALS:
         raise ValueError("Invalid review")
     brief,news=vetted(payload,today,registry,prior,set(batch['approved']))
-    if brief and any(row['date']>=today for row in read(data/'briefs/index.json')):
+    if brief and mode!='trial' and any(row['date']>=today for row in read(data/'briefs/index.json')):
         raise ValueError('Today or a later issue already exists')
     return brief,news
 
@@ -40,6 +40,8 @@ def publish_brief(site,brief,dry):
         raise ValueError("Publisher check failed")
 
 def apply(mode, batch, registry, site=SITE, dry=False):
+    if mode=='trial' and not dry:
+        raise ValueError('Trials cannot write to the site')
     brief,news=prepare(site,mode,batch,registry)
     if brief:
         publish_brief(site,brief,True)
@@ -53,6 +55,7 @@ def apply(mode, batch, registry, site=SITE, dry=False):
             json.dump(dict(items=updates,checkedAt=NOW.isoformat(timespec='seconds')),f,ensure_ascii=False)
         os.replace(f.name,epc)
     print(json.dumps(dict(mode=mode,day=TODAY.isoformat(),dry=dry,issue=bool(brief),
+                          sectionCounts={s['kind']:len(s['items']) for s in brief['sections']} if brief else {},
                           epcAdded=len(news),epcTotal=len(updates))),flush=True)
 
 def main(mode):

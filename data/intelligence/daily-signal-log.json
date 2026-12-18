@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1",
   "description": "Master log of structured intelligence signals extracted from Daily Steel Structure Briefs.",
-  "lastUpdated": "2026-12-16T17:23:51+08:00",
+  "lastUpdated": "2026-12-18T17:20:04+08:00",
   "signals": [
     {
       "signalId": "2026-06-18-micron-bechtel-ny-semiconductor",
@@ -430,6 +430,138 @@
           "name": "Fluor",
           "url": "https://newsroom.fluor.com/news-releases/news-details/2026/Fluor-Awarded-Engineering-and-Procurement-Contract-for-Carbon-Capture-Project-with-Federated-Co-operatives-Limited-in-Canada/default.aspx",
           "date": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-17-hs2-curzon-street-u-beams",
+      "briefDate": "2026-12-17",
+      "briefPath": "data/briefs/2026-12-17.json",
+      "section": "Structural steel on site",
+      "signalType": "steel_erection",
+      "headline": "Crews install steel U-beams at Birmingham’s Curzon Street station",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "sector": "Rail infrastructure",
+      "stage": "Steel beam installation underway",
+      "projectRefs": [
+        "hs2-birmingham-curzon-street"
+      ],
+      "ownerRefs": [
+        "hs2-ltd"
+      ],
+      "epcRefs": [],
+      "steelRelevance": "Installation is underway, but the update gives no beam count or tonnage and does not name the steel supplier.",
+      "followUpAction": "For a supply reference, check the station contractor’s package records for the beam fabricator and the division of work between fabrication and erection.",
+      "confidence": "high",
+      "sourceNames": [
+        "UK Department for Transport and HS2 Ltd"
+      ],
+      "sources": [
+        {
+          "name": "UK Department for Transport and HS2 Ltd",
+          "url": "https://www.gov.uk/government/speeches/hs2-6-monthly-report-to-parliament-december-2026",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-17-iu-health-lafayette-topping-out",
+      "briefDate": "2026-12-17",
+      "briefPath": "data/briefs/2026-12-17.json",
+      "section": "Structural steel on site",
+      "signalType": "steel_topping_out",
+      "headline": "IU Health tops out its Lafayette cancer center",
+      "country": "United States",
+      "region": "North America",
+      "sector": "Healthcare buildings",
+      "stage": "Primary steel frame complete",
+      "projectRefs": [
+        "iu-health-cancer-center-lafayette"
+      ],
+      "ownerRefs": [
+        "iu-health"
+      ],
+      "epcRefs": [],
+      "steelRelevance": "The milestone covers the primary steel frame. The announcement does not identify the fabricator or disclose steel tonnage.",
+      "followUpAction": "Check the construction team’s published credits for the fabricator and erector before citing this project as a reference.",
+      "confidence": "high",
+      "sourceNames": [
+        "IU Health"
+      ],
+      "sources": [
+        {
+          "name": "IU Health",
+          "url": "https://iuhealth.org/for-media/press-releases/nr-iu-health-reaches-construction-milestone-on-new-cancer-center-on-arnett-hospital-campus",
+          "date": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-17-harriet-alpha-decommissioning",
+      "briefDate": "2026-12-17",
+      "briefPath": "data/briefs/2026-12-17.json",
+      "section": "Offshore project delivery",
+      "signalType": "decommissioning_complete",
+      "headline": "McDermott completes Harriet Alpha platform removal for Santos",
+      "country": "Australia",
+      "region": "Oceania",
+      "sector": "Offshore oil and gas",
+      "stage": "Decommissioning complete",
+      "projectRefs": [
+        "harriet-alpha-decommissioning"
+      ],
+      "ownerRefs": [
+        "santos"
+      ],
+      "epcRefs": [
+        "mcdermott"
+      ],
+      "steelRelevance": "The reported weights describe existing structures removed from service. McDermott’s completed scope also included fabricating specialized equipment for the work.",
+      "followUpAction": "When comparing removal projects, record structure weights separately from individual lift weights. The announcement gives no tonnage for newly fabricated equipment.",
+      "confidence": "high",
+      "sourceNames": [
+        "McDermott"
+      ],
+      "sources": [
+        {
+          "name": "McDermott",
+          "url": "https://www.mcdermott.com/press-release-detail/123083/mcdermott-completes-harriet-alpha-decommissioning-project",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "signalId": "2026-12-18-northampton-river-nene-railway-bridge",
+      "briefDate": "2026-12-18",
+      "briefPath": "data/briefs/2026-12-18.json",
+      "section": "Project milestones",
+      "signalType": "steel-bridge-trial-assembly",
+      "headline": "A 40-beam trial fit ahead of a six-day deck replacement",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "sector": "Rail infrastructure",
+      "stage": "Trial assembly complete",
+      "projectRefs": [
+        "northampton-river-nene-railway-bridge"
+      ],
+      "ownerRefs": [
+        "network-rail"
+      ],
+      "epcRefs": [
+        "murphy"
+      ],
+      "steelRelevance": "The £9.3 million budget covers the entire renewal of the 51 m deck. Steel tonnage was not disclosed.",
+      "followUpAction": "For comparable work, confirm who covers trial fitting, dismantling, marking and cross-border transport.",
+      "confidence": "high",
+      "sourceNames": [
+        "Network Rail"
+      ],
+      "sources": [
+        {
+          "name": "Network Rail",
+          "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-reaches-major-milestone-ahead-of-northampton-bridge-replacement-this-christmas",
+          "date": "2026-12-15"
         }
       ]
     }

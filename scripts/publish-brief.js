@@ -23,8 +23,96 @@ function fields(obj, keys, label) {
 }
 
 function dateCheck(date, label) {
-  check(/^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
+  check(typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
     new Date(date).toISOString().slice(0, 10) === date, label + ' must be a valid YYYY-MM-DD');
+}
+
+const topics = new Set(['market', 'customers', 'fabrication', 'standards', 'coatings', 'infrastructure', 'logistics', 'trends']);
+
+function onlyKeys(obj, allowed, label) {
+  check(obj && typeof obj === 'object' && !Array.isArray(obj), label + ' must be an object');
+  for (const key of Object.keys(obj)) check(allowed.includes(key), 'Unexpected field ' + label + '.' + key);
+}
+
+function metricNumbers(value = '') {
+  return (value.normalize('NFKC').replace(/,/g, '').replace(/−/g, '-').match(/[-+]?\d+(?:\.\d+)?/g) || []).join('|');
+}
+
+function validateIndustry(item, date) {
+  const id = item.signalId;
+  const zh = item.translations?.zh;
+  const copy = ['headline', 'progress', 'impact', 'followUp', 'period', 'metrics', 'nextLabel'];
+  onlyKeys(item, [...copy, 'signalId', 'topic', 'confidence', 'sources', 'translations', 'nextDate'], id);
+  onlyKeys(item.translations, ['zh'], id + '.translations');
+  onlyKeys(zh, copy, id + '.translations.zh');
+  check(topics.has(item.topic), id + ' has invalid topic');
+  fields(item, 'headline progress', id);
+  fields(zh, 'headline progress', id + '.translations.zh');
+
+  const active = key => {
+    for (const obj of [item, zh]) {
+      check(!Object.hasOwn(obj, key) || typeof obj[key] === 'string', id + '.' + key + ' must be a string');
+    }
+    const present = Boolean(item[key]?.trim());
+    check(present === Boolean(zh[key]?.trim()), id + '.' + key + ' must match in both languages');
+    return present;
+  };
+  const impact = active('impact');
+  const followUp = active('followUp');
+  check(impact || followUp, id + ' needs impact or followUp');
+  if (Object.hasOwn(item, 'period') || Object.hasOwn(zh, 'period')) {
+    fields(item, 'period', id);
+    fields(zh, 'period', id + '.translations.zh');
+  }
+  if (Object.hasOwn(item, 'metrics') || Object.hasOwn(zh, 'metrics')) {
+    if (item.topic === 'market') fields(item, 'period', id);
+    check(Array.isArray(item.metrics) && item.metrics.length >= 1 && item.metrics.length <= 3 &&
+      Array.isArray(zh.metrics) && zh.metrics.length === item.metrics.length, id + ' needs 1–3 matching bilingual metrics');
+    for (let i = 0; i < item.metrics.length; i++) {
+      const label = id + '.metrics[' + i + ']';
+      const pair = [item.metrics[i], zh.metrics[i]];
+      for (const metric of pair) {
+        onlyKeys(metric, ['label', 'value', 'change'], label);
+        fields(metric, 'label value', label);
+        if (Object.hasOwn(metric, 'change')) check(typeof metric.change === 'string', label + '.change must be a string');
+      }
+      check(Boolean(pair[0].change?.trim()) === Boolean(pair[1].change?.trim()), label + '.change must match in both languages');
+      for (const key of ['value', 'change']) {
+        check(metricNumbers(pair[0][key]) === metricNumbers(pair[1][key]), label + '.' + key + ' numbers must match in both languages');
+      }
+    }
+  }
+  if (Object.hasOwn(item, 'nextDate') || Object.hasOwn(item, 'nextLabel') || Object.hasOwn(zh, 'nextLabel')) {
+    dateCheck(item.nextDate, id + '.nextDate');
+    check(item.nextDate >= date, id + '.nextDate precedes issue');
+    fields(item, 'nextLabel', id);
+    fields(zh, 'nextLabel', id + '.translations.zh');
+  }
+}
+
+// Ignore campaign parameters and fragments for comparison only. Keep the exact cited URL.
+function sourceKey(url) {
+  const params = [...url.searchParams].filter(([name]) => !/^(?:utm_.*|gclid|fbclid)$/i.test(name));
+  return JSON.stringify([url.origin, url.pathname.replace(/\/+$/, ''), params.sort()]);
+}
+
+function validateSources(item, date, seen) {
+  const id = item.signalId;
+  check(Array.isArray(item.sources) && item.sources.length, id + ' needs a dated source');
+  for (const source of item.sources) {
+    fields(source, 'name url date', id + '.sources');
+    dateCheck(source.date, id + '.source.date');
+    check(source.date <= date, id + ' source is newer than issue');
+    const url = new URL(source.url);
+    check(/^https?:$/.test(url.protocol) && !url.username && !url.password, id + ' has invalid source URL');
+    if (seen) {
+      onlyKeys(source, ['name', 'url', 'date'], id + '.sources');
+      check(/^https:\/\/[^/\s\\?#]/i.test(source.url) && !/[\s\\\x00-\x1f\x7f]/.test(source.url), id + ' needs an HTTPS source URL');
+      const key = sourceKey(url);
+      check(!seen.has(key), id + ' has duplicate source URL');
+      seen.add(key);
+    }
+  }
 }
 
 function validate(brief) {
@@ -32,6 +120,10 @@ function validate(brief) {
   dateCheck(brief.date, 'brief.date');
   check(Array.isArray(brief.sections) && brief.sections.length, 'Missing sections');
   const structured = Object.hasOwn(brief, 'entities');
+  const industry = brief.format === 'industry-v1';
+  check(!Object.hasOwn(brief, 'format') || industry, 'Unknown brief format');
+  check(!industry || structured, 'industry-v1 requires entities');
+  const kinds = industry ? ['industry', 'steel'] : ['steel', 'epc'];
   if (structured) {
     fields(brief, 'summary generatedAt language', 'brief');
     fields(brief.translations?.zh, 'title summary', 'brief.translations.zh');
@@ -43,10 +135,13 @@ function validate(brief) {
     }
   }
   const seen = new Set();
+  const sources = industry ? new Set() : null;
+  const titles = new Set();
   for (const section of brief.sections) {
     fields(section, 'title', 'section');
+    check(section.kind !== 'industry' || industry, 'Industry section requires industry-v1');
     if (structured) {
-      check(['steel', 'epc'].includes(section.kind), 'Section kind must be steel or epc');
+      check(kinds.includes(section.kind), 'Section kind must be ' + kinds.join(' or '));
       fields(section.translations?.zh, 'title', section.title + '.translations.zh');
     }
     check(Array.isArray(section.items) && section.items.length, section.title + ' needs items');
@@ -59,6 +154,19 @@ function validate(brief) {
       check(typeof id === 'string' && id.startsWith(brief.date + '-') &&
         /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/i.test(id.slice(11)) && !seen.has(id), 'Invalid or duplicate signalId: ' + id);
       seen.add(id);
+      if (industry) {
+        check(seen.size <= 8, 'industry-v1 supports at most 8 items');
+        check(item.confidence === 'high', id + ' requires high confidence');
+        fields(item, 'headline', id);
+        const title = item.headline.trim().toLowerCase().replace(/\s+/g, ' ');
+        check(!titles.has(title), id + ' has duplicate headline');
+        titles.add(title);
+      }
+      validateSources(item, brief.date, sources);
+      if (section.kind === 'industry') {
+        validateIndustry(item, brief.date);
+        continue;
+      }
       const bilingual = 'headline project company location country region sector stage progress impact followUp';
       fields(item, 'signalType confidence ' + bilingual, id);
       fields(item.translations?.zh, bilingual, id + '.translations.zh');
@@ -71,14 +179,6 @@ function validate(brief) {
       check(refs.projects.length === 1 && refs.owners.length, id + ' needs one project and at least one owner');
       check(Array.isArray(item.potentialPackages) &&
         item.potentialPackages.every(v => typeof v === 'string' && v.trim()), id + ' has invalid potentialPackages');
-      check(Array.isArray(item.sources) && item.sources.length, id + ' needs a dated source');
-      for (const source of item.sources) {
-        fields(source, 'name url date', id + '.sources');
-        dateCheck(source.date, id + '.source.date');
-        check(source.date <= brief.date, id + ' source is newer than issue');
-        const url = new URL(source.url);
-        check(/^https?:$/.test(url.protocol) && !url.username && !url.password, id + ' has invalid source URL');
-      }
     }
   }
 }
@@ -135,7 +235,8 @@ function intelligence(issues, managedDates) {
   const curatedDates = new Set([...db.signals.values()].map(signal => signal.briefDate));
   for (const brief of issues) {
     check(!curatedDates.has(brief.date), 'Cannot replace a manually indexed issue: ' + brief.date);
-    for (const section of brief.sections) for (const item of section.items) {
+    // Structured industry stories appear in the archive only, never in project or entity indexes.
+    for (const section of brief.sections.filter(s => s.kind !== 'industry')) for (const item of section.items) {
       const { signalId, signalType, headline, country, region, sector, stage, confidence, sources } = item;
       const { projects, owners, epcs } = item.entityRefs;
       const sourceNames = unique(sources.map(s => s.name));

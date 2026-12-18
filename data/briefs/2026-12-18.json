@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T17:20:04+08:00",
+  "language": "en",
+  "title": "Adaptive welding, steel prices and a new standard for hot-rolled sections",
+  "summary": "How to assess shop time savings, check the standard on an order and screen bridge work for steel packages.",
+  "translations": {
+    "zh": {
+      "title": "厚板自动焊、钢材行情与热轧型钢标准换版",
+      "summary": "从车间工时到订货标准，看看哪些变化会影响报价、验收和项目跟进。"
+    }
+  },
+  "sections": [
+    {
+      "kind": "industry",
+      "title": "Industry in brief",
+      "translations": {
+        "zh": {
+          "title": "产业链要闻"
+        }
+      },
+      "items": [
+        {
+          "signalId": "2026-12-18-crchi-adaptive-welding",
+          "topic": "fabrication",
+          "confidence": "high",
+          "headline": "Where does automation save time on 90 mm plate?",
+          "progress": "CRCHI tested adaptive welding on 41 types of components, including supports and lugs for tunnel boring machines. A laser scans each weld groove before the system plans the passes. Manual robot teaching and programming time fell by 50% to 70%.",
+          "followUp": "For a shop trial, time programming, fit-up, welding and repairs separately. Compare total labour hours per tonne of accepted work before revising estimates.",
+          "metrics": [
+            {
+              "label": "Plate range",
+              "value": "20–90 mm"
+            },
+            {
+              "label": "Groove types",
+              "value": "121"
+            },
+            {
+              "label": "Less programming time",
+              "value": "50%–70%"
+            }
+          ],
+          "translations": {
+            "zh": {
+              "headline": "90 毫米厚板自动焊，工时省在哪一步？",
+              "progress": "铁建重工在盾构机支腿、耳座等 41 种零件上验证自适应焊接。系统先用激光扫描坡口，再规划多层多道焊。人工示教编程用时缩短了 50% 至 70%。",
+              "followUp": "估算整件工时不能直接套用这个降幅。可以选一批常做的构件，把编程、组对、施焊和返修分别计时，再比较每吨合格构件的总工时。",
+              "metrics": [
+                {
+                  "label": "验证板厚",
+                  "value": "20–90 毫米"
+                },
+                {
+                  "label": "坡口类型",
+                  "value": "121 类"
+                },
+                {
+                  "label": "示教编程时间降幅",
+                  "value": "50%–70%"
+                }
+              ]
+            }
+          },
+          "sources": [
+            {
+              "url": "https://gxt.hunan.gov.cn/gxt/xxgk_71033/gzdt/qyzx/202612/t20261214_34125455.html",
+              "name": "湖南省工业和信息化厅",
+              "date": "2026-12-14"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-18-china-nbs-dec-early-plate",
+          "topic": "market",
+          "confidence": "high",
+          "headline": "Steel prices in China",
+          "progress": "Plate was broadly flat in early December. Coil edged up while angles eased.",
+          "followUp": "These are national market averages. Check grade, origin and delivery terms for project quotes.",
+          "period": "Early Dec vs late Nov · Prices and changes in CNY/t",
+          "metrics": [
+            {
+              "label": "Plate · Q235 20 mm",
+              "value": "3,288.2",
+              "change": "+0.2"
+            },
+            {
+              "label": "Hot-rolled coil · Q235 4.75–11.5 mm",
+              "value": "3,179.1",
+              "change": "+6.0"
+            },
+            {
+              "label": "Angles · 5#",
+              "value": "3,350.6",
+              "change": "−9.0"
+            }
+          ],
+          "translations": {
+            "zh": {
+              "headline": "中国钢材价格",
+              "progress": "12 月上旬，普通中板价格持稳，热卷小幅上涨，角钢回落。",
+              "followUp": "全国流通市场监测均价。项目报价时另核材质、产地和交货条件。",
+              "period": "12 月上旬较 11 月下旬，价格与涨跌额均为元/吨",
+              "metrics": [
+                {
+                  "label": "普通中板 · Q235 20 mm",
+                  "value": "3,288.2",
+                  "change": "+0.2"
+                },
+                {
+                  "label": "热轧板卷 · Q235 4.75–11.5 mm",
+                  "value": "3,179.1",
+                  "change": "+6.0"
+                },
+                {
+                  "label": "角钢 · 5#",
+                  "value": "3,350.6",
+                  "change": "−9.0"
+                }
+              ]
+            }
+          },
+          "sources": [
+            {
+              "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261214_1966062.html",
+              "name": "国家统计局",
+              "date": "2026-12-14"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-18-aisi-week-20261212",
+          "topic": "market",
+          "confidence": "high",
+          "headline": "US weekly raw steel output falls",
+          "progress": "In the week to 12 December, US mills produced an estimated 1.845 million net tons of raw steel, down 4.3% week on week. Capacity utilisation was 79.9%.",
+          "followUp": "Check mill schedules before estimating lead times.",
+          "translations": {
+            "zh": {
+              "headline": "美国粗钢周产量回落",
+              "progress": "截至 12 月 12 日当周，美国粗钢产量估计为 184.5 万短吨，环比下降 4.3%，产能利用率为 79.9%。",
+              "followUp": "核对具体钢厂的排产表后再判断交期。"
+            }
+          },
+          "sources": [
+            {
+              "url": "https://www.steel.org/industry-data/",
+              "name": "AISI",
+              "date": "2026-12-12"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-18-gb-706-2026-effective",
+          "topic": "standards",
+          "confidence": "high",
+          "headline": "Which edition of the hot-rolled section standard is on your order?",
+          "progress": "China published GB/T 706-2026 on 25 May. This voluntary national standard for hot-rolled sections took effect on 1 December and supersedes GB/T 706-2016.",
+          "followUp": "Compare the edition on material schedules, orders and mill certificates. Clarify the applicable version if the contract still specifies 2016.",
+          "period": "Effective 1 December 2026",
+          "translations": {
+            "zh": {
+              "headline": "《热轧型钢》换版，订货单写的是哪一版？",
+              "progress": "推荐性国家标准 GB/T 706-2026 于 5 月 25 日发布，12 月 1 日实施，全部代替 GB/T 706-2016。",
+              "followUp": "对照材料清单、订货单和材质证明书上的标准号与年份。合同仍指定旧版时，先与客户确认适用版本。",
+              "period": "2026 年 12 月 1 日实施"
+            }
+          },
+          "sources": [
+            {
+              "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=52AF72FB02B1403AE06397BE0A0AD6A8",
+              "name": "全国标准信息公共服务平台",
+              "date": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-18-jotun-1709xt-testing",
+          "topic": "coatings",
+          "confidence": "high",
+          "headline": "After 375 fire tests, what should an estimator still check?",
+          "progress": "Jotun reports that its team evaluated more than 400 formulations and ran 375 fire tests during development of Jotachar 1709 XT.",
+          "followUp": "Identify whether the specification calls for pool or jet fire protection. Verify exposure, duration and steel section against the applicable test evidence.",
+          "translations": {
+            "zh": {
+              "headline": "防火涂料做了 375 次试验，报价时还要问什么？",
+              "progress": "佐敦披露，Jotachar 1709 XT 研发期间测试了超过 400 种配方，开展了 375 次防火试验。",
+              "followUp": "先分清项目要求的是池火还是喷射火，再逐项核对检测报告覆盖的工况、耐火时间和构件规格。"
+            }
+          },
+          "sources": [
+            {
+              "url": "https://www.jotun.com/sa-en/news-and-insights/jotun-insider/designing-for-the-long-term",
+              "name": "Jotun",
+              "date": "2026-12-07"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-18-tyne-bridge-arch-restoration",
+          "topic": "customers",
+          "confidence": "high",
+          "headline": "Newcastle sets out the next stage of Tyne Bridge repairs",
+          "progress": "The protection deck above the roadway was completed in December. Restoration of the main arch is planned for early 2027. Earlier phases on both sides included grit blasting, repairs and repainting.",
+          "followUp": "Check the scope split between steel repairs and coating work. The council update contains no new subcontract invitation.",
+          "translations": {
+            "zh": {
+              "headline": "纽卡斯尔市政府披露泰恩桥主拱修复计划",
+              "progress": "泰恩桥车道上方的防护结构已于 12 月完工，主拱修复计划于 2027 年初启动。此前桥梁两侧的工程包括喷砂除锈、结构修补和重涂。",
+              "followUp": "关注主拱钢构件修补与涂装分工。市政府此次公布了施工计划，未发布新的分包邀请。"
+            }
+          },
+          "sources": [
+            {
+              "url": "https://new.newcastle.gov.uk/news/2026/tyne-bridge-restoration-achieves-major-milestones-2026",
+              "name": "Newcastle City Council",
+              "date": "2026-12-16"
+            }
+          ]
+        },
+        {
+          "signalId": "2026-12-18-key-bridge-south-approach",
+          "topic": "infrastructure",
+          "confidence": "high",
+          "headline": "Are new steel girders in the Key Bridge south approach bid?",
+          "progress": "The roughly 3,000-foot land approach specifies prestressed concrete girders. Removal and salvage of the old steel girders have already been awarded separately.",
+          "followUp": "The notice identifies no new steel girder supply package. Review the bid schedule and addenda before tendering.",
+          "nextLabel": "Key Bridge south approach bids due",
+          "translations": {
+            "zh": {
+              "headline": "美国 Key Bridge 南引桥招标，需要新钢梁吗？",
+              "progress": "约 3,000 英尺的南侧陆上引桥采用预应力混凝土梁。旧钢梁拆除及回收已另行授标。",
+              "followUp": "这份公告未列出新钢梁供货需求。投标前请核实正式工程量清单和补遗。",
+              "nextLabel": "Key Bridge 南引桥投标截止"
+            }
+          },
+          "sources": [
+            {
+              "url": "https://governor.maryland.gov/news/press-releases/governor-moore-announces-mdta-seeks-bids-key-bridge-rebuild-south-land-approach-contract",
+              "name": "State of Maryland",
+              "date": "2026-12-16"
+            }
+          ],
+          "nextDate": "2027-01-28"
+        }
+      ]
+    },
+    {
+      "kind": "steel",
+      "title": "Project milestones",
+      "translations": {
+        "zh": {
+          "title": "项目进展"
+        }
+      },
+      "items": [
+        {
+          "headline": "A 40-beam trial fit ahead of a six-day deck replacement",
+          "project": "River Nene railway bridge renewal",
+          "company": "Network Rail and Murphy",
+          "location": "Near Northampton, England",
+          "country": "United Kingdom",
+          "region": "Europe",
+          "sector": "Rail infrastructure",
+          "stage": "Trial assembly complete",
+          "progress": "Network Rail and Murphy trial-fitted 40 beams and a steel walkway. Components will travel from Ireland to Northampton for a six-day railway closure from 27 December to 1 January.",
+          "impact": "The £9.3 million budget covers the entire renewal of the 51 m deck. Steel tonnage was not disclosed.",
+          "followUp": "For comparable work, confirm who covers trial fitting, dismantling, marking and cross-border transport.",
+          "translations": {
+            "zh": {
+              "headline": "英国内内河铁路桥 40 根梁完成试拼，计划用六天更换桥面",
+              "project": "内内河铁路桥更新工程",
+              "company": "Network Rail 和 Murphy",
+              "location": "英格兰北安普敦附近",
+              "country": "英国",
+              "region": "欧洲",
+              "sector": "铁路基础设施",
+              "stage": "试拼装完成",
+              "progress": "Network Rail 与 Murphy 试拼了 40 根梁和钢制人行道，构件将从爱尔兰运往北安普敦。铁路计划从 12 月 27 日封锁至次年 1 月 1 日。",
+              "impact": "原桥面长 51 米，930 万英镑为桥梁更新总额，公告未披露用钢量。",
+              "followUp": "同类项目报价时，先明确试拼、拆解、编号和跨境运输分别由谁承担。",
+              "nextLabel": "内内河铁路桥计划封锁施工"
+            }
+          },
+          "signalId": "2026-12-18-northampton-river-nene-railway-bridge",
+          "signalType": "steel-bridge-trial-assembly",
+          "confidence": "high",
+          "potentialPackages": [],
+          "entityRefs": {
+            "projects": [
+              "northampton-river-nene-railway-bridge"
+            ],
+            "owners": [
+              "network-rail"
+            ],
+            "epcs": [
+              "murphy"
+            ]
+          },
+          "sources": [
+            {
+              "name": "Network Rail",
+              "url": "https://www.networkrailmediacentre.co.uk/news/network-rail-reaches-major-milestone-ahead-of-northampton-bridge-replacement-this-christmas",
+              "date": "2026-12-15"
+            }
+          ],
+          "nextDate": "2026-12-27",
+          "nextLabel": "Planned closure for the River Nene bridge replacement"
+        }
+      ]
+    }
+  ],
+  "entities": {
+    "owners": {
+      "network-rail": {
+        "name": "Network Rail",
+        "type": "rail infrastructure owner"
+      }
+    },
+    "epcs": {
+      "murphy": {
+        "name": "Murphy",
+        "type": "construction contractor"
+      }
+    }
+  },
+  "format": "industry-v1"
+}

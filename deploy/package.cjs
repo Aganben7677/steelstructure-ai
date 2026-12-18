@@ -18,8 +18,8 @@ function copy(from, to, transform) {
   files.add(to);
 }
 const html = 'index about community contact daily daily-archive daily-brief epc epc-archive field-notes hot-projects-map itinerary knowledge projects projects-archive resources sign-in supply-chain supply-map'.split(' ');
-const css = 'style brand-refresh logo-update content-library sector-carousel community'.split(' ');
-const js = 'community daily-briefs epc-briefs home-brief-preview i18n knowledge-notes main map-i18n map-tiles project-updates public-announcements sector-carousel sector-data'.split(' ');
+const css = 'style brand-refresh logo-update content-library daily-edition sector-carousel community'.split(' ');
+const js = 'community daily-briefs daily-edition epc-briefs home-brief-preview i18n knowledge-notes main map-i18n map-tiles project-updates public-announcements sector-carousel sector-data'.split(' ');
 const pages = html.map(n=>n+'.html');
 const publicFiles = [...pages,'sitemap.xml','robots.txt','site.webmanifest','favicon.ico','apple-touch-icon.png',
   ...['favicon-32','favicon-96','app-192','app-512','app-maskable-512'].map(n=>'assets/brand/'+n+'.png'),

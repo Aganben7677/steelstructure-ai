@@ -21,8 +21,9 @@ PUBLIC = Path(os.environ['STEEL_EXPORT_DIR'])
 NOW = dt.datetime.now(ZoneInfo('Asia/Shanghai'))
 TODAY = NOW.date()
 TAG = NOW.strftime('%Y%m%dT%H%M%S%f')
+STEEL_TERMS = r'\b(steel|fabricat\w*|monopiles?|jackets?|modules?|erection|topping out|girders?|beams?)\b'
 TOPICS = [
-    ('fabrication', r'\b(steel|fabricat\w*|monopiles?|jackets?|modules?)\b'),
+    ('fabrication', STEEL_TERMS),
     ('construction', r'\b(construction|groundbreak\w*|installation|completion|commission\w*|first production|mechanical completion)\b'),
     ('engineering', r'\b(engineering|engineer|FEED|design|procurement|studies|study)\b'),
     ('contract', r'\b(contract\w*|awarded|EPC|EPCI|EPCIC|orders?)\b'),
@@ -77,8 +78,7 @@ def announcements(db, config, result, links, ids, epc):
         if item['url'].split('?')[0].rstrip('/') in corporate: continue
         # Company and contract updates belong to the separate EPC desk.
         # Keep linked follow-ups and specific structural milestones in the daily feed.
-        if not item.get('projectId') and not re.search(
-                r'\b(steel|fabricat\w*|monopiles?|jackets?|modules?|erection|topping out|girders?|beams?)\b',item['title'],re.I):
+        if not item.get('projectId') and not re.search(STEEL_TERMS,item['title'],re.I):
             continue
         label = re.sub(r'\W+', ' ', item['title']).casefold()
         if label in seen: continue
@@ -109,7 +109,7 @@ def export(result):
         db.executemany('INSERT INTO projects VALUES(?,?)', ((p['projectId'], json.dumps(p, ensure_ascii=False)) for p in projects))
         db.executemany('INSERT INTO signals VALUES(?,?,?)', ((s['signalId'],s['briefDate'],json.dumps(s, ensure_ascii=False)) for s in signals))
         links, ids = {}, {p['projectId'] for p in projects}
-        brief_ids = set()
+        brief_ids, industry_sources = set(), []
         for entry in index:
             date = entry['date']
             if dt.date.fromisoformat(date).isoformat() != date or entry['path'] != 'data/briefs/'+date+'.json':
@@ -118,6 +118,11 @@ def export(result):
             if issue['date'] != date or (date == latest['date'] and issue != latest): raise ValueError('Issue mismatch')
             if entry.get('hasProjects'):
                 for section in issue['sections']:
+                    if section.get('kind') == 'industry':
+                        if issue.get('format') != 'industry-v1':
+                            raise ValueError('Unexpected industry section')
+                        industry_sources.extend(src for item in section['items'] for src in item['sources'])
+                        continue
                     for item in section['items']:
                         pid = item['entityRefs']['projects'][0]
                         if pid not in ids: raise ValueError('Unlinked project')
@@ -135,7 +140,7 @@ def export(result):
         write(build/'map-locations.json',read(data/'map-locations.json'))
         epc = read(data/'epc-news.json') if (data/'epc-news.json').exists() else dict(checkedAt=None,items=[])
         write(build/'epc-news.json', epc)
-        feed = announcements(db, config, result, links, ids, epc['items'])
+        feed = announcements(db, config, result, links, ids, epc['items'] + industry_sources)
         if feed['sourcesChecked'] < 1: raise ValueError('All sources unavailable')
         write(build/'announcements.json',feed)
         db.execute('INSERT INTO runs VALUES(?,?,?,?)',(TAG, result['mode'],feed['sourcesChecked'],len(feed['items'])))

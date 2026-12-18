@@ -24,24 +24,42 @@ the command in a temporary copy of the data.
 - Include `entities.owners` and `entities.epcs` as objects keyed by stable IDs.
   Define each new entity with `name` and `type`. Reuse existing IDs for the same
   organization. Use an empty object when there are no confirmed contractors.
-- Give each section a `kind` of `steel` or `epc`, a `title`, a
-  `translations.zh.title` and a non-empty `items` array.
+- Use `format` equal to `industry-v1` for new issues. Include either or both of
+  the `industry` and `steel` sections. Each section needs a `kind`, a `title`,
+  a `translations.zh.title` and a non-empty `items` array. Keep the original
+  `steel` and `epc` sections on historical issues without a format field.
+  New EPC company releases go to the separate EPC feed.
 - Give each item a unique `signalId` such as `2026-12-16-project-name-milestone`.
-  Keep it stable during corrections. Include `signalType`, `confidence`,
+  Keep it stable during corrections. A new issue has up to eight items with
+  `confidence` set to `high` and dated, direct HTTPS sources. Never include
+  private evidence or unpublished leads.
+- Industry items use a `topic` of `fabrication`, `market`, `standards`, `coatings`,
+  `customers`, `infrastructure`, `logistics` or `trends`. Write `headline`,
+  `progress` and at least one of `impact` and `followUp` in English and
+  `translations.zh`. Optional bilingual `metrics` arrays contain one to three
+  matching rows with string fields `label`, `value` and optional `change`.
+  Check units and signs and give a bilingual `period` for market figures.
+  Use `nextDate` and bilingual `nextLabel` only for confirmed dates on or
+  after the issue date.
+- For project items include `signalType`, `confidence`,
   `potentialPackages` as a string array and `entityRefs` with arrays for
   `projects` (one ID), `owners` (at least one) and `epcs` (can be empty).
-- Supply `headline`, `project`, `company`, `location`, `country`, `region`,
+  Supply `headline`, `project`, `company`, `location`, `country`, `region`,
   `sector`, `stage`, `progress`, `impact` and `followUp` in English and
   under `translations.zh`.
 - Every item needs at least one entry in `sources`. Provide the source
   `name`, direct HTTP(S) `url` and original publication `date` in
-  `YYYY-MM-DD` format. This date cannot be later than the issue date.
+  `YYYY-MM-DD` format. For an effective standard or a weekly observation
+  on a rolling table, identify the date's meaning in both languages.
+  This date cannot be later than the issue date.
 
 ## Files and corrections
 
 The publisher saves the dated issue to `data/briefs/YYYY-MM-DD.json`, updates
 the bilingual titles in `data/briefs/index.json` and adds `hasProjects: true`
-for structured issues. Only the newest date can update `data/briefs/latest.json`.
+for structured issues, including issues with only industry news. Only the
+newest date can update `data/briefs/latest.json`. Industry items appear in
+the archive and search. Only project items enter the four indexes and map.
 
 To correct an issue, edit a copy of its dated JSON and rerun the same commands.
 The publisher rebuilds the following indexes from structured issues in date
